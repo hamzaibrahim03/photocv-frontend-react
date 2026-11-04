@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 
 const authHeaders = () => ({
@@ -172,15 +173,7 @@ function SecretarySeasonResults() {
                                         </div>
                                     )}
                                 </div>
-                                {Math.ceil(filteredEntries.length / galleriesPerPage) > 1 && (
-                                    <div className="dt-paging" style={{ marginTop: '18px', display: "flex", justifyContent: "flex-end" }}>
-                                        <nav aria-label="pagination">
-                                            {Array.from({ length: Math.ceil(filteredEntries.length / galleriesPerPage) }, (_, i) => (
-                                                <button key={i + 1} className={`dt-paging-button ${galleryPage === i + 1 ? "current" : ""}`} onClick={() => setGalleryPage(i + 1)}>{i + 1}</button>
-                                            ))}
-                                        </nav>
-                                    </div>
-                                )}
+                                <Pagination currentPage={galleryPage} totalPages={Math.ceil(filteredEntries.length / galleriesPerPage)} onPageChange={setGalleryPage} totalItems={filteredEntries.length} pageSize={galleriesPerPage} />
                             </>
                         ) : groupedResults.length === 0 ? (
                             <p className="secretary-empty-note">No submissions found.</p>
@@ -213,7 +206,7 @@ function SecretarySeasonResults() {
                         )}
 
                         <div style={{ display: "flex", justifyContent: "flex-start", marginTop: '24px' }}>
-                            <button type="button" className="btn" style={{ background: "#99816b", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 28px" }} onClick={() => navigate(`/secretary/competitions/${competitionId}`)}>Back</button>
+                            <button type="button" className="btn" id="e-view" onClick={() => navigate(`/secretary/competitions/${competitionId}`)}>Back</button>
                         </div>
                     </div>
                 </section>

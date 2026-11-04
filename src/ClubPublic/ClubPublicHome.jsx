@@ -1,10 +1,10 @@
-import heart from '../Ryton/images/Heart.svg'
+import heart from '../assets/images/Heart.svg'
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { useEffect, useState } from 'react'
-import Calendar from '../Ryton/extra/CalendarRyton'
-import Navbar from '../Ryton/extra/Navbar'
-import Loader from '../Ryton/extra/LoaderAll';
+import Calendar from '../extra/CalendarRyton'
+import Navbar from '../extra/Navbar'
+import Loader from '../extra/LoaderAll';
 import { useNavigate } from 'react-router';
 function ClubPublicHome() {
     const navigate = useNavigate();
@@ -382,7 +382,7 @@ function ClubPublicHome() {
                                                                             <span id="ename" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}>{event.name}</span>
                                                                             <span id="espeaker" style={{ color: homeData?.clubSettings?.original?.data?.settings?.primary_color }}>Speaker: {event.speaker}</span>
                                                                         </div>
-                                                                        <div className="galtext" id="edate">
+                                                                        <div className="galtext" id="edate" style={{ width: '80%' }}>
                                                                             <small className="galtext" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}>{formatDate(event.event_date)}</small><br />
                                                                         </div>
                                                                     </div>
@@ -436,7 +436,7 @@ function ClubPublicHome() {
                                                                                 ))}
                                                                             </span>
                                                                         </div>
-                                                                        <div className="galtext" id="edate">
+                                                                        <div className="galtext" id="edate" style={{ width: '80%' }}>
                                                                             <small className="galtext" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color, }}>
                                                                                 {formatDate(competition.start_date)}
                                                                             </small>

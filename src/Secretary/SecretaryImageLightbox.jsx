@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
 
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 
@@ -34,6 +34,7 @@ function SecretaryImageLightbox() {
     const { competitionId, entryId } = useParams();
     const [isLoading, setIsLoading] = useState(true);
     const [entries, setEntries] = useState([]);
+    const [lightsOut, setLightsOut] = useState(false);
 
     useEffect(() => {
         async function load() {
@@ -53,6 +54,15 @@ function SecretaryImageLightbox() {
         }
         if (competitionId) load();
     }, [competitionId]);
+
+    useEffect(() => {
+        if (!lightsOut) return;
+        const handleKeyDown = (event) => {
+            if (event.key === "Escape") setLightsOut(false);
+        };
+        window.addEventListener("keydown", handleKeyDown);
+        return () => window.removeEventListener("keydown", handleKeyDown);
+    }, [lightsOut]);
 
     const currentIndex = entries.findIndex((e) => String(e.entry_id) === String(entryId));
     const entry = currentIndex >= 0 ? entries[currentIndex] : null;
@@ -86,11 +96,25 @@ function SecretaryImageLightbox() {
         );
     }
 
+    if (lightsOut) {
+        return (
+            <div style={{ position: "fixed", inset: 0, background: "#000", display: "flex", alignItems: "center", justifyContent: "center", zIndex: 1000 }}>
+                <button type="button" onClick={() => setLightsOut(false)} aria-label="Exit full screen" style={{ position: "absolute", top: '24px', right: '24px', background: "none", border: "none", color: "#fff", fontSize: '28px', cursor: "pointer", opacity: 0.8 }}>
+                    <i className="fa-solid fa-xmark"></i>
+                </button>
+                <img src={entry.entry_image} alt={entry.entry_image_title} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} style={{ maxWidth: "88vw", maxHeight: "88vh", boxShadow: "0 0 60px rgba(0,0,0,0.9)", borderRadius: '4px' }} />
+            </div>
+        );
+    }
+
     return (
         <div className="secretary-lightbox-overlay">
             <div className="secretary-lightbox-topbar">
                 <button type="button" className="secretary-lightbox-back" onClick={() => navigate(`/secretary/competitions/${competitionId}/scores`)}>
                     <i className="fa-solid fa-chevron-left"></i> Back
+                </button>
+                <button type="button" className="secretary-lightbox-back" onClick={() => setLightsOut(true)} title="Full Screen - Lights Out">
+                    <i className="fa-solid fa-expand"></i>
                 </button>
             </div>
 

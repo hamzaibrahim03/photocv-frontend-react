@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router';
 import apiClient from '../api/axios';
-import sample from './assets/images/sample.png';
-import club from './assets/images/club.png';
+import sample from '../assets/images/sample.jpg';
+import club from '../assets/images/club.png';
 import Step1GeneralSignup from '../../steps_signup/Step1General';
 import Step2AppearanceSignup from '../../steps_signup/Step2Appearance';
 import Step3MembershipSignup from '../../steps_signup/Step3Membership';

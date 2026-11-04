@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import apiClient from '../api/axios';
-import photoLogo from '../club_admin/assets/images/photo.png';
-import clubLogo from '../club_admin/assets/images/club.png';
-import photographerBg from '../club_admin/assets/images/dashboard/c1.jpg';
-import clubBg from '../club_admin/assets/images/topics/night.jpg';
+import photoLogo from '../assets/images/photo.png';
+import clubLogo from '../assets/images/club.png';
+import photographerBg from '../assets/images/dashboard/c1.jpg';
+import clubBg from '../assets/images/topics/night.jpg';
 
 const PHOTOGRAPHER_FEATURES = [
     { icon: 'fa-palette', title: 'Create your Photography profile', text: 'Build a stunning portfolio that showcases your best work and unique style', bg: '#fdf1e5' },
@@ -101,7 +101,7 @@ function ClubCard({ club, navigate }) {
 
 function Home() {
     const navigate = useNavigate();
-    const goPhotographer = () => navigate('/photographer/login');
+    const goPhotographer = () => navigate('/Photographer/login');
     const goClub = () => navigate('/login');
 
     const [members, setMembers] = useState([]);

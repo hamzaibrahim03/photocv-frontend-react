@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 
 const authHeaders = () => ({
@@ -165,10 +165,10 @@ function SecretaryCompetitionDetail() {
                             </div>
 
                             <div style={{ display: "flex", justifyContent: "space-between", marginTop: '34px' }}>
-                                <button type="button" className="btn" style={{ background: "#99816b", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 28px" }} onClick={() => navigate(-1)}>Back</button>
-                                <div style={{ display: "flex", gap: '12px' }}>
-                                    <button type="button" className="btn" style={{ background: "#4c4036", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 28px" }} onClick={() => navigate(`/secretary/competitions/${competition.id}/edit`)}>Edit</button>
-                                    <button type="button" className="btn" style={{ background: "#cc445e", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 28px" }} onClick={() => navigate(`/secretary/competitions/${competition.id}/results`)}>View Submissions</button>
+                                <button type="button" className="btn" id="e-view" onClick={() => navigate(-1)}>Back</button>
+                                <div className="button-group">
+                                    <button type="button" className="btn" id="edit" onClick={() => navigate(`/secretary/competitions/${competition.id}/edit`)}>Edit</button>
+                                    <button type="button" className="btn" style={{ width: '280px', background: "#cc445e", color: "#fff", border: "none", borderRadius: '8px' }} onClick={() => navigate(`/secretary/competitions/${competition.id}/results`)}>View Submissions</button>
                                 </div>
                             </div>
                         </div>

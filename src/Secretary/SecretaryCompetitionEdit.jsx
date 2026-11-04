@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 
 const authHeaders = () => ({
@@ -20,6 +20,7 @@ const initialForm = {
     status: "",
     judging_panel: "",
     voting_method_id: "",
+    result_method_id: "",
     judging_start_date: "",
     judging_end_date: "",
     result_announcement_date: "",
@@ -81,6 +82,7 @@ function SecretaryCompetitionEdit() {
                         status: existing.status || "",
                         judging_panel: existing.judging_panel || "",
                         voting_method_id: existing.voting_method_id ?? "",
+                        result_method_id: existing.result_method_id ?? "",
                         judging_start_date: formatDateTimeForInput(existing.judging_start_date),
                         judging_end_date: formatDateTimeForInput(existing.judging_end_date),
                         result_announcement_date: formatDateTimeForInput(existing.result_announcement_date),
@@ -148,6 +150,7 @@ function SecretaryCompetitionEdit() {
                 competition_type_id: form.competition_type_id ? Number(form.competition_type_id) : null,
                 judging_type_id: form.judging_type_id ? Number(form.judging_type_id) : null,
                 voting_method_id: form.voting_method_id ? Number(form.voting_method_id) : null,
+                result_method_id: form.result_method_id ? Number(form.result_method_id) : null,
                 top_places: form.top_places ? Number(form.top_places) : null,
                 high_commendation_number: form.high_commendation_number ? Number(form.high_commendation_number) : null,
                 commendation_number: form.commendation_number ? Number(form.commendation_number) : null,
@@ -291,7 +294,11 @@ function SecretaryCompetitionEdit() {
                                 </div>
                             </div>
                             <div className="row mb-4">
-                                <div className="col-md-12">
+                                <div className="col-md-6">
+                                    <label className="form-label text-muted">Result - Announcement Method</label>
+                                    <input type="number" name="result_method_id" className="form-control" value={form.result_method_id} onChange={handleChange} />
+                                </div>
+                                <div className="col-md-6">
                                     <label className="form-label text-muted">Prizes (if any)</label>
                                     <textarea name="prizes" className="form-control" style={{ height: '80px', resize: "none" }} value={form.prizes} onChange={handleChange} />
                                 </div>

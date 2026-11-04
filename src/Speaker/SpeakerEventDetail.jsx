@@ -1,8 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 
 const authHeaders = () => ({

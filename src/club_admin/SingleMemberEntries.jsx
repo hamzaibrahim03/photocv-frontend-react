@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 import HeaderRoute from "./HeaderRoute";
 import NavigationRoute from "./NavigationRoute";
 
@@ -99,29 +100,29 @@ function SingleMemberEntries() {
     const getMedalIcon = (position) => {
         switch (position) {
             case 1:
-                return { src: new URL('./assets/icons/positions/1.svg', import.meta.url).href, name: 'First Medal' };
+                return { src: new URL('../assets/icons/positions/1.svg', import.meta.url).href, name: 'First Medal' };
             case 2:
-                return { src: new URL('./assets/icons/positions/2.svg', import.meta.url).href, name: 'Second Medal' };
+                return { src: new URL('../assets/icons/positions/2.svg', import.meta.url).href, name: 'Second Medal' };
             case 3:
-                return { src: new URL('./assets/icons/positions/3.svg', import.meta.url).href, name: 'Third Medal' };
+                return { src: new URL('../assets/icons/positions/3.svg', import.meta.url).href, name: 'Third Medal' };
             case 4:
-                return { src: new URL('./assets/icons/positions/4.svg', import.meta.url).href, name: 'Forth Medal' };
+                return { src: new URL('../assets/icons/positions/4.svg', import.meta.url).href, name: 'Forth Medal' };
             case 5:
-                return { src: new URL('./assets/icons/positions/5.svg', import.meta.url).href, name: 'Fifth Medal' };
+                return { src: new URL('../assets/icons/positions/5.svg', import.meta.url).href, name: 'Fifth Medal' };
             case 6:
-                return { src: new URL('./assets/icons/positions/6.svg', import.meta.url).href, name: 'Sixth Medal' };
+                return { src: new URL('../assets/icons/positions/6.svg', import.meta.url).href, name: 'Sixth Medal' };
             case 7:
-                return { src: new URL('./assets/icons/positions/7.svg', import.meta.url).href, name: 'Seventh Medal' };
+                return { src: new URL('../assets/icons/positions/7.svg', import.meta.url).href, name: 'Seventh Medal' };
             case 8:
-                return { src: new URL('./assets/icons/positions/8.svg', import.meta.url).href, name: 'Eighth Medal' };
+                return { src: new URL('../assets/icons/positions/8.svg', import.meta.url).href, name: 'Eighth Medal' };
             case 9:
-                return { src: new URL('./assets/icons/positions/9.svg', import.meta.url).href, name: 'Ninth Medal' };
+                return { src: new URL('../assets/icons/positions/9.svg', import.meta.url).href, name: 'Ninth Medal' };
             case 10:
-                return { src: new URL('./assets/icons/positions/c.svg', import.meta.url).href, name: 'Commended' };
+                return { src: new URL('../assets/icons/positions/c.svg', import.meta.url).href, name: 'Commended' };
             case 11:
-                return { src: new URL('./assets/icons/positions/h.svg', import.meta.url).href, name: 'Highly' };
+                return { src: new URL('../assets/icons/positions/h.svg', import.meta.url).href, name: 'Highly' };
             case 12:
-                return { src: new URL('./assets/icons/positions/i.svg', import.meta.url).href, name: 'Intermediate' };
+                return { src: new URL('../assets/icons/positions/i.svg', import.meta.url).href, name: 'Intermediate' };
             default:
                 return null;
         }
@@ -188,7 +189,7 @@ function SingleMemberEntries() {
                                             </div>
 
                                             <div className="card-section">
-                                                <div className="stat-card">
+                                                <div className="stat-card" style={{ width: '100%' }}>
                                                     <small className="ca-details">
                                                         Total Entries
                                                     </small>
@@ -204,7 +205,9 @@ function SingleMemberEntries() {
                                 <section>
                                     <div className="container" style={{ maxWidth: "1820px", }} >
                                         <div className="card" style={{ marginTop: '15px', paddingTop: '15px', width: '1480px', border: 'none' }}>
-                                            <h1 className="head">Result Galleries</h1>
+                                            <div className="card" style={{ padding: '20px 40px', width: '1480px', border: 'none' }}>
+                                                <h1 className="head">Result Galleries</h1>
+                                            </div>
                                             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }} >
                                                 {paginatedCards.map((entry, index) => (
                                                     <div key={entry.entry_id || index} onClick={() => navigate(`/competitions/seasons/${id}/${memberCompId}/${entry.entry_id}`)} style={{ background: "#fff", overflow: "hidden", cursor: "pointer", }} >
@@ -236,26 +239,7 @@ function SingleMemberEntries() {
                                 <section className="pb-5 mt-4">
                                     <div className="container" style={{ maxWidth: "1820px", }}>
                                         <div className="d-flex justify-content-end align-items-center">
-                                            {totalPages > 1 && (
-                                                <div className="dt-paging" >
-                                                    <nav aria-label="pagination">
-                                                        <button className="dt-paging-button previous" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)}>
-                                                            ‹
-                                                        </button>
-                                                        {Array.from({ length: totalPages }, (_, index) => {
-                                                            const page = index + 1; return (
-                                                                <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                                    {page}
-                                                                </button>
-                                                            );
-                                                        }
-                                                        )}
-                                                        <button className="dt-paging-button next" disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)}>
-                                                            ›
-                                                        </button>
-                                                    </nav>
-                                                </div>
-                                            )}
+                                            <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={filteredEntries.length} pageSize={itemsPerPage} />
                                         </div>
                                     </div>
                                 </section>

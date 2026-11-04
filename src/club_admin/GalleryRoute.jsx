@@ -2,12 +2,12 @@ import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router';
 import NavigationRoute from './NavigationRoute';
 import HeaderRoute from './HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
-import Ima from './assets/icons/gallery/image.svg';
-import Hea from './assets/icons/gallery/heart.svg';
-import Com from './assets/icons/gallery/comment.svg';
-import Share from "./assets/icons/event_list/share.svg"
-import Book from "./assets/icons/event_list/bookmark.svg"
+import Loader from '../extra/LoaderAll';
+import Ima from '../assets/icons/gallery/image.svg';
+import Hea from '../assets/icons/gallery/heart.svg';
+import Com from '../assets/icons/gallery/comment.svg';
+import Share from "../assets/icons/event_list/share.svg"
+import Book from "../assets/icons/event_list/bookmark.svg"
 import apiClient, { API_URL, readApiResponse } from '../api/axios';
 function GalleryRoute() {
     const navigate = useNavigate();
@@ -231,7 +231,7 @@ function GalleryRoute() {
                                                                                 Save to Library
                                                                             </p>
                                                                             {["Events", "Competitions", "Notices", "Galleries", "News"].map((cat) => (
-                                                                                <div key={cat} style={{ padding: "7px 10px", cursor: "pointer", borderRadius: "4px", fontSize: "13px", color: "#555" }} onMouseEnter={(e) => { e.currentTarget.style.background = "#f5f0eb"; }} onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }} onClick={() => { saveToLibrary({ ...gallery, gallery_type: "member" }, "Galleries"); }}>
+                                                                                <div key={cat} style={{ padding: "7px 10px", cursor: "pointer", borderRadius: "4px", fontSize: "13px", color: "#555" }} onMouseEnter={(e) => { e.currentTarget.style.background = "#f5f0eb"; }} onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }} onClick={() => { toggleBookmark({ ...gallery, gallery_type: "member" }, "Galleries"); }}>
                                                                                     📁 {cat}
                                                                                 </div>
                                                                             ))}
@@ -245,7 +245,7 @@ function GalleryRoute() {
                                                                     {gallery.profile_image_url ? (
                                                                         <img className="img-fluid event-img" style={{ width: '40px', height: '40px' }} src={gallery.profile_image_url} alt="Profile" />
                                                                     ) : (
-                                                                        <div className="event-img fallback-box d-flex justify-content-center align-items-center" style={{ width: '40px', height: '40px' }}></div>
+                                                                        <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center" style={{ width: '40px', height: '40px' }}></div>
                                                                     )}
                                                                     <div className="gal-details">
                                                                         <span>{gallery.galleries[0].gallery_name}</span>
@@ -300,7 +300,7 @@ function GalleryRoute() {
                                                                                 Save to Library
                                                                             </p>
                                                                             {["Events", "Competitions", "Notices", "Galleries", "News"].map((cat) => (
-                                                                                <div key={cat} style={{ padding: "7px 10px", cursor: "pointer", borderRadius: "4px", fontSize: "13px", color: "#555" }} onMouseEnter={(e) => { e.currentTarget.style.background = "#f5f0eb"; }} onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }} onClick={() => { saveToLibrary({ ...cgallery, gallery_type: "club" }, "Galleries"); }}>
+                                                                                <div key={cat} style={{ padding: "7px 10px", cursor: "pointer", borderRadius: "4px", fontSize: "13px", color: "#555" }} onMouseEnter={(e) => { e.currentTarget.style.background = "#f5f0eb"; }} onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }} onClick={() => { toggleBookmark({ ...cgallery, gallery_type: "club" }, "Galleries"); }}>
                                                                                     📁 {cat}
                                                                                 </div>
                                                                             ))}

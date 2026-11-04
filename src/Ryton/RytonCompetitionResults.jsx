@@ -1,7 +1,7 @@
-import Navbar from "./extra/Navbar";
+import Navbar from "../extra/Navbar";
 import apiClient from "../api/axios";
-import Loader from './extra/LoaderAll';
-import Calendar from './extra/CalendarRyton'
+import Loader from '../extra/LoaderAll';
+import Calendar from '../extra/CalendarRyton'
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useNavigate } from "react-router"
 function RytonCompetitionResults() {
@@ -145,17 +145,17 @@ function RytonCompetitionResults() {
         switch (position) {
             case 1:
                 return {
-                    src: new URL('./assets/icons/positions/1.svg', import.meta.url).href,
+                    src: new URL('../assets/icons/positions/1.svg', import.meta.url).href,
                     name: 'First Medal'
                 }
             case 2:
                 return {
-                    src: new URL('./assets/icons/positions/2.svg', import.meta.url).href,
+                    src: new URL('../assets/icons/positions/2.svg', import.meta.url).href,
                     name: 'Second Medal'
                 }
             case 3:
                 return {
-                    src: new URL('./assets/icons/positions/3.svg', import.meta.url).href,
+                    src: new URL('../assets/icons/positions/3.svg', import.meta.url).href,
                     name: 'Third Medal'
                 }
             default:
@@ -363,14 +363,14 @@ function RytonCompetitionResults() {
                                                     <>
                                                         {compData.upcomingEvents.slice(0, 3).map((event) => (
                                                             <div className="event-list">
-                                                                <div className="event-item" style={{ marginBottom: '10px' }}>
+                                                                <div className="event-item">
                                                                     <img className="img-fluid event-img" src={event.featured_thumb_url} alt="Event" style={{ backgroundColor: compData?.clubSettings?.original?.data?.settings?.primary_color }} />
                                                                     <div className="event-details">
                                                                         <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
                                                                             <span id="ename" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}>{event.name}</span>
-                                                                            <span id="espeaker" style={{ color: compData?.clubSettings?.original?.data?.settings?.primary_color }}>Speaker:{" " + event.speaker}</span>
+                                                                            <span id="espeaker" style={{ color: compData?.clubSettings?.original?.data?.settings?.primary_color, width: '200px' }}>Speaker:{" " + event.speaker}</span>
                                                                         </div>
-                                                                        <div className="galtext" id="edate">
+                                                                        <div className="galtext event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="galtext" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}>{formatDate(event.event_date)}</small><br />
                                                                         </div>
                                                                     </div>
@@ -414,7 +414,7 @@ function RytonCompetitionResults() {
                                                                             <span id="ename" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color, }}>
                                                                                 {competition.name}
                                                                             </span>
-                                                                            <span id="espeaker" style={{ color: compData?.clubSettings?.original?.data?.settings?.primary_color, }}>
+                                                                            <span id="espeaker" style={{ color: compData?.clubSettings?.original?.data?.settings?.primary_color, width: '200px' }}>
                                                                                 Judge: {" "}
                                                                                 {competition.judges?.map((judge, index) => (
                                                                                     <span key={judge.id}>
@@ -424,7 +424,7 @@ function RytonCompetitionResults() {
                                                                                 ))}
                                                                             </span>
                                                                         </div>
-                                                                        <div className="galtext" id="edate">
+                                                                        <div className="galtext event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="galtext" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color, }}>
                                                                                 {formatDate(competition.start_date)}
                                                                             </small>
@@ -492,19 +492,19 @@ function RytonCompetitionResults() {
                                             <div className="contact-col">
                                                 <h5 className="head mt-5 mb-5" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Contact</h5>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club.address} </p>
+                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club?.address} </p>
                                                     <div className="icon-circles ms-3" style={{ color: compData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: compData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-map-marker-alt"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club.phone} </p>
+                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club?.phone} </p>
                                                     <div className="icon-circles ms-3" style={{ color: compData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: compData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-phone"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item d-flex justify-content-md-end justify-content-center align-items-center" id="cla">
-                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club.email} </p>
+                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club?.email} </p>
                                                     <div className="icon-circles ms-3" style={{ color: compData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: compData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-envelope"></i>
                                                     </div>
@@ -557,7 +557,7 @@ function RytonCompetitionResults() {
                             </section>
                             <footer className="site-footer">
                                 <div className="footer-content">
-                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {compData?.clubSettings?.original?.data?.club.club_name} </p>
+                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {compData?.clubSettings?.original?.data?.club?.club_name} </p>
                                     <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color, fontWeight: 'bold' }}>cameraclub.website</a></p>
                                 </div>
                             </footer>

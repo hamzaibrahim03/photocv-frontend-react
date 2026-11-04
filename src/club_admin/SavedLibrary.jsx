@@ -1,11 +1,11 @@
 import { useNavigate } from "react-router";
-import Ima from "./assets/icons/gallery/image.svg";
-import Hea from "./assets/icons/gallery/heart.svg";
-import Com from "./assets/icons/gallery/comment.svg";
-import Pro from "./assets/icons/event_list/pro.svg"
-import Cal from "./assets/icons/event_list/cal.svg"
-import Cam from "./assets/icons/event_list/cam.svg"
-import Mess from "./assets/icons/event_list/mess.svg"
+import Ima from "../assets/icons/gallery/image.svg";
+import Hea from "../assets/icons/gallery/heart.svg";
+import Com from "../assets/icons/gallery/comment.svg";
+import Pro from "../assets/icons/event_list/pro.svg"
+import Cal from "../assets/icons/event_list/cal.svg"
+import Cam from "../assets/icons/event_list/cam.svg"
+import Mess from "../assets/icons/event_list/mess.svg"
 function SavedLibraryCard({ item, index, onRemove }) {
     const formatDate = (date) =>
         new Date(date).toLocaleDateString("en-US", {
@@ -71,7 +71,7 @@ function SavedLibraryCard({ item, index, onRemove }) {
                                     {item.profileImage ? (
                                         <img className="img-fluid event-img" style={{ width: '40px', height: '40px' }} src={item.profileImage} alt="Profile" />
                                     ) : (
-                                        <div className="event-img fallback-box d-flex justify-content-center align-items-center" style={{ width: '40px', height: '40px' }}>
+                                        <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center" style={{ width: '40px', height: '40px' }}>
                                         </div>
                                     )}
                                     <div className="gal-details">

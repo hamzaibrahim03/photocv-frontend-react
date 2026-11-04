@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
 import { suitabilityFields, suitabilityLabels, suitabilityBackendKeys } from './PhotographerGear';
-import Loader from '../Ryton/extra/LoaderAll';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
 
 function Field({ label, value }) {

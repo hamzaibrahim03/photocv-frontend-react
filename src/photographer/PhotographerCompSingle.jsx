@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
-import Calendar from '../Ryton/extra/CalendarRyton';
+import Calendar from '../extra/CalendarRyton';
 
 function formatDateTime(value) {
     if (!value) return '—';
@@ -393,7 +393,7 @@ function PhotographerCompSingle() {
                                                                         <span id="ename">{s.member_username}</span>
                                                                         <span id="espeaker"> {s.competition_name}</span>
                                                                     </div>
-                                                                    <div className="event-time" id="edate">
+                                                                    <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                         <small className="event-date galtext">{formatDate(s.submitted_at)}</small><br />
                                                                         <small className="event-time-details galtext">{formatTime(s.submitted_at)}</small>
                                                                     </div>
@@ -416,7 +416,7 @@ function PhotographerCompSingle() {
                                                                 <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
                                                                     <span id="ename">{c.title}</span>
                                                                 </div>
-                                                                <div className="event-time" id="edate">
+                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                     <small className="event-date galtext">{formatDate(c.start_date)}</small><br />
                                                                     <small className="event-time-details galtext">{formatTime(c.start_date)}</small>
                                                                 </div>

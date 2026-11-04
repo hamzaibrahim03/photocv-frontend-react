@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import NavigationRoute from './NavigationRoute';
 import HeaderRoute from './HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
 function MemberAdd() {
     const navigate = useNavigate();
@@ -146,9 +146,9 @@ function MemberAdd() {
                         <HeaderRoute title="" />
                         <div className="content">
                             <section>
-                                <div className="container mx-auto px-0" style={{ maxWidth: '1820px' }}>
+                                <div className="container" style={{ maxWidth: '1820px' }}>
                                     <div className="dashboard-card">
-                                        <div className="profile-card">
+                                        <div className="profile-card" style={{width: '100%'}}>
                                             <div className="profile-info">
                                                 <h2 className="name">
                                                     {isEditMode ? 'Edit Member' : 'Add New Member'}
@@ -161,11 +161,11 @@ function MemberAdd() {
 
                             <section>
                                 <div className='container' style={{ maxWidth: '1820px' }}>
-                                    <div className="row mx-auto px-0">
-                                        <div className="col-md-8 px-0">
+                                    <div className="row">
+                                        <div className="col-md-8">
                                             <section className="bg-white p-4 rounded shadow-sm mb-5">
                                                 <form onSubmit={submitForm}>
-                                                    <h5 className="head mt-5 mb-5">
+                                                    <h5 className="head mb-5">
                                                         General Information
                                                     </h5>
                                                     <div className="row mb-4">
@@ -248,7 +248,7 @@ function MemberAdd() {
                                                         <input type="text" name="flickr" value={formData.flickr} onChange={handleChange} className="form-control" placeholder="Flickr link..." />
                                                     </div>
                                                     <div className="d-flex justify-content-between align-items-center">
-                                                        <div className="button-group d-flex gap-2">
+                                                        <div className="button-group d-flex gap-2" style={{width: '100%'}}>
                                                             <button type="submit" disabled={isSaving} className="btn" id="edit">
                                                                 {isSaving ? 'Saving...' : isEditMode ? 'Update' : 'Save'}
                                                             </button>

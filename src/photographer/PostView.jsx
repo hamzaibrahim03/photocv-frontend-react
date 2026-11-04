@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
+import Pagination from '../extra/Pagination';
 function PostView() {
     const navigate = useNavigate();
     const [user, setUser] = useState({
@@ -17,7 +18,7 @@ function PostView() {
     const [totals, setTotals] = useState({ totalPhotos: 0, totalLikes: 0, totalComments: 0 });
     const fetchNotices = async () => {
         try {
-            const response = await apiClient.get('/photographer/notices');
+            const response = await apiClient.get('/Photographer/notices');
             setNotices(Array.isArray(response.data?.data) ? response.data.data : []);
         } catch (e) {
             console.error('Error loading notices:', e);
@@ -41,7 +42,7 @@ function PostView() {
     }, []);
     const fetchSearchedNotices = useCallback(async (query) => {
         try {
-            const response = await apiClient.get('/photographer/notices');
+            const response = await apiClient.get('/Photographer/notices');
             const all = Array.isArray(response.data?.data) ? response.data.data : [];
             setNotices(all.filter(n => n.title?.toLowerCase().includes(query.toLowerCase())));
         } catch (e) {
@@ -71,12 +72,6 @@ function PostView() {
         const count = notices.filter(n => n.title?.toLowerCase().includes(search.toLowerCase())).length;
         return Math.max(Math.ceil(count / rowsPerPage), 1);
     }, [notices, search]);
-    const nextPage = () => {
-        if (currentPage < totalPages) setCurrentPage(p => p + 1);
-    };
-    const prevPage = () => {
-        if (currentPage > 1) setCurrentPage(p => p - 1);
-    };
     const formatDate = (dateStr) => {
         const d = new Date(dateStr);
         return isNaN(d) ? '' : d.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
@@ -168,19 +163,7 @@ function PostView() {
                                                                 </div>
                                                             </div>
                                                         ))}
-                                                        <nav className="mt-5">
-                                                            <ul className="pagination justify-content-center">
-                                                                <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
-                                                                    <button className="page-link text-dark shadow-none" onClick={prevPage}>Previous</button>
-                                                                </li>
-                                                                <li className="page-item disabled">
-                                                                    <span className="page-link text-muted">Page {currentPage} of {totalPages}</span>
-                                                                </li>
-                                                                <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
-                                                                    <button className="page-link text-dark shadow-none" onClick={nextPage}>Next</button>
-                                                                </li>
-                                                            </ul>
-                                                        </nav>
+                                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalItems={notices.filter(n => n.title?.toLowerCase().includes(search.toLowerCase())).length} pageSize={rowsPerPage} />
                                                     </div>
                                                 ) : (
                                                     <div className="text-center py-5 text-muted bg-white rounded shadow-sm">No notices found.</div>

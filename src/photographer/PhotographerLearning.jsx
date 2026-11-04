@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
 import { extractRows } from './PhotographerGear';
-import c1 from '../club_admin/assets/images/dashboard/c1.jpg';
+import c1 from '../assets/images/dashboard/c1.jpg';
 
 const RECENT_NOTES_LIMIT = 5;
 const TOPICS_CAP = 6;

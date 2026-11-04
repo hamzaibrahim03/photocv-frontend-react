@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll.jsx';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll.jsx';
 import apiClient from '../api/axios';
 import { mapBookingFromApi, statusMeta } from './PhotographerCalendar';
 

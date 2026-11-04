@@ -1,12 +1,12 @@
 import { useEffect, useState, useMemo } from "react";
 import { useNavigate } from "react-router";
 import NavigationRoute from "./NavigationRoute.jsx";
-import Image from "./assets/icons/dashboard/profile_image.svg";
-import Comment from "./assets/icons/dashboard/comment.svg";
-import Point from "./assets/icons/dashboard/point.svg";
+import Image from "../assets/icons/dashboard/profile_image.svg";
+import Comment from "../assets/icons/dashboard/comment.svg";
+import Point from "../assets/icons/dashboard/point.svg";
 import HeaderRoute from "./HeaderRoute.jsx";
-import Calendar from "../Ryton/extra/CalendarRyton.jsx"
-import Loader from "../Ryton/extra/LoaderAll.jsx";
+import Calendar from "../extra/CalendarRyton.jsx"
+import Loader from "../extra/LoaderAll.jsx";
 function DashboardRoute() {
     const navigate = useNavigate();
     const [dashboardData, setDashboardData] = useState({})
@@ -227,14 +227,14 @@ function DashboardRoute() {
                                                                 {event.featured_image_url ? (
                                                                     <img className="img-fluid event-img" src={event.featured_image_url} alt="Event" error="event.featured_image_url=null" />
                                                                 ) : (
-                                                                    <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                    <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                     </div>
                                                                 )}
                                                                 <div className="event-details">
                                                                     <div className="event-info">
                                                                         <span id="ename">{event.name}</span>
                                                                     </div>
-                                                                    <div className="event-time" id="edate">
+                                                                    <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                         <small className="event-date galtext">{formatDate(event.event_date)}</small><br />
                                                                         <small className="event-time-details galtext">{formatTime(event.event_date)}</small>
                                                                     </div>
@@ -276,14 +276,14 @@ function DashboardRoute() {
                                                                 {comp.featured_image_url ? (
                                                                     <img className="img-fluid event-img" src={comp.featured_image_url} alt="Event" />
                                                                 ) : (
-                                                                    <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                    <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                     </div>
                                                                 )}
                                                                 <div className="event-details">
                                                                     <div className="event-info">
                                                                         <span id="ename">{comp.name}</span>
                                                                     </div>
-                                                                    <div className="event-time" id="edate">
+                                                                    <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                         <small className="event-date galtext">{formatDate(comp.start_date)}</small><br />
                                                                         <small className="event-time-details galtext">{formatTime(comp.start_date)}</small>
                                                                     </div>
@@ -331,14 +331,14 @@ function DashboardRoute() {
                                             <div className="row">
                                                 {dashboardData?.latest_members?.slice(0, 6).map((latestMember) => (
                                                     <div className="col-6" key={latestMember.id}>
-                                                        <div className="event-items text-center">
+                                                        <div className="event-items d-flex text-center">
                                                             {latestMember.profile_image_url ? (
                                                                 <img className="img-fluid event-img" src={latestMember.profile_image_url} alt="Profile" />
                                                             ) : (
-                                                                <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                 </div>
                                                             )}
-                                                            <div className="memtext" id="memname">
+                                                            <div className="memtext mt-4" id="memname">
                                                                 <span>{latestMember.first_name + ' ' + latestMember.last_name}</span>
                                                             </div>
                                                         </div>
@@ -417,12 +417,12 @@ function DashboardRoute() {
                                                                 <img className="img-fluid event-img" src={notice.featured_image_url} alt="News" />
                                                             )}
                                                             {!notice.featured_image_url && (
-                                                                <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                 </div>
                                                             )}
                                                             <div className="event-details">
                                                                 <span id="pname">{notice.title}</span>
-                                                                <div className="event-time" id="edate">
+                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                     <small className="event-date galtext">{formatDate(notice.created_at)}</small><br />
                                                                     <small className="event-time-details galtext">{formatTime(notice.created_at)}</small>
                                                                 </div>
@@ -464,12 +464,12 @@ function DashboardRoute() {
                                                             {news.featured_image_url ? (
                                                                 <img className="img-fluid event-img" src={news.featured_image_url} alt="News" />
                                                             ) : (
-                                                                <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                 </div>
                                                             )}
                                                             <div className="event-details">
                                                                 <span id="pname">{news.title}</span>
-                                                                <div className="event-time" id="edate">
+                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                     <small className="event-date galtext">{formatDate(news.publish_date)}</small><br />
                                                                     <small className="event-time-details galtext">{formatTime(news.publish_date)}</small>
                                                                 </div>
@@ -513,14 +513,14 @@ function DashboardRoute() {
                                             <div className="row">
                                                 {dashboardData?.pages?.map((page, index) => (
                                                     <div className="col-6" key={index}>
-                                                        <div className="event-items text-center">
+                                                        <div className="event-items text-center d-flex">
                                                             {page.featured_image_url ? (
                                                                 <img className="img-fluid event-img" src={page.featured_image_url} alt="Profile" />
                                                             ) : (
-                                                                <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                 </div>
                                                             )}
-                                                            <div className="memtext" id="memname">
+                                                            <div className="memtext mt-4" id="memname">
                                                                 <span>{page.title}</span>
                                                             </div>
                                                         </div>

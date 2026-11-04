@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 
 const authHeaders = () => ({
@@ -199,19 +200,7 @@ function SpeakerClubEvents() {
                                         ))}
                                     </div>
 
-                                    {totalPages > 1 && (
-                                        <div className="dt-paging" style={{ marginTop: '18px', display: "flex", justifyContent: "flex-end" }}>
-                                            <nav aria-label="pagination">
-                                                <button className="dt-paging-button previous" disabled={currentPage === 1} onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>‹</button>
-                                                {Array.from({ length: totalPages }, (_, i) => (
-                                                    <button key={i + 1} className={`dt-paging-button ${currentPage === i + 1 ? "current" : ""}`} onClick={() => setCurrentPage(i + 1)}>
-                                                        {i + 1}
-                                                    </button>
-                                                ))}
-                                                <button className="dt-paging-button next" disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}>›</button>
-                                            </nav>
-                                        </div>
-                                    )}
+                                    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalItems={filteredCompleted.length} pageSize={rowsPerPage} />
                                 </div>
                             </div>
                         </section>

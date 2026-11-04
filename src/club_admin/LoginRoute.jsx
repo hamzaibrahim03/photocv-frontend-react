@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
 import apiClient from "../api/axios";
-import logo from "./assets/images/club.png";
+import logo from "../assets/images/club.png";
 
 const REMEMBERED_EMAIL_KEY = "rememberedEmail";
 
@@ -44,6 +44,7 @@ function LoginRoute() {
                 secretary: "/secretary/dashboard",
                 Secretary: "/secretary/dashboard",
                 super_admin: "/super/dashboard",
+                "Internal Comp Secretary": "/"
             };
             navigate(roleRoutes[role] || "/");
         } catch (err) {

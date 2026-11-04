@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 
 const authHeaders = () => ({
@@ -38,6 +39,8 @@ function SecretaryCompetitionResults() {
     const [published, setPublished] = useState(false);
     const [isPublishing, setIsPublishing] = useState(false);
     const [publishError, setPublishError] = useState("");
+    const [currentPage, setCurrentPage] = useState(1);
+    const rowsPerPage = 12;
 
     useEffect(() => {
         async function getCompetition() {
@@ -83,6 +86,14 @@ function SecretaryCompetitionResults() {
             })
             .sort((a, b) => b.total - a.total);
     }, [entries]);
+    useEffect(() => {
+        setCurrentPage(1);
+    }, [entries]);
+    const totalPages = Math.max(Math.ceil(rows.length / rowsPerPage), 1);
+    const paginatedRows = useMemo(() => {
+        const start = (currentPage - 1) * rowsPerPage;
+        return rows.slice(start, start + rowsPerPage);
+    }, [rows, currentPage]);
 
     const handlePublish = async () => {
         setIsPublishing(true);
@@ -147,7 +158,7 @@ function SecretaryCompetitionResults() {
                 </section>
 
                 <section>
-                    <div className="container">
+                    <div className="container" style={{maxWidth: '1820px'}}>
                         <div style={{ background: "#fff", borderRadius: '12px', boxShadow: "0 0 10px rgba(0,0,0,0.08)", padding: '26px', marginTop: '22px' }}>
                             <h5 style={{ color: "#4c4036", marginBottom: '18px' }}>Competition Results</h5>
                             {rows.length === 0 ? (
@@ -164,24 +175,28 @@ function SecretaryCompetitionResults() {
                                         </tr>
                                     </thead>
                                     <tbody>
-                                        {rows.map(({ entry, judges, total, maxTotal }, index) => (
-                                            <tr key={entry.entry_id} style={{ cursor: "pointer" }} onClick={() => navigate(`/secretary/competitions/${competitionId}/results/${entry.entry_id}`)}>
-                                                <td><img className="row-thumb" src={entry.entry_image} alt={entry.entry_image_title} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} /></td>
-                                                <td>{entry.entry_image_title}</td>
-                                                {[0, 1, 2, 3, 4].map((i) => (
-                                                    <td key={i}>{judges[i] ? `${judges[i].score}/${judges[i].maxScore}` : "---"}</td>
-                                                ))}
-                                                <td>{total}/{maxTotal}</td>
-                                                <td>{ordinal(entry.position) || `${index + 1}${index === 0 ? "st" : index === 1 ? "nd" : index === 2 ? "rd" : "th"}`}</td>
-                                            </tr>
-                                        ))}
+                                        {paginatedRows.map(({ entry, judges, total, maxTotal }, index) => {
+                                            const rank = (currentPage - 1) * rowsPerPage + index;
+                                            return (
+                                                <tr key={entry.entry_id} style={{ cursor: "pointer" }} onClick={() => navigate(`/secretary/competitions/${competitionId}/results/${entry.entry_id}`)}>
+                                                    <td><img className="row-thumb" src={entry.entry_image} alt={entry.entry_image_title} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} /></td>
+                                                    <td>{entry.entry_image_title}</td>
+                                                    {[0, 1, 2, 3, 4].map((i) => (
+                                                        <td key={i}>{judges[i] ? `${judges[i].score}/${judges[i].maxScore}` : "---"}</td>
+                                                    ))}
+                                                    <td>{total}/{maxTotal}</td>
+                                                    <td>{ordinal(entry.position) || `${rank + 1}${rank === 0 ? "st" : rank === 1 ? "nd" : rank === 2 ? "rd" : "th"}`}</td>
+                                                </tr>
+                                            );
+                                        })}
                                     </tbody>
                                 </table>
                             )}
+                            <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalItems={rows.length} pageSize={rowsPerPage} />
                         </div>
 
                         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: '24px' }}>
-                            <button type="button" className="btn" style={{ background: "#99816b", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 28px" }} onClick={() => navigate(-1)}>Back</button>
+                            <button type="button" className="btn" id="e-view" onClick={() => navigate(-1)}>Back</button>
                             {publishError ? <span style={{ color: "#c0392b" }}>{publishError}</span> : null}
                             <button type="button" className="btn" disabled={isPublishing} style={{ background: "#4c4036", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 28px", opacity: isPublishing ? 0.7 : 1 }} onClick={handlePublish}>
                                 {isPublishing ? "Publishing..." : published ? "Published!" : "Publish Results"}

@@ -1,10 +1,11 @@
 import { useEffect, useState } from "react";
-import Hea from '../club_admin/assets/icons/gallery/heart.svg';
-import Com from '../club_admin/assets/icons/gallery/comment.svg';
+import Hea from '../assets/icons/gallery/heart.svg';
+import Com from '../assets/icons/gallery/comment.svg';
 import { useNavigate, useParams } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 import apiClient from "../api/axios";
 
 function SuperProfileDetail() {
@@ -279,15 +280,7 @@ function SuperProfileDetail() {
                                                 </div>
                                             ))}
                                         </div>
-                                        {totalPages > 1 && (
-                                            <div className="super-dt-paging">
-                                                <button disabled={currentPage === 1} onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>‹</button>
-                                                {Array.from({ length: totalPages }, (_, i) => (
-                                                    <button key={i + 1} className={currentPage === i + 1 ? "current" : ""} onClick={() => setCurrentPage(i + 1)}>{i + 1}</button>
-                                                ))}
-                                                <button disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}>›</button>
-                                            </div>
-                                        )}
+                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalItems={profile?.galleries?.length || 0} pageSize={rowsPerPage} />
                                     </div>
 
                                     <button type="button" className="btn" id="e-view" style={{ marginTop: '20px' }} onClick={() => navigate(-1)}>Back</button>

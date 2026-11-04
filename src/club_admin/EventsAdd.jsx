@@ -2,8 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import NavigationRoute from './NavigationRoute';
 import HeaderRoute from './HeaderRoute';
-import Calendar from "../Ryton/extra/CalendarRyton.jsx"
-import Loader from "../Ryton/extra/LoaderAll";
+import Calendar from "../extra/CalendarRyton.jsx"
+import Loader from "../extra/LoaderAll";
 import apiClient from '../api/axios';
 function EventsAdd() {
     const { id } = useParams();
@@ -639,8 +639,8 @@ function EventsAdd() {
                                                             <label className="form-check-label" htmlFor="dropbox">Enable Dropbox uploads</label>
                                                         </div>
                                                         <div className="d-flex gap-2">
-                                                            <button type="button" id="e-view" onClick={() => navigate(-1)}>Back</button>
-                                                            <button type="submit" id="e-edit">Save</button>
+                                                            <button type="button" className='btn' id="e-view" onClick={() => navigate(-1)}>Back</button>
+                                                            <button type="submit" className='btn' id="e-edit">Save</button>
                                                         </div>
                                                     </form>
                                                 </div>
@@ -657,13 +657,13 @@ function EventsAdd() {
                                                             <h5 className="head">Recent Comments</h5>
                                                             {eventExtra.recent_comments?.slice(0, 5)?.map((event) =>
                                                                 event.comments?.map((comment) => (
-                                                                    <div className="event-list" style={{ marginBottom: '10px' }} key={comment.id}>
-                                                                        <div className="event-item">
+                                                                    <div className="event-list" key={comment.id}>
+                                                                        <div className="event-item" style={{marginBottom: '20px'}}>
                                                                             <div className="col-md-2">
                                                                                 {comment.user?.profile_image_url ? (
                                                                                     <img src={comment.user.profile_image_url} alt="Commenter" style={{ width: '50px', height: '50px', objectFit: 'cover' }} />
                                                                                 ) : (
-                                                                                    <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                                    <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                                         <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                                     </div>
                                                                                 )}
@@ -672,7 +672,7 @@ function EventsAdd() {
                                                                                 <p className="text-secondary">{comment.comment}</p>
                                                                             </div>
                                                                             <div className="col-md-5">
-                                                                                <div className="event-time" style={{ textAlign: 'left', width: '90%' }}>
+                                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                     <small className="event-date">{formatDate(comment.created_at)}</small>
                                                                                     <br />
                                                                                     <small className="event-time-details">{formatTime(comment.created_at)}</small>
@@ -686,13 +686,13 @@ function EventsAdd() {
                                                         <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                             <h5 className="head">More Events</h5>
                                                             {eventExtra.random_events?.map((event) => (
-                                                                <div className="event-list" style={{ marginBottom: '10px' }}>
-                                                                    <div key={event.id} className="event-item">
+                                                                <div className="event-list">
+                                                                    <div key={event.id} className="event-item" style={{marginBottom: '20px'}}>
                                                                         <div className="col-md-2">
                                                                             {event.featured_image_url ? (
                                                                                 <img src={event.featured_image_url} alt="Com" style={{ width: '50px', height: '50px' }} />
                                                                             ) : (
-                                                                                <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                                     <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                                 </div>
                                                                             )}
@@ -701,7 +701,7 @@ function EventsAdd() {
                                                                             <p className="text-secondary">{event.name}</p>
                                                                         </div>
                                                                         <div className="col-md-5">
-                                                                            <div className="event-time" style={{ textAlign: 'left', width: '90%' }}>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date">{formatDate(event.event_date)}</small><br />
                                                                                 <small className="event-time-details">{formatTime(event.event_date)}</small>
                                                                             </div>

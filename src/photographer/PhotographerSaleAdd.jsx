@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
 
 function PhotographerSaleAdd() {
@@ -44,7 +44,7 @@ function PhotographerSaleAdd() {
                 ];
                 if (isEditMode) {
                     tasks.push(
-                        apiClient.get(`/photographer/sales/${id}`).then((response) => {
+                        apiClient.get(`/Photographer/sales/${id}`).then((response) => {
                             const sale = response.data?.data;
                             if (!sale) return;
                             setTitle(sale.title || '');
@@ -93,9 +93,9 @@ function PhotographerSaleAdd() {
 
             if (isEditMode) {
                 payload.append('_method', 'PUT');
-                await apiClient.post(`/photographer/sales/${id}`, payload);
+                await apiClient.post(`/Photographer/sales/${id}`, payload);
             } else {
-                await apiClient.post('/photographer/sales', payload);
+                await apiClient.post('/Photographer/sales', payload);
             }
             navigate('/my-sales');
         } catch (error) {

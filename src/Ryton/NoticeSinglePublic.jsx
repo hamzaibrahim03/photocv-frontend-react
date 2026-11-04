@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
-import Navbar from "./extra/Navbar";
-import Loader from './extra/LoaderAll';
+import Navbar from "../extra/Navbar";
+import Loader from '../extra/LoaderAll';
 import he from "he";
 import { NavLink, useNavigate } from "react-router";
 import { useEffect, useState } from "react";
@@ -8,7 +8,6 @@ function NoticeSinglePublic() {
     const navigate = useNavigate();
     const { id } = useParams();
     const [sinnoticeData, setsinnoticeData] = useState([]);
-    const [, setsinnoticeList] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [search, setSearch] = useState("");
     useEffect(() => {
@@ -18,16 +17,6 @@ function NoticeSinglePublic() {
             new window.bootstrap.Carousel(carouselEl)
         }
     }, [id])
-    useEffect(() => {
-        if (search.length >= 3) {
-            fetchSearchedNews(search);
-        } else {
-            setsinnoticeList(
-                sinnoticeData?.news?.original?.data ||
-                []
-            );
-        }
-    }, [search]);
     async function getsinnoticeData(id) {
         try {
             const url = `http://rytonlocal-staging.cameraclub.website:8000/api/v1/club/public/notice/${id}`;
@@ -124,8 +113,8 @@ function NoticeSinglePublic() {
                                                         <div className="d-flex justify-content-between" style={{ width: '850px' }}>
                                                             <h5 className="head" style={{ fontFamily: 'Inter', fontWeight: '500', fontStyle: "Medium", fontSize: "28px", lineHeight: "100%", letterSpacing: "0%", color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color }}>{sinnoticeData?.clubNotice?.original?.data?.title}</h5>
                                                             <div className="d-flex align-items-center gap-2 mb-1">
-                                                                <img src={sinnoticeData?.clubNotice?.original?.data?.notice_type.icon_url} style={{ width: '20px', height: '20px' }} />
-                                                                <h5 className="head m-0" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color, fontWeight: '400', fontStyle: 'Regular', fontSize: '18px', lineHeight: '100%', letterSpacing: '0%' }}>{sinnoticeData?.clubNotice?.original?.data?.notice_type.name}</h5>
+                                                                <img src={sinnoticeData?.clubNotice?.original?.data?.notice_type?.icon_url} style={{ width: '20px', height: '20px' }} />
+                                                                <h5 className="head m-0" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color, fontWeight: '400', fontStyle: 'Regular', fontSize: '18px', lineHeight: '100%', letterSpacing: '0%' }}>{sinnoticeData?.clubNotice?.original?.data?.notice_type?.name}</h5>
                                                             </div>
                                                         </div>
                                                         <p id="edate" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(sinnoticeData?.clubNotice?.original?.data?.created_at)}</p>
@@ -150,11 +139,11 @@ function NoticeSinglePublic() {
                                                         {sinnoticeData?.clubNews?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {sinnoticeData?.clubNews?.slice(0, 3).map((news) => (
-                                                                    <div className="event-item" key={news.id} style={{ marginBottom: '10px' }}>
+                                                                    <div className="event-item" key={news.id} style={{marginBottom: '20px'}}>
                                                                         {news.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={news.featured_image_url} alt={news.title} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                             </div>
                                                                         )}
                                                                         <div className="event-details">
@@ -176,20 +165,26 @@ function NoticeSinglePublic() {
                                                         {sinnoticeData?.events?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {sinnoticeData?.events?.map((ev) => (
-                                                                    <div className="event-item" style={{ marginBottom: '10px' }}>
-                                                                        {ev.featured_image_url ? (
-                                                                            <img className="img-fluid event-img" src={ev.featured_image_url} alt={ev.title} onError={(e) => { e.target.style.display = "none"; }} />
-                                                                        ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
-                                                                            </div>
-                                                                        )}
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className="col-md-2">
+                                                                            {ev.featured_image_url ? (
+                                                                                <img className="img-fluid event-img" src={ev.featured_image_url} alt={ev.title} onError={(e) => { e.target.style.display = "none"; }} />
+                                                                            ) : (
+                                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                                </div>
+                                                                            )}
+                                                                        </div>
                                                                         <div className="event-details">
-                                                                            <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                                <span id="ename">{ev.name}</span>
-                                                                                <span id="espeaker" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>Speaker: {ev.speaker}</span>
+                                                                            <div className="col-md-5">
+                                                                                <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
+                                                                                    <span id="ename">{ev.name}</span>
+                                                                                    <span id="espeaker" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>Speaker: {ev.speaker}</span>
+                                                                                </div>
                                                                             </div>
-                                                                            <div className="event-time" id="edate">
-                                                                                <small className="event-date galtext" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(ev.event_date)}</small><br />
+                                                                            <div className="col-md-5">
+                                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                                    <small className="event-date galtext" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(ev.event_date)}</small><br />
+                                                                                </div>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -206,28 +201,34 @@ function NoticeSinglePublic() {
                                                         {sinnoticeData?.competitions?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {sinnoticeData?.competitions?.map((comp) => (
-                                                                    <div className="event-item" style={{ marginBottom: '10px' }}>
-                                                                        {comp.featured_image_url ? (
-                                                                            <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.title} onError={(e) => { e.target.style.display = "none"; }} />
-                                                                        ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
-                                                                            </div>
-                                                                        )}
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className="col-md-2">
+                                                                            {comp.featured_image_url ? (
+                                                                                <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.title} onError={(e) => { e.target.style.display = "none"; }} />
+                                                                            ) : (
+                                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                                </div>
+                                                                            )}
+                                                                        </div>
                                                                         <div className="event-details">
-                                                                            <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                                <span id="ename">{comp.name}</span>
-                                                                                <span id="espeaker" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color, }}>
-                                                                                    Judge:{" "}
-                                                                                    {comp.judges?.map((judge, index) => (
-                                                                                        <span key={judge.id}>
-                                                                                            {judge.first_name} {judge.last_name}
-                                                                                            {index < comp.judges.length - 1 ? ", " : ""}
-                                                                                        </span>
-                                                                                    ))}
-                                                                                </span>
+                                                                            <div className="col-md-5">
+                                                                                <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
+                                                                                    <span id="ename">{comp.name}</span>
+                                                                                    <span id="espeaker" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color, }}>
+                                                                                        Judge:{" "}
+                                                                                        {comp.judges?.map((judge, index) => (
+                                                                                            <span key={judge.id}>
+                                                                                                {judge.first_name} {judge.last_name}
+                                                                                                {index < comp.judges.length - 1 ? ", " : ""}
+                                                                                            </span>
+                                                                                        ))}
+                                                                                    </span>
+                                                                                </div>
                                                                             </div>
-                                                                            <div className="event-time" id="edate">
-                                                                                <small className="event-date galtext" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(comp.start_date)}</small><br />
+                                                                            <div className="col-md-5">
+                                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                                    <small className="event-date galtext" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(comp.start_date)}</small><br />
+                                                                                </div>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -277,19 +278,19 @@ function NoticeSinglePublic() {
                                             <div className="contact-col">
                                                 <h5 className="head mt-5 mb-5" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Contact</h5>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color }}> {sinnoticeData?.clubSettings?.original?.data?.club.address} </p>
+                                                    <p className="footer-text mb-0" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color }}> {sinnoticeData?.clubSettings?.original?.data?.club?.address} </p>
                                                     <div className="icon-circles ms-3" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-map-marker-alt"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color }}> {sinnoticeData?.clubSettings?.original?.data?.club.phone} </p>
+                                                    <p className="footer-text mb-0" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color }}> {sinnoticeData?.clubSettings?.original?.data?.club?.phone} </p>
                                                     <div className="icon-circles ms-3" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-phone"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item d-flex justify-content-md-end justify-content-center align-items-center" id="cla">
-                                                    <p className="footer-text mb-0" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color }}> {sinnoticeData?.clubSettings?.original?.data?.club.email} </p>
+                                                    <p className="footer-text mb-0" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color }}> {sinnoticeData?.clubSettings?.original?.data?.club?.email} </p>
                                                     <div className="icon-circles ms-3" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-envelope"></i>
                                                     </div>
@@ -342,7 +343,7 @@ function NoticeSinglePublic() {
                             </section>
                             <footer className="site-footer">
                                 <div className="footer-content">
-                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {sinnoticeData?.clubSettings?.original?.data?.club.club_name} </p>
+                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {sinnoticeData?.clubSettings?.original?.data?.club?.club_name} </p>
                                     <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color, fontWeight: 'bold' }}>cameraclub.website</a></p>
                                 </div>
                             </footer>

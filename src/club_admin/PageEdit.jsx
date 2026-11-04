@@ -2,8 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import HeaderRoute from "./HeaderRoute";
 import NavigationRoute from "./NavigationRoute";
-import Loader from "../Ryton/extra/LoaderAll";
-import Calendar from "../Ryton/extra/CalendarRyton";
+import Loader from "../extra/LoaderAll";
+import Calendar from "../extra/CalendarRyton";
 import apiClient from '../api/axios';
 const initialFormData = {
     title: '',
@@ -326,7 +326,7 @@ function PageEdit() {
                                                     <div className="mt-4">
                                                         <div id="news">
                                                             <div className="news-list">
-                                                                <div className="form-containers">
+                                                                <div className="form-containers bg-white p-5">
                                                                     <form onSubmit={submitForm}>
                                                                         <h5>Basic Information</h5>
                                                                         <div className="row">
@@ -510,26 +510,28 @@ function PageEdit() {
                                                     <div id="news">
                                                         <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                             <h5 className="head">Recent Comments on Page</h5>
-                                                            {pageData?.original?.data?.flatMap((page) => page.comments || [])?.slice(0, 4)?.map((comment) => (
-                                                                <div className="event-list" style={{ marginBottom: '10px' }} key={comment.id}>
-                                                                    <div className="event-item">
-                                                                        {comment.user?.profile_image_url ? (
-                                                                            <img className="img-fluid event-img" src={comment.user.profile_image_url} onError={(e) => {
-                                                                                e.currentTarget.style.display = 'none';
-                                                                            }} />
-                                                                        ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
-                                                                                <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
-                                                                            </div>
-                                                                        )}
-                                                                        <div className="event-details">
-                                                                            <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                                <span className="text-secondary">{comment?.comment}</span>
-                                                                            </div>
+                                                            {pageData?.original?.data?.flatMap((page) => page.comments || [])?.slice(0, 5)?.map((comment) => (
+                                                                <div className="event-list" key={comment.id}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className='col-md-2'>
+                                                                            {comment.user?.profile_image_url ? (
+                                                                                <img className="img-fluid event-img" src={comment.user.profile_image_url} onError={(e) => {
+                                                                                    e.currentTarget.style.display = 'none';
+                                                                                }} />
+                                                                            ) : (
+                                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                                    <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
+                                                                                </div>
+                                                                            )}
                                                                         </div>
-                                                                        <div className="event-time" id="edate">
-                                                                            <small className="event-date galtext">{formatDate(comment?.created_at)}</small><br />
-                                                                            <small className="event-time-details galtext">{formatTime(comment?.created_at)}</small>
+                                                                        <div className='col-md-5'>
+                                                                            <span className="text-secondary">{comment?.comment}</span>
+                                                                        </div>
+                                                                        <div className='col-md-5'>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                                <small className="event-date galtext">{formatDate(comment?.created_at)}</small><br />
+                                                                                <small className="event-time-details galtext">{formatTime(comment?.created_at)}</small>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -537,26 +539,28 @@ function PageEdit() {
                                                         </div>
                                                         <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                             <h5 className="head">More Pages</h5>
-                                                            {pageData?.original?.data?.slice(0, 6)?.map((page) => (
-                                                                <div className="event-list" style={{ marginBottom: '10px' }} key={page.id}>
-                                                                    <div className="event-item">
-                                                                        {page.featured_image_url ? (
-                                                                            <img className="img-fluid event-img" src={page.featured_image_url} onError={(e) => {
-                                                                                e.currentTarget.style.display = 'none';
-                                                                            }} />
-                                                                        ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
-                                                                                <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
-                                                                            </div>
-                                                                        )}
-                                                                        <div className="event-details">
-                                                                            <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                                <span className="text-secondary">{page?.title}</span>
-                                                                            </div>
+                                                            {pageData?.original?.data?.slice(0, 5)?.map((page) => (
+                                                                <div className="event-list" key={page.id}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className='col-md-2'>
+                                                                            {page.featured_image_url ? (
+                                                                                <img className="img-fluid event-img" src={page.featured_image_url} onError={(e) => {
+                                                                                    e.currentTarget.style.display = 'none';
+                                                                                }} />
+                                                                            ) : (
+                                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                                    <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
+                                                                                </div>
+                                                                            )}
                                                                         </div>
-                                                                        <div className="event-time" id="edate">
-                                                                            <small className="event-date galtext">{formatDate(page?.created_at)}</small><br />
-                                                                            <small className="event-time-details galtext">{formatTime(page?.created_at)}</small>
+                                                                        <div className='col-md-5'>
+                                                                            <span className="text-secondary">{page?.title}</span>
+                                                                        </div>
+                                                                        <div className='col-md-5'>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                                <small className="event-date galtext">{formatDate(page?.created_at)}</small><br />
+                                                                                <small className="event-time-details galtext">{formatTime(page?.created_at)}</small>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>

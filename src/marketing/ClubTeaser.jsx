@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
-import clubLogo from '../club_admin/assets/images/club.png';
-import banner from '../club_admin/assets/images/dashboard/c1.jpg';
+import clubLogo from '../assets/images/club.png';
+import banner from '../assets/images/dashboard/c1.jpg';
 
 function ClubTeaser() {
     const navigate = useNavigate();

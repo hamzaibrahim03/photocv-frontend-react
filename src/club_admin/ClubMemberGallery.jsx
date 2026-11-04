@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import Calendar from "../Ryton/extra/CalendarRyton"
+import Calendar from "../extra/CalendarRyton"
 import HeaderRoute from "./HeaderRoute"
 import NavigationRoute from "./NavigationRoute"
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
 function ClubMemberGallery() {
     const [isLoading] = useState(false);
     return (

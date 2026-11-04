@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import NavigationRoute from './NavigationRoute';
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
 import HeaderRoute from './HeaderRoute';
 import { API_URL, readApiResponse } from '../api/axios';
 function MemberSingleRequest() {

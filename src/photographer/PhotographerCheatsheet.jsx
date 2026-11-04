@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import m1 from '../club_admin/assets/images/dashboard/m1.png';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import m1 from '../assets/images/dashboard/m1.jpg';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
 
 const STAT_BAR_COLORS = ['#cc445e', '#4c4036', '#99816b'];

@@ -1,12 +1,13 @@
 import React, { useEffect, useMemo, useState } from "react";
 import NavigationRoute from "./NavigationRoute";
 import HeaderRoute from "./HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
-import Ima from "./assets/icons/gallery/image.svg";
-import Hea from "./assets/icons/gallery/heart.svg";
-import Com from "./assets/icons/gallery/comment.svg";
-import Share from "./assets/icons/event_list/share.svg";
-import Book from "./assets/icons/event_list/bookmark.svg";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
+import Ima from "../assets/icons/gallery/image.svg";
+import Hea from "../assets/icons/gallery/heart.svg";
+import Com from "../assets/icons/gallery/comment.svg";
+import Share from "../assets/icons/event_list/share.svg";
+import Book from "../assets/icons/event_list/bookmark.svg";
 import apiClient, { API_URL, readApiResponse } from "../api/axios";
 import { useNavigate } from "react-router";
 function MemberGalleryRoute() {
@@ -277,27 +278,7 @@ function MemberGalleryRoute() {
                         <section className="pb-5 mt-4">
                             <div className="container" style={{ maxWidth: "1820px", }}>
                                 <div className="d-flex justify-content-end align-items-center">
-                                    {totalPages >
-                                        1 && (
-                                            <div className="dt-paging">
-                                                <nav aria-label="pagination">
-                                                    <button className="dt-paging-button previous" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)}>
-                                                        ‹
-                                                    </button>
-                                                    {Array.from({ length: totalPages }, (_, index) => {
-                                                        const page = index + 1; return (
-                                                            <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                                {page}
-                                                            </button>
-                                                        );
-                                                    }
-                                                    )}
-                                                    <button className="dt-paging-button next" disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)}>
-                                                        ›
-                                                    </button>
-                                                </nav>
-                                            </div>
-                                        )}
+                                    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={filteredMemberGalleries.length} pageSize={itemsPerPage} />
                                 </div>
                             </div>
                         </section>

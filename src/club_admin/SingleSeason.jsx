@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 import HeaderRoute from "./HeaderRoute";
 import NavigationRoute from "./NavigationRoute";
 import { useNavigate, useParams } from "react-router";
@@ -158,7 +159,7 @@ function SingleSeason() {
                                     </div>
 
                                     <div className="card-section">
-                                        <div className="stat-card">
+                                        <div className="stat-card" style={{width: '100%'}}>
                                             <small className="ca-details">
                                                 Images
                                             </small>
@@ -182,7 +183,7 @@ function SingleSeason() {
 
                         <section>
                             <div className="container" style={{ maxWidth: "1820px", }} >
-                                <div className="card" style={{ border: 'none' }}>
+                                <div className="card" style={{ border: 'none', background: 'none' }}>
                                     {filteredResults.length === 0 && (
                                         <div style={{ textAlign: "center", padding: "50px", }} >
                                             <h3>
@@ -248,26 +249,7 @@ function SingleSeason() {
                         <section className="pb-5 mt-4">
                             <div className="container" style={{ maxWidth: "1820px", }}>
                                 <div className="d-flex justify-content-end align-items-center">
-                                    {totalPages > 1 && (
-                                        <div className="dt-paging" >
-                                            <nav aria-label="pagination">
-                                                <button className="dt-paging-button previous" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)}>
-                                                    ‹
-                                                </button>
-                                                {Array.from({ length: totalPages }, (_, index) => {
-                                                    const page = index + 1; return (
-                                                        <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                            {page}
-                                                        </button>
-                                                    );
-                                                }
-                                                )}
-                                                <button className="dt-paging-button next" disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)}>
-                                                    ›
-                                                </button>
-                                            </nav>
-                                        </div>
-                                    )}
+                                    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={groupedResults.length} pageSize={itemsPerPage} />
                                 </div>
                             </div>
                         </section>

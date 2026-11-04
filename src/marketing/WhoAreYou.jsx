@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
-import photoLogo from '../club_admin/assets/images/photo.png';
-import clubLogo from '../club_admin/assets/images/club.png';
+import photoLogo from '../assets/images/photo.png';
+import clubLogo from '../assets/images/club.png';
 
 function WhoAreYou() {
     const navigate = useNavigate();

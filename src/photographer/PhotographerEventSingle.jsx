@@ -1,11 +1,11 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
 import dayjs from 'dayjs';
-import Calendar from '../Ryton/extra/CalendarRyton';
+import Calendar from '../extra/CalendarRyton';
 function PhotographerEventSingle() {
     const navigate = useNavigate();
     const { id } = useParams();
@@ -223,9 +223,9 @@ function PhotographerEventSingle() {
                                             </div>
                                             <div className="bg-white rounded shadow-sm p-4 d-flex flex-column" style={{ minHeight: '300px' }}>
                                                 <h5 className="head mb-5">Recent Comments</h5>
-                                                <div className="d-flex flex-column gap-3 mb-4">
-                                                    {recentComments.slice(0, 4).map(comment => (
-                                                        <div key={comment.comment_id} className="row align-items-center mb-3">
+                                                <div className="event-list">
+                                                    {recentComments.slice(0, 5).map(comment => (
+                                                        <div key={comment.comment_id} className="event-item" style={{marginBottom: '20px'}}>
                                                             <div className="col-2">
                                                                 <div className="rounded-circle bg-secondary d-flex align-items-center justify-content-center text-white" style={{ width: '36px', height: '36px' }}>
                                                                     <i className="fa-regular fa-user"></i>

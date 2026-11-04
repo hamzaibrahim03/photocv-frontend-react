@@ -1,9 +1,9 @@
-import Navbar from "./extra/Navbar";
+import Navbar from "../extra/Navbar";
 import { useEffect, useMemo, useState } from "react";
-import Loader from './extra/LoaderAll';
+import Loader from '../extra/LoaderAll';
 import { NavLink, useNavigate, useParams } from "react-router";
-import Hea from "./assets/icons/gallery/heart.svg"
-import Com from "./assets/icons/gallery/comment.svg"
+import Hea from "../assets/icons/gallery/heart.svg"
+import Com from "../assets/icons/gallery/comment.svg"
 function RytonMemberGallerySingle() {
     const navigate = useNavigate();
     const { id } = useParams();
@@ -377,7 +377,7 @@ function RytonMemberGallerySingle() {
                             </section>
                             <footer className="site-footer">
                                 <div className="footer-content">
-                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {membergallerydata?.clubSettings?.original?.data?.club.club_name} </p>
+                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {membergallerydata?.clubSettings?.original?.data?.club?.club_name} </p>
                                     <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank" style={{ color: membergallerydata?.clubSettings?.original?.data?.settings?.text_color, fontWeight: 'bold' }}>cameraclub.website</a></p>
                                 </div>
                             </footer>

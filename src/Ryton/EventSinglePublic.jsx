@@ -1,9 +1,9 @@
 import { useParams } from "react-router";
-import Navbar from "./extra/Navbar";
-import Loader from './extra/LoaderAll';
-import Calendar from './extra/CalendarRyton'
-import Event from "./assets/icons/navigation/events.svg"
-import Competition from "./assets/icons/navigation/competition.svg"
+import Navbar from "../extra/Navbar";
+import Loader from '../extra/LoaderAll';
+import Calendar from '../extra/CalendarRyton'
+import Event from "../assets/icons/navigation/events.svg"
+import Competition from "../assets/icons/navigation/competition.svg"
 import { useState, useEffect } from "react";
 import he from "he";
 import { NavLink, useNavigate } from "react-router";
@@ -11,7 +11,6 @@ function EventSinglePublic() {
     const navigate = useNavigate();
     const { id } = useParams();
     const [sineventData, setsineventData] = useState([]);
-    const [, setsinEventsList] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [search, setSearch] = useState("");
     useEffect(() => {
@@ -21,16 +20,6 @@ function EventSinglePublic() {
             new window.bootstrap.Carousel(carouselEl)
         }
     }, [id])
-    useEffect(() => {
-        if (search.length >= 3) {
-            fetchSearchedEvents(search);
-        } else {
-            setsinEventsList(
-                sineventData?.events?.original?.data?.original?.data ||
-                []
-            );
-        }
-    }, [search]);
     async function getsineventData(id) {
         try {
             const url = `http://rytonlocal-staging.cameraclub.website:8000/api/v1/club/public/event/${id}`;
@@ -324,11 +313,11 @@ function EventSinglePublic() {
                                                         {sineventData?.competitions?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {sineventData.competitions.map((comp) => (
-                                                                    <div className="event-item" key={comp.id}>
+                                                                    <div className="event-item" key={comp.id} style={{marginBottom: '20px'}}>
                                                                         {comp.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.name} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                             </div>
                                                                         )}
                                                                         <div className="event-details">
@@ -344,7 +333,7 @@ function EventSinglePublic() {
                                                                                     ))}
                                                                                 </span>
                                                                             </div>
-                                                                            <div className="event-time" id="edate">
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date galtext" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.accent_color, }}>
                                                                                     {formatDate(comp.start_date)}
                                                                                 </small>
@@ -436,19 +425,19 @@ function EventSinglePublic() {
                                             <div className="contact-col">
                                                 <h5 className="head mt-5 mb-5" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Contact</h5>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.text_color }}> {sineventData?.clubSettings?.original?.data?.club.address} </p>
+                                                    <p className="footer-text mb-0" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.text_color }}> {sineventData?.clubSettings?.original?.data?.club?.address} </p>
                                                     <div className="icon-circles ms-3" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: sineventData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-map-marker-alt"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.text_color }}> {sineventData?.clubSettings?.original?.data?.club.phone} </p>
+                                                    <p className="footer-text mb-0" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.text_color }}> {sineventData?.clubSettings?.original?.data?.club?.phone} </p>
                                                     <div className="icon-circles ms-3" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: sineventData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-phone"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item d-flex justify-content-md-end justify-content-center align-items-center" id="cla">
-                                                    <p className="footer-text mb-0" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.text_color }}> {sineventData?.clubSettings?.original?.data?.club.email} </p>
+                                                    <p className="footer-text mb-0" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.text_color }}> {sineventData?.clubSettings?.original?.data?.club?.email} </p>
                                                     <div className="icon-circles ms-3" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: sineventData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-envelope"></i>
                                                     </div>
@@ -501,7 +490,7 @@ function EventSinglePublic() {
                             </section>
                             <footer className="site-footer">
                                 <div className="footer-content">
-                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {sineventData?.clubSettings?.original?.data?.club.club_name} </p>
+                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {sineventData?.clubSettings?.original?.data?.club?.club_name} </p>
                                     <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank" style={{ color: sineventData?.clubSettings?.original?.data?.settings?.text_color, fontWeight: 'bold' }}>cameraclub.website</a></p>
                                 </div>
                             </footer>

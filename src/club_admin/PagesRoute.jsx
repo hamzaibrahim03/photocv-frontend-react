@@ -1,15 +1,16 @@
 import { useNavigate } from "react-router";
-import Calendar from "../Ryton/extra/CalendarRyton"
+import Calendar from "../extra/CalendarRyton"
 import HeaderRoute from "./HeaderRoute"
 import NavigationRoute from "./NavigationRoute"
 import { useEffect, useMemo, useState } from "react";
-import Loader from "../Ryton/extra/LoaderAll";
-import Pro from "./assets/icons/event_list/pro.svg"
-import Cal from "./assets/icons/event_list/cal.svg"
-import Cam from "./assets/icons/event_list/cam.svg"
-import Mess from "./assets/icons/event_list/mess.svg"
-import Share from "./assets/icons/event_list/share.svg"
-import Books from "./assets/icons/event_list/bookmark.svg"
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
+import Pro from "../assets/icons/event_list/pro.svg"
+import Cal from "../assets/icons/event_list/cal.svg"
+import Cam from "../assets/icons/event_list/cam.svg"
+import Mess from "../assets/icons/event_list/mess.svg"
+import Share from "../assets/icons/event_list/share.svg"
+import Books from "../assets/icons/event_list/bookmark.svg"
 
 const CATALOG_API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 function PagesRoute() {
@@ -206,24 +207,7 @@ function PagesRoute() {
                                                             <div className="text-center text-muted">No pages found.</div>
                                                         )}
                                                     </div>
-                                                    <div className="dt-paging">
-                                                        <nav aria-label="pagination">
-                                                            <button className={`dt-paging-button previous ${currentPage === 1 ? "disabled" : ""}`} disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} aria-label="Previous">
-                                                                ‹
-                                                            </button>
-                                                            {Array.from({ length: totalPages }, (_, index) => {
-                                                                const page = index + 1;
-                                                                return (
-                                                                    <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                                        {page}
-                                                                    </button>
-                                                                );
-                                                            })}
-                                                            <button className={`dt-paging-button next ${currentPage === totalPages ? "disabled" : ""}`} disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)} aria-label="Next">
-                                                                ›
-                                                            </button>
-                                                        </nav>
-                                                    </div>
+                                                    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={filteredPages.length} pageSize={rowsPerPage} />
                                                 </div>
                                             </section>
                                         </div>
@@ -232,24 +216,26 @@ function PagesRoute() {
                                                 <div className="container" style={{ maxWidth: '1820px' }} id="e-right">
                                                     <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                         <h5 className="head">Recent Comments on Pages</h5>
-                                                        {pagesData?.original?.data?.flatMap((page) => page.comments || [])?.slice(0, 4)?.map((comment) => (
-                                                            <div className="event-list" style={{ marginBottom: '10px' }} key={comment.id}>
-                                                                <div key={comment.id} className="event-item">
-                                                                    {comment.user?.profile_image_url ? (
-                                                                        <img className="img-fluid event-img" src={comment.user.profile_image_url} />
-                                                                    ) : (
-                                                                        <div className="event-img fallback-box d-flex justify-content-center align-items-center">
-                                                                            <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
-                                                                        </div>
-                                                                    )}
-                                                                    <div className="event-details">
-                                                                        <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                            <span className="text-secondary">{comment.comment}</span>
-                                                                        </div>
+                                                        {pagesData?.original?.data?.flatMap((page) => page.comments || [])?.slice(0, 5)?.map((comment) => (
+                                                            <div className="event-list" key={comment.id}>
+                                                                <div key={comment.id} className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className='col-md-2'>
+                                                                        {comment.user?.profile_image_url ? (
+                                                                            <img className="img-fluid event-img" src={comment.user.profile_image_url} />
+                                                                        ) : (
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                                <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
+                                                                            </div>
+                                                                        )}
                                                                     </div>
-                                                                    <div className="event-time" id="edate">
-                                                                        <small className="event-date galtext">{formatDate(comment.created_at)}</small><br />
-                                                                        <small className="event-time-details galtext">{formatTime(comment.created_at)}</small>
+                                                                    <div className='col-md-5'>
+                                                                        <p className="text-secondary">{comment.comment}</p>
+                                                                    </div>
+                                                                    <div className='col-md-5'>
+                                                                        <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                            <small className="event-date galtext">{formatDate(comment.created_at)}</small><br />
+                                                                            <small className="event-time-details galtext">{formatTime(comment.created_at)}</small>
+                                                                        </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -259,17 +245,19 @@ function PagesRoute() {
                                                         <h5 className="head">More Pages</h5>
                                                         {(pagesExtra.random_pages || []).map((page) => (
                                                             <div className="event-list">
-                                                                <div className="event-item" style={{ marginBottom: '10px' }} key={page.id}>
-                                                                    {page.featured_image_url ? (
-                                                                        <img className="img-fluid event-img" src={page.featured_image_url} />
-                                                                    ) : (
-                                                                        <div className="event-img fallback-box d-flex justify-content-center align-items-center"></div>
-                                                                    )}
-                                                                    <div className="event-details">
-                                                                        <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                            <span className="text-secondary">{page.title}</span>
-                                                                        </div>
-                                                                        <div className="event-time" id="edate">
+                                                                <div className="event-item" style={{marginBottom: '20px'}} key={page.id}>
+                                                                    <div className='col-md-2'>
+                                                                        {page.featured_image_url ? (
+                                                                            <img className="img-fluid event-img" src={page.featured_image_url} />
+                                                                        ) : (
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center"></div>
+                                                                        )}
+                                                                    </div>
+                                                                    <div className='col-md-5'>
+                                                                        <p className="text-secondary">{page.title}</p>
+                                                                    </div>
+                                                                    <div className='col-md-5'>
+                                                                        <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="event-date galtext">{formatDate(page.created_at)}</small><br />
                                                                             <small className="event-time-details galtext">{formatTime(page.created_at)}</small>
                                                                         </div>

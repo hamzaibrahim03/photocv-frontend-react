@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useSearchParams, useNavigate } from "react-router";
-import Loader from './extra/LoaderAll';
+import Loader from '../extra/LoaderAll';
 import CommentsDrawMember from "./CommentsDrawMember";
 import Lightbox from "yet-another-react-lightbox";
 import "yet-another-react-lightbox/styles.css";
@@ -10,11 +10,22 @@ function RytonMemberSlide() {
     const [isLoading, setIsLoading] = useState(true);
     const thumbContainer = useRef(null);
     const thumbRefs = useRef([]);
+    const imageWrapperRef = useRef(null);
+    const [imageHeight, setImageHeight] = useState(null);
     const [searchParams] = useSearchParams();
     const galleryId = searchParams.get("gallery");
     const [showComments, setShowComments] = useState(false);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [lightboxVisible, setLightboxVisible] = useState(false);
+    const measureImageHeight = () => {
+        if (imageWrapperRef.current) {
+            setImageHeight(imageWrapperRef.current.offsetHeight);
+        }
+    };
+    const toggleComments = (open) => {
+        setShowComments(open);
+        setTimeout(measureImageHeight, 320);
+    };
     async function getMemberData() {
         try {
             const url = `http://rytonlocal-staging.cameraclub.website:8000/api/v1/club/public/member/${galleryId}/galleries`
@@ -106,6 +117,12 @@ function RytonMemberSlide() {
             });
         }
     }, [currentIndex]);
+    useEffect(() => {
+        if (!imageWrapperRef.current) return;
+        const observer = new ResizeObserver(measureImageHeight);
+        observer.observe(imageWrapperRef.current);
+        return () => observer.disconnect();
+    }, []);
     console.log("Images:", images);
     console.log("Current Index:", currentIndex);
     console.log("Current:", current);
@@ -131,18 +148,21 @@ function RytonMemberSlide() {
                                     <button className="nav-arrow left" onClick={prev}>
                                         ‹
                                     </button>
-                                    <div className="image-wrapper">
+                                    <div className="image-wrapper" ref={imageWrapperRef}>
                                         {current && (
-                                            <img src={current.image} alt="" className="main-image" onClick={openLightbox} />
+                                            <img src={current.image} alt="" className="main-image" onClick={openLightbox} onLoad={measureImageHeight} />
                                         )}
                                         <button className="expand-btn" onClick={openFullscreen}>
                                             ⤢
                                         </button>
+                                        <button className="nav-arrow right" onClick={next}>
+                                            ›
+                                        </button>
+                                        {showComments && current && (
+                                            <CommentsDrawMember key={current.id} photo={current} onClose={() => toggleComments(false)} maxHeight={imageHeight} />
+                                        )}
                                     </div>
-                                    <button className="nav-arrow right" onClick={next}>
-                                        ›
-                                    </button>
-                                    <button className="open-comments" onClick={() => setShowComments(true)}>
+                                    <button className="open-comments" onClick={() => toggleComments(true)}>
                                         ❮
                                     </button>
                                 </div>
@@ -170,9 +190,6 @@ function RytonMemberSlide() {
                                         ))}
                                     </div>
                                 </div>
-                                {showComments && current && (
-                                    <CommentsDrawMember key={current.id} photo={current} onClose={() => setShowComments(false)} />
-                                )}
                                 <Lightbox open={lightboxVisible} close={closeLightbox} slides={lightboxImages} index={currentIndex} />
                             </section>
                             <footer className="site-footer">

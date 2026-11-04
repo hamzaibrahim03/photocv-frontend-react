@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
 
 function MySales() {
@@ -26,7 +26,7 @@ function MySales() {
     async function loadSales() {
         setSalesLoading(true);
         try {
-            const response = await apiClient.get('/photographer/sales');
+            const response = await apiClient.get('/Photographer/sales');
             setSales(response.data?.data || response.data || []);
         } catch (error) {
             console.error('Error loading sales:', error);
@@ -38,7 +38,7 @@ function MySales() {
     async function loadBrowseSales() {
         setBrowseLoading(true);
         try {
-            const response = await apiClient.get('/photographer/sales/browse');
+            const response = await apiClient.get('/Photographer/sales/browse');
             setBrowseSales(response.data?.data || response.data || []);
         } catch (error) {
             console.error('Error loading photos for sale:', error);
@@ -68,7 +68,7 @@ function MySales() {
     async function handleRequest(id) {
         setRequestingId(id);
         try {
-            await apiClient.post(`/photographer/sales/${id}/request`);
+            await apiClient.post(`/Photographer/sales/${id}/request`);
             setRequestedIds((prev) => new Set(prev).add(id));
         } catch (error) {
             console.error('Error requesting photo:', error);

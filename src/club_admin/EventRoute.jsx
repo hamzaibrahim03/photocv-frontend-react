@@ -1,21 +1,22 @@
 import { useNavigate } from "react-router";
-import Calendar from "../Ryton/extra/CalendarRyton"
+import Calendar from "../extra/CalendarRyton"
 import HeaderRoute from "./HeaderRoute"
 import NavigationRoute from "./NavigationRoute"
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 import { useEffect, useMemo, useState, useRef } from "react";
-import Video from "./assets/icons/quick_event/video.svg"
-import Star from "./assets/icons/quick_event/star.svg"
-import Set from "./assets/icons/quick_event/set.svg"
-import Stick from "./assets/icons/quick_event/stick.svg"
-import Camera from "./assets/icons/quick_event/camera.svg"
-import Project from "./assets/icons/quick_event/project.svg"
-import Pro from "./assets/icons/event_list/pro.svg"
-import Cal from "./assets/icons/event_list/cal.svg"
-import Cam from "./assets/icons/event_list/cam.svg"
-import Mess from "./assets/icons/event_list/mess.svg"
-import Share from "./assets/icons/event_list/share.svg"
-import Book from "./assets/icons/event_list/bookmark.svg"
+import Video from "../assets/icons/quick_event/video.svg"
+import Star from "../assets/icons/quick_event/star.svg"
+import Set from "../assets/icons/quick_event/set.svg"
+import Stick from "../assets/icons/quick_event/stick.svg"
+import Camera from "../assets/icons/quick_event/camera.svg"
+import Project from "../assets/icons/quick_event/project.svg"
+import Pro from "../assets/icons/event_list/pro.svg"
+import Cal from "../assets/icons/event_list/cal.svg"
+import Cam from "../assets/icons/event_list/cam.svg"
+import Mess from "../assets/icons/event_list/mess.svg"
+import Share from "../assets/icons/event_list/share.svg"
+import Book from "../assets/icons/event_list/bookmark.svg"
 import apiClient from "../api/axios";
 function EventRoute() {
     const navigate = useNavigate();
@@ -441,7 +442,7 @@ function EventRoute() {
                                                                                                         Save to Library
                                                                                                     </p>
                                                                                                     {["Events", "Competitions", "Notices", "Galleries", "News"].map((cat) => (
-                                                                                                        <div key={cat} style={{ padding: "7px 10px", cursor: "pointer", borderRadius: "4px", fontSize: "13px", color: "#555" }} onMouseEnter={(e) => { e.currentTarget.style.background = "#f5f0eb"; }} onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }} onClick={() => { saveToLibrary(event, cat); }}>
+                                                                                                        <div key={cat} style={{ padding: "7px 10px", cursor: "pointer", borderRadius: "4px", fontSize: "13px", color: "#555" }} onMouseEnter={(e) => { e.currentTarget.style.background = "#f5f0eb"; }} onMouseLeave={(e) => { e.currentTarget.style.background = "transparent"; }} onClick={() => { toggleBookmark(event, cat); }}>
                                                                                                             📁 {cat}
                                                                                                         </div>
                                                                                                     ))}
@@ -460,24 +461,7 @@ function EventRoute() {
                                                             <div className="text-center text-muted">No events found.</div>
                                                         )}
                                                     </div>
-                                                    <div className="dt-paging">
-                                                        <nav aria-label="pagination">
-                                                            <button className={`dt-paging-button previous ${currentPage === 1 ? "disabled" : ""}`} disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} aria-label="Previous">
-                                                                ‹
-                                                            </button>
-                                                            {Array.from({ length: totalPages }, (_, index) => {
-                                                                const page = index + 1;
-                                                                return (
-                                                                    <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                                        {page}
-                                                                    </button>
-                                                                );
-                                                            })}
-                                                            <button className={`dt-paging-button next ${currentPage === totalPages ? "disabled" : ""}`} disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)} aria-label="Next">
-                                                                ›
-                                                            </button>
-                                                        </nav>
-                                                    </div>
+                                                    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={filteredEvents.length} pageSize={rowsPerPage} />
                                                 </div>
                                             </section>
                                         </div>
@@ -492,12 +476,12 @@ function EventRoute() {
                                                             <h5 className="head">Recent Comments</h5>
                                                             {eventData?.original?.data?.flatMap((event) => event.comments || [])?.slice(0, 5)?.map((comment) => (
                                                                 <div className="event-list">
-                                                                    <div key={comment.id} className="event-item">
+                                                                    <div key={comment.id} className="event-item" style={{marginBottom: '20px'}}>
                                                                         <div className="col-md-2">
                                                                             {comment.user?.profile_image_url ? (
                                                                                 <img src={comment.user?.profile_image_url} alt="Com" style={{ width: '50px', height: '50px' }} />
                                                                             ) : (
-                                                                                <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                                     <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                                 </div>
                                                                             )}
@@ -506,7 +490,7 @@ function EventRoute() {
                                                                             <p className="text-secondary">{comment.comment}</p>
                                                                         </div>
                                                                         <div className="col-md-5">
-                                                                            <div className="event-time" style={{ textAlign: 'left', width: '90%' }}>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date">{formatDate(comment.created_at)}</small><br />
                                                                                 <small className="event-time-details">{formatTime(comment.created_at)}</small>
                                                                             </div>

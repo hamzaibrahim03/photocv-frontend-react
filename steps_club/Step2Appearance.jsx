@@ -385,7 +385,7 @@ function Step2Appearance() {
                                     <h5 style={{ color: '#cc445e', margin: '0' }}>Color Palette and Font Generator</h5>
                                     <p style={{ color: '#777', fontSize: '13px', margin: '4px 0 0' }}>Generate fresh color palettes and font combos based on your principles.</p>
                                 </div>
-                                <div style={{ display: 'flex', gap: '8 px' }}>
+                                <div className="button-group">
                                     <button type="button" className="btn" id="edit" style={{ width: '135px', maxWidth: '135px' }} onClick={regenerateAll}><i className="fas fa-rotate"></i> Regenerate</button>
                                     <button type="button" className="btn" id="e-view" onClick={() => setShowGenerator(false)}>Close</button>
                                 </div>
@@ -394,9 +394,9 @@ function Step2Appearance() {
                             <h6 style={{ marginTop: '20px' }}>Theme & Colors</h6>
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(260px, 1fr))', gap: '14px' }}>
                                 {generatedPalettes.map((palette, idx) => (
-                                    <div key={palette.id} style={{ border: '1px solid #e5ded7', borderRadius: '8px', padding: '12px' }}>
-                                        <div style={{ fontSize: '12px', fontWeight: '600', color: '#99816b', marginBottom: '8 px' }}>Color Option {String(idx + 1).padStart(2, '0')}</div>
-                                        <div style={{ display: 'flex', gap: '8px', cursor: 'pointer' }} onClick={() => applyPalette(palette)} title="Apply this whole palette">
+                                    <div key={palette.id} style={{ border: '1px solid #e5ded7', borderRadius: '8px', padding: '12px 25px' }}>
+                                        <div style={{ fontSize: '12px', fontWeight: '600', color: '#99816b', marginBottom: '8px' }}>Color Option {String(idx + 1).padStart(2, '0')}</div>
+                                        <div style={{ display: 'flex', gap: '18px', cursor: 'pointer' }} onClick={() => applyPalette(palette)} title="Apply this whole palette">
                                             {COLOR_ROLES.map(({ key, label }) => (
                                                 <div key={key} style={{ textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
                                                     <div style={{ width: '34px', height: '28px', borderRadius: '6px', backgroundColor: palette.colors[key], border: '1px solid rgba(0,0,0,0.1)', cursor: 'pointer' }} onClick={() => applySwatch(palette, key)} title={`Use this ${label.toLowerCase()} color`} ></div>
@@ -434,7 +434,7 @@ function Step2Appearance() {
                                             Join Now
                                         </button>
                                     </div>
-                                    <p style={{ ...previewBodyStyle, fontSize: '13px', maxWidth: '480px' }}>
+                                    <p style={{ ...previewBodyStyle, fontSize: '13px' }}>
                                         {formData.header_description || 'A friendly community of photographers sharing their passion, running competitions, and celebrating great images together.'}
                                     </p>
                                     <div style={{ display: 'flex', gap: '10px', marginTop: '16px' }}>

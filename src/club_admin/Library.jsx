@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
 import HeaderRoute from "./HeaderRoute";
 import NavigationRoute from "./NavigationRoute";
 import SavedLibraryCard from "./SavedLibrary";
-import Calendar from "../Ryton/extra/CalendarRyton";
+import Calendar from "../extra/CalendarRyton";
 import apiClient from "../api/axios";
 function Library() {
     const [isLoading, setIsLoading] = useState(true);

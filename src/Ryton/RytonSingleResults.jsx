@@ -1,9 +1,10 @@
-import Navbar from "./extra/Navbar";
+import Navbar from "../extra/Navbar";
 import apiClient from "../api/axios";
-import Loader from './extra/LoaderAll';
-import Calendar from './extra/CalendarRyton'
-import Event from "./assets/icons/navigation/events.svg"
-import Competition from "./assets/icons/navigation/competition.svg"
+import Loader from '../extra/LoaderAll';
+import Calendar from '../extra/CalendarRyton'
+import Event from "../assets/icons/navigation/events.svg"
+import Competition from "../assets/icons/navigation/competition.svg"
+import Pagination from "../extra/Pagination";
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useNavigate, useParams } from "react-router"
 function RytonSingleResults() {
@@ -12,7 +13,8 @@ function RytonSingleResults() {
     const [compData, setcompData] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
     const [activeFilter, setActiveFilter] = useState("");
-    const [, setCurrentPage] = useState(1);
+    const [currentPage, setCurrentPage] = useState(1);
+    const rowsPerPage = 12;
     const [, setCompsList] = useState([]);
     const [filters, setFilters] = useState([]);
     const [search, setSearch] = useState("");
@@ -148,67 +150,67 @@ function RytonSingleResults() {
         switch (position) {
             case 1:
                 return {
-                    src: new URL('./assets/icons/positions/1.svg',
+                    src: new URL('../assets/icons/positions/1.svg',
                         import.meta.url).href, name: 'First Medal'
                 };
             case 2:
                 return {
-                    src: new URL('./assets/icons/positions/2.svg',
+                    src: new URL('../assets/icons/positions/2.svg',
                         import.meta.url).href, name: 'Second Medal'
                 };
             case 3:
                 return {
-                    src: new URL('./assets/icons/positions/3.svg',
+                    src: new URL('../assets/icons/positions/3.svg',
                         import.meta.url).href, name: 'Third Medal'
                 };
             case 4:
                 return {
-                    src: new URL('./assets/icons/positions/4.svg',
+                    src: new URL('../assets/icons/positions/4.svg',
                         import.meta.url).href, name: 'Forth Medal'
                 };
             case 5:
                 return {
-                    src: new URL('./assets/icons/positions/5.svg',
+                    src: new URL('../assets/icons/positions/5.svg',
                         import.meta.url).href, name: 'Fifth Medal'
                 };
             case 6:
                 return {
-                    src: new URL('./assets/icons/positions/6.svg',
+                    src: new URL('../assets/icons/positions/6.svg',
                         import.meta.url).href, name: 'Sixth Medal'
                 };
             case 7:
                 return {
-                    src: new URL('./assets/icons/positions/7.svg',
+                    src: new URL('../assets/icons/positions/7.svg',
                         import.meta.url).href, name: 'Seventh Medal'
                 };
             case 8:
                 return {
-                    src: new URL('./assets/icons/positions/8.svg',
+                    src: new URL('../assets/icons/positions/8.svg',
                         import.meta.url).href, name: 'Eighth Medal'
                 };
             case 9:
                 return {
-                    src: new URL('./assets/icons/positions/9.svg',
+                    src: new URL('../assets/icons/positions/9.svg',
                         import.meta.url).href, name: 'Ninth Medal'
                 };
             case 10:
                 return {
-                    src: new URL('./assets/icons/positions/c.svg',
+                    src: new URL('../assets/icons/positions/c.svg',
                         import.meta.url).href, name: 'Commended'
                 };
             case 11:
                 return {
-                    src: new URL('./assets/icons/positions/h.svg',
+                    src: new URL('../assets/icons/positions/h.svg',
                         import.meta.url).href, name: 'Highly'
                 };
             case 12:
                 return {
-                    src: new URL('./assets/icons/positions/i.svg',
+                    src: new URL('../assets/icons/positions/i.svg',
                         import.meta.url).href, name: 'Intermediate'
                 };
             default:
                 return {
-                    src: new URL('./assets/icons/positions/i.svg',
+                    src: new URL('../assets/icons/positions/i.svg',
                         import.meta.url).href, name: 'Intermediate'
                 };
         }
@@ -222,7 +224,20 @@ function RytonSingleResults() {
         const endYear = startYear + 1;
         return `Season ${startYear}-${endYear}`;
     };
-    const entries = compData?.competitionResult?.original?.data?.entries || [];
+    const entries = useMemo(
+        () => compData?.competitionResult?.original?.data?.entries || [],
+        [compData]
+    );
+    const totalPages = Math.max(Math.ceil(entries.length / rowsPerPage), 1);
+    const paginatedEntries = useMemo(() => {
+        const start = (currentPage - 1) * rowsPerPage;
+        return entries.slice(start, start + rowsPerPage);
+    }, [entries, currentPage]);
+    const goToPage = (page) => {
+        if (page >= 1 && page <= totalPages) {
+            setCurrentPage(page);
+        }
+    };
     const suggestion = useMemo(() => {
         if (!Array.isArray(compData?.clubGalleries)) return [];
         return compData?.clubGalleries.map((club) => {
@@ -386,7 +401,7 @@ function RytonSingleResults() {
                                         {competitionTitle()} - {competitionSeason()}
                                     </h2>
                                     <div className="result-grid">
-                                        {entries.map((item, index) => (
+                                        {paginatedEntries.map((item, index) => (
                                             <div key={item.id || index} className="gallery-card" onClick={() => openSlide(item)}>
                                                 <img src={item.entry_image} className="gallery-img" style={{ width: '449px', height: '384px' }} />
                                                 <div className="overlay">
@@ -399,6 +414,7 @@ function RytonSingleResults() {
                                             </div>
                                         ))}
                                     </div>
+                                    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={entries.length} pageSize={rowsPerPage} />
                                 </div>
                             </section>
                             <section>
@@ -460,19 +476,19 @@ function RytonSingleResults() {
                                             <div className="contact-col">
                                                 <h5 className="head mt-5 mb-5" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Contact</h5>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club.address} </p>
+                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club?.address} </p>
                                                     <div className="icon-circles ms-3" style={{ color: compData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: compData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-map-marker-alt"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club.phone} </p>
+                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club?.phone} </p>
                                                     <div className="icon-circles ms-3" style={{ color: compData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: compData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-phone"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item d-flex justify-content-md-end justify-content-center align-items-center" id="cla">
-                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club.email} </p>
+                                                    <p className="footer-text mb-0" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}> {compData?.clubSettings?.original?.data?.club?.email} </p>
                                                     <div className="icon-circles ms-3" style={{ color: compData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: compData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-envelope"></i>
                                                     </div>
@@ -525,7 +541,7 @@ function RytonSingleResults() {
                             </section>
                             <footer className="site-footer">
                                 <div className="footer-content">
-                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {compData?.clubSettings?.original?.data?.club.club_name} </p>
+                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {compData?.clubSettings?.original?.data?.club?.club_name} </p>
                                     <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color, fontWeight: 'bold' }}>cameraclub.website</a></p>
                                 </div>
                             </footer>

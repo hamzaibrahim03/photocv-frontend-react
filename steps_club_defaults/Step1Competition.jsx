@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
-import Loader from '../src/Ryton/extra/LoaderAll';
-import Calendar from '../src/Ryton/extra/CalendarRyton';
+import Loader from '../src/extra/LoaderAll';
+import Calendar from '../src/extra/CalendarRyton';
 import apiClient from '../src/api/axios';
 function ResultToggle({ label, checked, onChange }) {
     return (
@@ -13,10 +13,26 @@ function ResultToggle({ label, checked, onChange }) {
         </div>
     );
 }
+const CATALOG_FIELDS = [
+    { type: 'competition_type', key: 'competitionTypes' },
+    { type: 'judging_type', key: 'judgingTypes' },
+    { type: 'competition_theme', key: 'themes' },
+    { type: 'competition_catagories', key: 'categories' },
+    { type: 'competition_voting_method', key: 'votingMethods' },
+    { type: 'competition_result_method', key: 'resultMethods' },
+];
 function Step1Competition() {
     const navigate = useNavigate();
     const { id } = useParams();
     const [isLoading, setIsLoading] = useState(true);
+    const [catalogs, setCatalogs] = useState({
+        competitionTypes: [],
+        judgingTypes: [],
+        themes: [],
+        categories: [],
+        votingMethods: [],
+        resultMethods: [],
+    });
     const [formData, setFormData] = useState({
         name: '',
         competition_type_id: '',
@@ -116,8 +132,7 @@ function Step1Competition() {
             return prev.slice(0, count);
         });
     };
-    const [recentSubmissions, setRecentSubmissions] = useState([]);
-    const [moreCompetitions, setMoreCompetitions] = useState([]);
+    const [competitionExtra, setCompetitionExtra] = useState({});
     const [isSaving, setIsSaving] = useState(false);
     useEffect(() => {
         loadPage();
@@ -125,19 +140,21 @@ function Step1Competition() {
     const loadPage = async () => {
         setIsLoading(true);
         try {
-            const [competitionsRes] = await Promise.all([
-                apiClient.get('/competitions'),
+            const [extraRes, catalogRes] = await Promise.all([
+                apiClient.get('/competition-extras'),
+                apiClient.get('/catalogs'),
                 id ? apiClient.get(`/competitions/${id}`).then((res) => {
                     const data = res.data?.data || res.data;
                     if (data) setFormData((prev) => ({ ...prev, ...data }));
                 }) : Promise.resolve(),
             ]);
-            const competitions = competitionsRes.data?.data || competitionsRes.data || [];
-            const list = Array.isArray(competitions) ? competitions : [];
-            setMoreCompetitions(list.slice(0, 6));
-            setRecentSubmissions(
-                list.flatMap((c) => (Array.isArray(c.recent_submissions) ? c.recent_submissions : [])).slice(0, 4)
-            );
+            setCompetitionExtra(extraRes.data?.data || {});
+            const allCatalogItems = Array.isArray(catalogRes.data) ? catalogRes.data : [];
+            const nextCatalogs = {};
+            CATALOG_FIELDS.forEach((f) => {
+                nextCatalogs[f.key] = allCatalogItems.filter((item) => item.catalog_type === f.type);
+            });
+            setCatalogs(nextCatalogs);
         } catch (error) {
             console.error('Error loading competition defaults:', error);
         } finally {
@@ -211,18 +228,27 @@ function Step1Competition() {
                                     <div className="card-section">
                                         <div className="stat-card">
                                             <small className="ca-details">Competitions</small>
-                                            <h3 className="number">{moreCompetitions.length}</h3>
+                                            <h3 className="number">{competitionExtra?.current_month_competition_count ?? 0}</h3>
                                         </div>
                                         <div className="event-cards">
-                                            <small className="ca-details">Next Competition</small>
-                                            <div className="row">
-                                                <div className="col-md-5">
-                                                    <h3 className="number">0</h3>
+                                            {competitionExtra?.upcoming_competition?.remaining_days !== undefined &&
+                                                competitionExtra?.upcoming_competition?.remaining_days !== null ? (
+                                                <>
+                                                    <small className="ca-details">Next Competition</small>
+                                                    <div className="row">
+                                                        <div className="col-md-5">
+                                                            <h3 className="number">{String(competitionExtra.upcoming_competition.remaining_days).padStart(2, '0')}</h3>
+                                                        </div>
+                                                        <div className="days col-md-7">
+                                                            <span>days to go</span>
+                                                        </div>
+                                                    </div>
+                                                </>
+                                            ) : (
+                                                <div className="d-flex flex-column justify-content-center align-items-center">
+                                                    <h3 className="days">No upcoming Competition</h3>
                                                 </div>
-                                                <div className="days col-md-7">
-                                                    <span>days to go</span>
-                                                </div>
-                                            </div>
+                                            )}
                                         </div>
                                     </div>
                                 </div>
@@ -239,19 +265,18 @@ function Step1Competition() {
                                                     <label className="form-label text-muted">Competition Type</label>
                                                     <select name="competition_type_id" value={formData.competition_type_id} onChange={handleChange} className="form-control form-select">
                                                         <option value="" disabled>Select Competition Type</option>
-                                                        <option value="1">Club Competition</option>
-                                                        <option value="2">Salon Competition</option>
-                                                        <option value="3">National Competition</option>
-                                                        <option value="4">International Competition</option>
+                                                        {catalogs.competitionTypes.map((item) => (
+                                                            <option key={item.id} value={item.id}>{item.name}</option>
+                                                        ))}
                                                     </select>
                                                 </div>
                                                 <div className="col-md-6">
                                                     <label className="form-label text-muted">Judging Type</label>
                                                     <select name="judging_type_id" value={formData.judging_type_id} onChange={handleChange} className="form-control form-select">
                                                         <option value="" disabled>Select Judging Type</option>
-                                                        <option value="1">Accept/Reject</option>
-                                                        <option value="2">Score</option>
-                                                        <option value="3">Accept/Reject + Score</option>
+                                                        {catalogs.judgingTypes.map((item) => (
+                                                            <option key={item.id} value={item.id}>{item.name}</option>
+                                                        ))}
                                                     </select>
                                                 </div>
                                             </div>
@@ -332,11 +357,21 @@ function Step1Competition() {
                                         <div className="row mb-3">
                                             <div className="col-md-6">
                                                 <label className="form-label text-muted">Theme (If applicable)</label>
-                                                <input type="number" name="theme_id" value={formData.theme_id} onChange={handleChange} className="form-control" />
+                                                <select name="theme_id" value={formData.theme_id} onChange={handleChange} className="form-control form-select">
+                                                    <option value="" disabled>Select Theme</option>
+                                                    {catalogs.themes.map((item) => (
+                                                        <option key={item.id} value={item.id}>{item.name}</option>
+                                                    ))}
+                                                </select>
                                             </div>
                                             <div className="col-md-6">
                                                 <label className="form-label text-muted">Competition Categories</label>
-                                                <input type="number" name="category_id" value={formData.category_id} onChange={handleChange} className="form-control" />
+                                                <select name="category_id" value={formData.category_id} onChange={handleChange} className="form-control form-select">
+                                                    <option value="" disabled>Select Category</option>
+                                                    {catalogs.categories.map((item) => (
+                                                        <option key={item.id} value={item.id}>{item.name}</option>
+                                                    ))}
+                                                </select>
                                             </div>
                                         </div>
                                         <hr className="text-light my-4" />
@@ -365,9 +400,9 @@ function Step1Competition() {
                                                 <label className="form-label text-muted">Voting Method</label>
                                                 <select name="voting_method_id" value={formData.voting_method_id} onChange={handleChange} className="form-control form-select">
                                                     <option value="" disabled>Select Voting Method</option>
-                                                    <option value="1">1</option>
-                                                    <option value="2">2</option>
-                                                    <option value="3">3</option>
+                                                    {catalogs.votingMethods.map((item) => (
+                                                        <option key={item.id} value={item.id}>{item.name}</option>
+                                                    ))}
                                                 </select>
                                             </div>
                                             <div className="col-md-6">
@@ -382,18 +417,18 @@ function Step1Competition() {
                                                 <label className="form-label text-muted">Voting Method</label>
                                                 <select name="voting_method_id" value={formData.voting_method_id} className="form-control form-select" onChange={handleChange} >
                                                     <option value="" disabled>Select Voting Method</option>
-                                                    <option value="1">1</option>
-                                                    <option value="2">2</option>
-                                                    <option value="3">3</option>
+                                                    {catalogs.votingMethods.map((item) => (
+                                                        <option key={item.id} value={item.id}>{item.name}</option>
+                                                    ))}
                                                 </select>
                                             </div>
                                             <div className="col-md-6">
                                                 <label className="form-label text-muted">Result Announcement Method</label>
                                                 <select name="result_announcement_method_id" value={formData.result_announcement_method_id} onChange={handleChange} className="form-control form-select">
                                                     <option value="" disabled>Select Result Announcement Method</option>
-                                                    <option value="1">1</option>
-                                                    <option value="2">2</option>
-                                                    <option value="3">3</option>
+                                                    {catalogs.resultMethods.map((item) => (
+                                                        <option key={item.id} value={item.id}>{item.name}</option>
+                                                    ))}
                                                 </select>
                                             </div>
                                         </div>
@@ -581,24 +616,24 @@ function Step1Competition() {
                                             <div className="more-card d-flex flex-column" style={{ padding: '35px', height: 'auto' }}>
                                                 <h5 className="head">Recent Submissions</h5>
                                                 <div className="event-list">
-                                                    {recentSubmissions.length === 0 && (
+                                                    {(!competitionExtra?.recent_submissions || competitionExtra.recent_submissions.length === 0) && (
                                                         <p className="text-muted mb-0">No recent submissions.</p>
                                                     )}
-                                                    {recentSubmissions.map((sub, index) => (
-                                                        <div className="event-item" style={{ marginBottom: '10px' }} key={sub.id ?? index}>
-                                                            {sub.member?.profile_image_url ? (
-                                                                <img className="img-fluid event-img" src={sub.member.profile_image_url} alt="Event" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                                                    {competitionExtra?.recent_submissions?.map((sub, index) => (
+                                                        <div className="event-item" style={{marginBottom: '20px'}} key={sub.id ?? index}>
+                                                            {sub.entry_image ? (
+                                                                <img className="img-fluid event-img" src={sub.entry_image} alt="Event" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                                                             ) : (
-                                                                <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                     <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                 </div>
                                                             )}
                                                             <div className="event-details" style={{ display: 'flex' }}>
                                                                 <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                    <span id="ename">{sub.member?.username || sub.member_username || 'Member'}</span>
+                                                                    <span id="ename">{sub.member_username || 'Member'}</span>
                                                                     <span id="espeaker"> {sub.competition_name}</span>
                                                                 </div>
-                                                                <div className="event-time" id="edate">
+                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                     <small className="event-date galtext">{formatDate(sub.submitted_at)}</small><br />
                                                                     <small className="event-time-details galtext">{formatTime(sub.submitted_at)}</small>
                                                                 </div>
@@ -618,15 +653,15 @@ function Step1Competition() {
                                             <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                 <h5 className="head">More Competitions</h5>
                                                 <div className="event-list">
-                                                    {moreCompetitions.length === 0 && (
+                                                    {(!competitionExtra?.random_competitions || competitionExtra.random_competitions.length === 0) && (
                                                         <p className="text-muted mb-0">No competitions yet.</p>
                                                     )}
-                                                    {moreCompetitions.map((comp) => (
-                                                        <div className="event-item" style={{ marginBottom: '10px' }} key={comp.id}>
-                                                            {comp.image_url ? (
-                                                                <img className="img-fluid event-img" src={comp.image_url} alt="Comp" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                                                    {competitionExtra?.random_competitions?.map((comp) => (
+                                                        <div className="event-item" style={{marginBottom: '20px'}} key={comp.id}>
+                                                            {comp.featured_thumb_url ? (
+                                                                <img className="img-fluid event-img" src={comp.featured_thumb_url} alt="Comp" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                                                             ) : (
-                                                                <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                     <i className="fa-regular fa-image" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                 </div>
                                                             )}
@@ -634,7 +669,7 @@ function Step1Competition() {
                                                                 <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
                                                                     <span id="ename">{comp.name}</span>
                                                                 </div>
-                                                                <div className="event-time" id="edate">
+                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                     <small className="event-date galtext">{formatDate(comp.start_date)}</small><br />
                                                                     <small className="event-time-details galtext">{formatTime(comp.start_date)}</small>
                                                                 </div>
@@ -648,6 +683,41 @@ function Step1Competition() {
                                                     </button>
                                                     <button type="button" className="btn" id="new" onClick={() => navigate('/competitions/create')}>
                                                         Add New
+                                                    </button>
+                                                </div>
+                                            </div>
+                                            <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
+                                                <h5 className="head">Competitions Global Settings</h5>
+                                                <div className="catalog-settings-row">
+                                                    <div>
+                                                        <div className="catalog-settings-label">Competition Types</div>
+                                                        <div className="catalog-settings-sub">Available Competition Types</div>
+                                                    </div>
+                                                    <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/competitions/catalog/competition_type')}>
+                                                        Edit
+                                                    </button>
+                                                </div>
+                                                <div className="catalog-settings-row">
+                                                    <div>
+                                                        <div className="catalog-settings-label">Competition Themes</div>
+                                                        <div className="catalog-settings-sub">Available Competition Themes</div>
+                                                    </div>
+                                                    <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/competitions/catalog/competition_theme')}>
+                                                        Edit
+                                                    </button>
+                                                </div>
+                                                <div className="catalog-settings-row catalog-settings-row-last">
+                                                    <div>
+                                                        <div className="catalog-settings-label">Competition Categories</div>
+                                                        <div className="catalog-settings-sub">Available Competition Categories</div>
+                                                    </div>
+                                                    <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/competitions/catalog/competition_catagories')}>
+                                                        Edit
+                                                    </button>
+                                                </div>
+                                                <div className="button-group mt-auto" style={{ marginTop: '18px' }}>
+                                                    <button type="button" className="btn" id="e-view" onClick={() => navigate('/competitions/catalog')}>
+                                                        View All
                                                     </button>
                                                 </div>
                                             </div>

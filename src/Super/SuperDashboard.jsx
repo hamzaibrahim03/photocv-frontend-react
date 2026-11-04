@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
-import Calendar from "../Ryton/extra/CalendarRyton";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
+import Calendar from "../extra/CalendarRyton";
 import apiClient from "../api/axios";
-import Image from "../club_admin/assets/icons/dashboard/profile_image.svg";
-import Comment from "../club_admin/assets/icons/dashboard/comment.svg";
-import Point from "../club_admin/assets/icons/dashboard/point.svg";
+import Image from "../assets/icons/dashboard/profile_image.svg";
+import Comment from "../assets/icons/dashboard/comment.svg";
+import Point from "../assets/icons/dashboard/point.svg";
 
 const columns = 5;
 
@@ -235,14 +235,14 @@ function SuperDashboard() {
                                                 {clubs.slice(0, 6).map((c) => (
                                                     <>
                                                         <div className="col-6" key={c.id} onClick={() => navigate(`/super/clubs/${c.id}/members`)}>
-                                                            <div className="event-items text-center">
+                                                            <div className="event-items d-flex text-center">
                                                                 {c.cover ? (
                                                                     <img className="img-fluid event-img" src={c.cover} alt="Profile" />
                                                                 ) : (
-                                                                    <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                    <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                     </div>
                                                                 )}
-                                                                <div className="memtext" id="memname">
+                                                                <div className="memtext mt-3" id="memname">
                                                                     <span>{c.name}</span>
                                                                 </div>
                                                             </div>

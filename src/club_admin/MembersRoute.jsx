@@ -2,11 +2,12 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import NavigationRoute from './NavigationRoute';
 import HeaderRoute from './HeaderRoute';
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
 import apiClient from '../api/axios';
-import Ima from './assets/icons/member/image.svg';
-import Com from './assets/icons/member/comment.svg';
-import Lik from './assets/icons/member/like.svg';
+import Pagination from "../extra/Pagination";
+import Ima from '../assets/icons/member/image.svg';
+import Com from '../assets/icons/member/comment.svg';
+import Lik from '../assets/icons/member/like.svg';
 const MembersRoute = () => {
     const navigate = useNavigate();
     const [memberData, setMemberData] = useState([]);
@@ -222,24 +223,7 @@ const MembersRoute = () => {
                                     <div className="button-group ms-3">
                                         <button className="btn" id="edit" onClick={() => navigate('/members/create')}>Add New</button>
                                     </div>
-                                    <div className="dt-paging">
-                                        <nav aria-label="pagination">
-                                            <button className={`dt-paging-button previous ${currentPage === 1 ? "disabled" : ""}`} disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} aria-label="Previous">
-                                                ‹
-                                            </button>
-                                            {Array.from({ length: totalPages }, (_, index) => {
-                                                const page = index + 1;
-                                                return (
-                                                    <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                        {page}
-                                                    </button>
-                                                );
-                                            })}
-                                            <button className={`dt-paging-button next ${currentPage === totalPages ? "disabled" : ""}`} disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)} aria-label="Next">
-                                                ›
-                                            </button>
-                                        </nav>
-                                    </div>
+                                    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={memberData?.original?.data?.length || 0} pageSize={itemsPerPage} />
                                 </div>
                             </div>
                         </section>

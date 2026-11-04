@@ -79,11 +79,8 @@ function CommentsDrawMember({ photo, onClose }) {
             <div className="drawer-overlay" onClick={(event) => { if (event.target === event.currentTarget) { onClose?.(); } }} style={{ backgroundColor: 'black', height: '80vh', position: 'fixed', top: '150px', right: '50px', bottom: '0', width: '680px', pointerEvents: 'auto', zIndex: '50', overflowY: 'auto' }} >
                 <div className="drawer">
                     <div className="top">
-                        <span className="title" style={{ color: 'white' }}>
-                            Details
-                        </span>
-                        <button type="button" className="close" onClick={onClose} aria-label="Close" style={{ color: 'white' }} >
-                            ×
+                        <button type="button" className="drawer-close" onClick={onClose} aria-label="Close">
+                            <i className="fa-solid fa-xmark"></i>
                         </button>
                     </div>
 
@@ -104,70 +101,49 @@ function CommentsDrawMember({ photo, onClose }) {
                                 EXIF Details
                             </span>
                             <span className="chev">
-                                {exifOpen ? "⌃" : "⌄"}
+                                <i className={`fa-solid ${exifOpen ? "fa-chevron-up" : "fa-chevron-down"}`}></i>
                             </span>
                         </div>
                         {exifOpen && (
                             <div className="exif-grid">
                                 <div className="exif-item">
-                                    <label>
-                                        Camera
-                                    </label>
-                                    <br />
+                                    <label><i className="fa-solid fa-camera"></i>Camera</label>
                                     <span>
                                         {exif?.camera_model || "-"}
                                     </span>
                                 </div>
                                 <div className="exif-item">
-                                    <label>
-                                        Focal Length
-                                    </label>
-                                    <br />
+                                    <label><i className="fa-solid fa-arrows-left-right"></i>Focal Length</label>
                                     <span>
                                         {exif?.focal_length || "-"}
                                     </span>
                                 </div>
                                 <div className="exif-item">
-                                    <label>
-                                        Lens
-                                    </label>
-                                    <br />
+                                    <label><i className="fa-solid fa-circle-dot"></i>Lens</label>
                                     <span>
                                         {exif?.lens || "-"}
                                     </span>
                                 </div>
                                 <div className="exif-item">
-                                    <label>
-                                        Aperture
-                                    </label>
-                                    <br />
+                                    <label><i className="fa-solid fa-circle-notch"></i>Aperture</label>
                                     <span>
                                         {exif?.aperture || "-"}
                                     </span>
                                 </div>
                                 <div className="exif-item">
-                                    <label>
-                                        Shutter Speed
-                                    </label>
-                                    <br />
+                                    <label><i className="fa-solid fa-stopwatch"></i>Shutter Speed</label>
                                     <span>
                                         {exif?.shutter_speed || "-"}
                                     </span>
                                 </div>
                                 <div className="exif-item">
-                                    <label>
-                                        ISO
-                                    </label>
-                                    <br />
+                                    <label><i className="fa-solid fa-gauge-high"></i>ISO</label>
                                     <span>
                                         {exif?.iso || "-"}
                                     </span>
                                 </div>
                                 <div className="exif-item">
-                                    <label>
-                                        Captured At
-                                    </label>
-                                    <br />
+                                    <label><i className="fa-solid fa-calendar"></i>Captured At</label>
                                     <span>
                                         {exif?.captured_at || "-"}
                                     </span>
@@ -182,7 +158,7 @@ function CommentsDrawMember({ photo, onClose }) {
                                 Comments
                             </span>
                             <span className="chev">
-                                {commentsOpen ? "⌃" : "⌄"}
+                                <i className={`fa-solid ${commentsOpen ? "fa-chevron-up" : "fa-chevron-down"}`}></i>
                             </span>
                         </div>
                         {commentsOpen && (
@@ -192,15 +168,17 @@ function CommentsDrawMember({ photo, onClose }) {
                                         comments.map(
                                             (comment, index) => (
                                                 <div className="comment" key={comment?.id ?? index} >
-                                                    <strong style={{ color: 'white' }}>
-                                                        {comment?.posted_by || "User"}
-                                                    </strong>
-                                                    <p style={{ color: 'white' }}>
+                                                    <div className="comment-head">
+                                                        <strong>
+                                                            {comment?.posted_by || "User"}
+                                                        </strong>
+                                                        <small>
+                                                            {time(comment?.posted_at)}
+                                                        </small>
+                                                    </div>
+                                                    <p>
                                                         {comment?.comment || ""}
                                                     </p>
-                                                    <small>
-                                                        {time(comment?.posted_at)}
-                                                    </small>
                                                 </div>
                                             )
                                         )
@@ -218,30 +196,30 @@ function CommentsDrawMember({ photo, onClose }) {
                                 ) : null}
                                 <div className="input-bar">
                                     <input type="text" value={newComment} placeholder="Add a comment..." onChange={(event) => setNewComment(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter") { postComment(); } }} />
-                                    <button type="button" onClick={postComment} disabled={posting} >
-                                        {posting ? "..." : "➤"}
+                                    <button type="button" onClick={postComment} disabled={posting} aria-label="Send comment">
+                                        {posting ? "..." : <i className="fa-solid fa-paper-plane"></i>}
                                     </button>
-                                </div>
-                                <div className="comment-stats">
-                                    <div className="stat">
-                                        <span className="icon heart">
-                                            ♥
-                                        </span>
-                                        <span className="count">
-                                            {like}
-                                        </span>
-                                    </div>
-                                    <div className="stat">
-                                        <span className="icon comment">
-                                            💬
-                                        </span>
-                                        <span className="count">
-                                            {comments.length}
-                                        </span>
-                                    </div>
                                 </div>
                             </>
                         )}
+                        <div className="comment-stats">
+                            <div className="stat">
+                                <span className="icon heart">
+                                    <i className="fa-solid fa-heart"></i>
+                                </span>
+                                <span className="count">
+                                    {like}
+                                </span>
+                            </div>
+                            <div className="stat">
+                                <span className="icon comment">
+                                    <i className="fa-solid fa-comment"></i>
+                                </span>
+                                <span className="count">
+                                    {comments.length}
+                                </span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

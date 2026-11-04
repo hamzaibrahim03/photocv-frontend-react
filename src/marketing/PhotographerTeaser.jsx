@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router';
-import photoLogo from '../club_admin/assets/images/photo.png';
-import banner from '../club_admin/assets/images/topics/night.jpg';
+import photoLogo from '../assets/images/photo.png';
+import banner from '../assets/images/topics/night.jpg';
 
 function PhotographerTeaser() {
     const navigate = useNavigate();

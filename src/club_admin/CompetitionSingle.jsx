@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import HeaderRoute from "./HeaderRoute"
 import NavigationRoute from "./NavigationRoute"
-import Loader from "../Ryton/extra/LoaderAll";
-import Calendar from "../Ryton/extra/CalendarRyton"
+import Loader from "../extra/LoaderAll";
+import Calendar from "../extra/CalendarRyton"
 import { useNavigate, useParams } from 'react-router';
 function CompetitionSingle() {
     const { id } = useParams();
@@ -174,7 +174,7 @@ function CompetitionSingle() {
                                         <div className="col-md-8 px-0">
                                             <section className="bg-white p-4 rounded shadow-sm">
                                                 <div id="news" className="w-100">
-                                                    <h5 className="head mt-5 mb-5">Basic Information</h5>
+                                                    <h5 className="head mb-5">Basic Information</h5>
                                                     <div className="row mb-3">
                                                         <div className="col-md-6">
                                                             <label className="text-danger mb-1 d-block" style={{ fontSize: '18px' }}>Competition Name</label>
@@ -268,7 +268,12 @@ function CompetitionSingle() {
                                                             <h2 className="text-dark fs-5 fw-normal">{formatDate(competition.judging_end_date)} {formatTimes(competition.judging_end_date)}</h2>
                                                         </div>
                                                     </div>
-                                                    <h5 className="head mb-4 mt-5">Results & Awards</h5>
+                                                    <div className="d-flex justify-content-between align-items-center mb-4 mt-5">
+                                                        <h5 className="head mb-0">Results & Awards</h5>
+                                                        <button className="btn" id="e-view" style={{ backgroundColor: '#4c4036' }} onClick={() => navigate(`/competitions/${competition.id}/results`)}>
+                                                            View Results
+                                                        </button>
+                                                    </div>
                                                     <div className="row mb-4">
                                                         <div className="col-md-6">
                                                             <label className="text-danger mb-1 d-block" style={{ fontSize: '18px' }}>Announcement Date</label>
@@ -327,11 +332,11 @@ function CompetitionSingle() {
                                                             <h5 className="head">Recent Submissions</h5>
                                                             <div className="event-list">
                                                                 {competitionExtra?.recent_submissions?.map((submission) => (
-                                                                    <div className="event-item" key={submission.id} style={{ marginBottom: '10px' }}>
+                                                                    <div className="event-item" key={submission.id} style={{marginBottom: '20px'}}>
                                                                         {submission.entry_image ? (
                                                                             <img className="img-fluid event-img" src={submission.entry_image} alt="Event" />
                                                                         ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                             </div>
                                                                         )}
                                                                         <div className="event-details" style={{ display: 'flex' }}>
@@ -339,7 +344,7 @@ function CompetitionSingle() {
                                                                                 <span id="ename">{submission.member_username}</span>
                                                                                 <span id="espeaker">{submission.competition_name}</span>
                                                                             </div>
-                                                                            <div className="event-time" id="edate">
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date galtext">{formatDate(submission.submitted_at)}</small><br />
                                                                                 <small className="event-time-details galtext">{formatTime(submission.submitted_at)}</small>
                                                                             </div>
@@ -360,18 +365,18 @@ function CompetitionSingle() {
                                                             <h5 className="head">More Competitions</h5>
                                                             <div className="event-list">
                                                                 {competitionExtra?.random_competitions?.map((competition) => (
-                                                                    <div className="event-item" style={{ marginBottom: '10px' }}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
                                                                         {competition.featured_thumb_url ? (
                                                                             <img className="img-fluid event-img" src={competition.featured_thumb_url} alt="Comp" />
                                                                         ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                             </div>
                                                                         )}
                                                                         <div className="event-details">
                                                                             <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
                                                                                 <span id="ename">{competition.name}</span>
                                                                             </div>
-                                                                            <div className="event-time" id="edate">
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date galtext">{formatDate(competition.start_date)}</small><br />
                                                                                 <small className="event-time-details galtext">{formatTime(competition.start_date)}</small>
                                                                             </div>
@@ -385,6 +390,50 @@ function CompetitionSingle() {
                                                                 </button>
                                                                 <button className="btn" id="new" onClick={() => navigate('/competitions/create')}>
                                                                     Add New
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
+                                                            <h5 className="head">Competitions Global Settings</h5>
+                                                            <div className="catalog-settings-row">
+                                                                <div>
+                                                                    <div className="catalog-settings-label">Default Values</div>
+                                                                    <div className="catalog-settings-sub">Set default values for fields</div>
+                                                                </div>
+                                                                <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/club', { state: { openSection: 'defaults', defaultsStep: 0 } })}>
+                                                                    Edit
+                                                                </button>
+                                                            </div>
+                                                            <div className="catalog-settings-row">
+                                                                <div>
+                                                                    <div className="catalog-settings-label">Competition Types</div>
+                                                                    <div className="catalog-settings-sub">Available Competition Types</div>
+                                                                </div>
+                                                                <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/competitions/catalog/competition_type')}>
+                                                                    Edit
+                                                                </button>
+                                                            </div>
+                                                            <div className="catalog-settings-row">
+                                                                <div>
+                                                                    <div className="catalog-settings-label">Competition Themes</div>
+                                                                    <div className="catalog-settings-sub">Available Competition Themes</div>
+                                                                </div>
+                                                                <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/competitions/catalog/competition_theme')}>
+                                                                    Edit
+                                                                </button>
+                                                            </div>
+                                                            <div className="catalog-settings-row catalog-settings-row-last">
+                                                                <div>
+                                                                    <div className="catalog-settings-label">Competition Categories</div>
+                                                                    <div className="catalog-settings-sub">Available Competition Categories</div>
+                                                                </div>
+                                                                <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/competitions/catalog/competition_catagories')}>
+                                                                    Edit
+                                                                </button>
+                                                            </div>
+                                                            <div className="button-group mt-auto" style={{ marginTop: '18px' }}>
+                                                                <button type="button" className="btn" id="e-view" onClick={() => navigate('/competitions/catalog')}>
+                                                                    View All
                                                                 </button>
                                                             </div>
                                                         </div>

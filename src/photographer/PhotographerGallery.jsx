@@ -1,9 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
+import Pagination from '../extra/Pagination';
 
 function PhotographerGallery() {
     const navigate = useNavigate();
@@ -314,17 +315,7 @@ function PhotographerGallery() {
                                             ))}
                                             {paged.length === 0 && <p className="text-muted small">No photos yet.</p>}
                                         </div>
-                                        {totalPages > 1 && (
-                                            <nav className="mt-4">
-                                                <ul className="pagination justify-content-end">
-                                                    <li className={`page-item ${page === 1 ? 'disabled' : ''}`}><button className="page-link" onClick={() => setPage(p => Math.max(1, p - 1))}>Prev</button></li>
-                                                    {Array.from({ length: totalPages }, (_, i) => i + 1).map(p => (
-                                                        <li key={p} className={`page-item ${p === page ? 'active' : ''}`}><button className="page-link" onClick={() => setPage(p)}>{p}</button></li>
-                                                    ))}
-                                                    <li className={`page-item ${page === totalPages ? 'disabled' : ''}`}><button className="page-link" onClick={() => setPage(p => Math.min(totalPages, p + 1))}>Next</button></li>
-                                                </ul>
-                                            </nav>
-                                        )}
+                                        <Pagination currentPage={page} totalPages={totalPages} onPageChange={setPage} totalItems={filtered.length} pageSize={perPage} />
                                     </div>
                                 </div>
                             </section>

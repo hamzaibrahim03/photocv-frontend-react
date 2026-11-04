@@ -1,14 +1,14 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router';
 import dayjs from 'dayjs';
-import Calendar from "../Ryton/extra/CalendarRyton";
+import Calendar from "../extra/CalendarRyton";
 import HeaderRoute from "./HeaderRoute";
 import NavigationRoute from "./NavigationRoute";
-import Loader from "../Ryton/extra/LoaderAll";
-import Pro from './assets/icons/event_list/pro.svg';
-import Cal from './assets/icons/event_list/cal.svg';
-import Cam from './assets/icons/event_list/cam.svg';
-import Mess from './assets/icons/event_list/mess.svg';
+import Loader from "../extra/LoaderAll";
+import Pro from '../assets/icons/event_list/pro.svg';
+import Cal from '../assets/icons/event_list/cal.svg';
+import Cam from '../assets/icons/event_list/cam.svg';
+import Mess from '../assets/icons/event_list/mess.svg';
 function NewsSingle() {
     const { id } = useParams();
     const navigate = useNavigate();
@@ -165,7 +165,7 @@ function NewsSingle() {
                                         <div className="col-md-8">
                                             <div id="news">
                                                 <div className="news-list">
-                                                    <div className="custom-cards" style={{ display: 'flex', borderRadius: '10px', width: '100%', height: '310px', margin: 'auto', flexDirection: 'column' }}>
+                                                    <div className="custom-cards bg-white p-3" style={{ display: 'flex', borderRadius: '10px', width: '100%', height: '310px', margin: 'auto', flexDirection: 'column' }}>
                                                         <div className="row">
                                                             <div className="col-md-4">
                                                                 {news.featured_image_url ? (
@@ -194,10 +194,10 @@ function NewsSingle() {
                                                                 </p>
                                                                 <p className="text-secondary" dangerouslySetInnerHTML={{ __html: news.description || '' }} />
                                                                 <div className="button-group">
-                                                                    <button className="btn" id="edit" onClick={() => navigate(-1)}>
+                                                                    <button className="btn" id="e-view" onClick={() => navigate(-1)}>
                                                                         Back
                                                                     </button>
-                                                                    <button className="btn" id="e-view" onClick={() => navigate(`/news/${news.id}/edit`)} style={{ backgroundColor: '#4c4036', width: '120px' }}>
+                                                                    <button className="btn" id="edit" onClick={() => navigate(`/news/${news.id}/edit`)}>
                                                                         Edit
                                                                     </button>
                                                                 </div>
@@ -216,24 +216,26 @@ function NewsSingle() {
                                                     <div id="news">
                                                         <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                             <h5 className="head">Recent Comments on News</h5>
-                                                            {newsExtra?.recent_comments?.slice(0, 4)?.map((comment) => (
-                                                                <div className="event-list" style={{ marginBottom: '10px' }} key={comment.id}>
-                                                                    <div className="event-item">
-                                                                        {comment?.comments?.[0]?.user?.profile_image_url ? (
-                                                                            <img className="img-fluid event-img" src={comment?.comments?.[0]?.user?.profile_image_url} onError="this.src='null'" />
-                                                                        ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
-                                                                                <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
-                                                                            </div>
-                                                                        )}
-                                                                        <div className="event-details">
-                                                                            <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                                <span className="text-secondary">{comment?.comments?.[0]?.comment}</span>
-                                                                            </div>
+                                                            {newsExtra?.recent_comments?.slice(0, 5)?.map((comment) => (
+                                                                <div className="event-list" key={comment.id}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className='col-md-2'>
+                                                                            {comment?.comments?.[0]?.user?.profile_image_url ? (
+                                                                                <img className="img-fluid event-img" src={comment?.comments?.[0]?.user?.profile_image_url} onError="this.src='null'" />
+                                                                            ) : (
+                                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                                    <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
+                                                                                </div>
+                                                                            )}
                                                                         </div>
-                                                                        <div className="event-time" id="edate">
-                                                                            <small className="event-date galtext">{formatDate(comment?.created_at)}</small><br />
-                                                                            <small className="event-time-details galtext">{formatTime(comment?.created_at)}</small>
+                                                                        <div className='col-md-5'>
+                                                                            <p className="text-secondary">{comment?.comments?.[0]?.comment}</p>
+                                                                        </div>
+                                                                        <div className='col-md-5'>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                                <small className="event-date galtext">{formatDate(comment?.created_at)}</small><br />
+                                                                                <small className="event-time-details galtext">{formatTime(comment?.created_at)}</small>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
@@ -241,24 +243,26 @@ function NewsSingle() {
                                                         </div>
                                                         <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                             <h5 className="head">More News</h5>
-                                                            {newsExtra?.random_news?.slice(0, 6)?.map((news) => (
-                                                                <div className="event-list" style={{ marginBottom: '10px' }} key={news.id}>
-                                                                    <div className="event-item">
-                                                                        {news.featured_image_url ? (
-                                                                            <img className="img-fluid event-img" src={news.featured_image_url} onError="this.src='null'" />
-                                                                        ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
-                                                                                <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
-                                                                            </div>
-                                                                        )}
-                                                                        <div className="event-details">
-                                                                            <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                                <span className="text-secondary">{news?.title}</span>
-                                                                            </div>
+                                                            {newsExtra?.random_news?.slice(0, 5)?.map((news) => (
+                                                                <div className="event-list" key={news.id}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className='col-md-2'>
+                                                                            {news.featured_image_url ? (
+                                                                                <img className="img-fluid event-img" src={news.featured_image_url} onError="this.src='null'" />
+                                                                            ) : (
+                                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                                    <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
+                                                                                </div>
+                                                                            )}
                                                                         </div>
-                                                                        <div className="event-time" id="edate">
-                                                                            <small className="event-date galtext">{formatDate(news?.created_at)}</small><br />
-                                                                            <small className="event-time-details galtext">{formatTime(news?.created_at)}</small>
+                                                                        <div className='col-md-5'>
+                                                                            <p className="text-secondary">{news?.title}</p>
+                                                                        </div>
+                                                                        <div className='col-md-5'>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                                <small className="event-date galtext">{formatDate(news?.created_at)}</small><br />
+                                                                                <small className="event-time-details galtext">{formatTime(news?.created_at)}</small>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>

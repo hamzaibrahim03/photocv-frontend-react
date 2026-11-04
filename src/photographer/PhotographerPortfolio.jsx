@@ -1,11 +1,11 @@
 import { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
-import qrCode from '../club_admin/assets/images/profile/qr_code.png';
-import c1 from '../club_admin/assets/images/dashboard/c1.jpg';
+import qrCode from '../assets/images/profile/qr_code.png';
+import c1 from '../assets/images/dashboard/c1.jpg';
 import { extractRows } from './PhotographerGear';
 
 function timeAgo(value) {
@@ -44,7 +44,7 @@ function PhotographerPortfolio() {
     async function loadSales() {
         setSalesLoading(true);
         try {
-            const response = await apiClient.get('/photographer/sales');
+            const response = await apiClient.get('/Photographer/sales');
             setSales(response.data?.data || response.data || []);
         } catch (error) {
             console.error('Error loading sales:', error);
@@ -56,7 +56,7 @@ function PhotographerPortfolio() {
     async function loadSaleRequests() {
         setRequestsLoading(true);
         try {
-            const response = await apiClient.get('/photographer/sale-requests');
+            const response = await apiClient.get('/Photographer/sale-requests');
             setSaleRequests(response.data?.data || response.data || []);
         } catch (error) {
             console.error('Error loading photo requests:', error);
@@ -74,7 +74,7 @@ function PhotographerPortfolio() {
         }
         setAddListingSaving(true);
         try {
-            await apiClient.post('/photographer/sales', {
+            await apiClient.post('/Photographer/sales', {
                 photo_id: Number(newListing.photo_id),
                 title: newListing.title,
                 description: newListing.description || undefined,
@@ -93,7 +93,7 @@ function PhotographerPortfolio() {
     async function handleRespondToRequest(id, action) {
         setRequestActionId(id);
         try {
-            await apiClient.post(`/photographer/sale-requests/${id}/${action}`);
+            await apiClient.post(`/Photographer/sale-requests/${id}/${action}`);
             setSaleRequests((prev) => prev.map((r) => (r.id === id ? { ...r, status: action === 'accept' ? 'accepted' : 'rejected' } : r)));
         } catch (error) {
             console.error(`Error ${action}ing request:`, error);
@@ -238,7 +238,7 @@ function PhotographerPortfolio() {
                                                 <h5 className="head mb-3">Recent Comments</h5>
                                                 {recentComments.length === 0 && <p className="text-muted small mb-0">No comments yet.</p>}
                                                 {recentComments.map((c) => (
-                                                    <div key={c.id || c.comment_id} className="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom">
+                                                    <div key={c.id || c.comment_id} className="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom" style={{marginBottom: '20px'}}>
                                                         <div style={{ minWidth: '0' }}>
                                                             <strong className="small d-block">{(typeof c.user === 'object' ? c.user?.username : c.user) || 'Unknown'}</strong>
                                                             <span className="small text-muted">{c.comment}</span>

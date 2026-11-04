@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useSearchParams, useNavigate } from "react-router";
 import apiClient from "./api/axios";
-import logo from "./club_admin/assets/images/club.png";
+import logo from "./assets/images/club.png";
 
 function ChangePassword() {
     const navigate = useNavigate();

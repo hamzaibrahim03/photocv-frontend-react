@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 import HeaderRoute from "./HeaderRoute";
 import NavigationRoute from "./NavigationRoute";
-import Ima from './assets/icons/member/image.svg';
+import Ima from '../assets/icons/member/image.svg';
 import { useNavigate } from "react-router";
 
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
@@ -100,9 +101,9 @@ function Seasons() {
     const getMedalIcon = (position) => {
         switch (Number(position)) {
             case 1:
-                return { src: new URL('./assets/icons/positions/1.svg', import.meta.url).href, name: 'First Medal' };
+                return { src: new URL('../assets/icons/positions/1.svg', import.meta.url).href, name: 'First Medal' };
             case 2:
-                return { src: new URL('./assets/icons/positions/2.svg', import.meta.url).href, name: 'Second Medal' };
+                return { src: new URL('../assets/icons/positions/2.svg', import.meta.url).href, name: 'Second Medal' };
             default:
                 return null;
         }
@@ -138,7 +139,7 @@ function Seasons() {
 
                                         </div>
                                         <div className="card-section">
-                                            <div className="stat-card">
+                                            <div className="stat-card" style={{width: '100%'}}>
                                                 <small className="ca-details">Competitions</small>
                                                 <h3 className="number">{competitionCount}</h3>
                                             </div>
@@ -225,26 +226,7 @@ function Seasons() {
                             <section className="pb-5 mt-4">
                                 <div className="container" style={{ maxWidth: "1820px", }}>
                                     <div className="d-flex justify-content-end align-items-center">
-                                        {totalPages > 1 && (
-                                            <div className="dt-paging" >
-                                                <nav aria-label="pagination">
-                                                    <button className="dt-paging-button previous" disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)}>
-                                                        ‹
-                                                    </button>
-                                                    {Array.from({ length: totalPages }, (_, index) => {
-                                                        const page = index + 1; return (
-                                                            <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                                {page}
-                                                            </button>
-                                                        );
-                                                    }
-                                                    )}
-                                                    <button className="dt-paging-button next" disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)}>
-                                                        ›
-                                                    </button>
-                                                </nav>
-                                            </div>
-                                        )}
+                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={filteredResults.length} pageSize={itemsPerPage} />
                                     </div>
                                 </div>
                             </section>

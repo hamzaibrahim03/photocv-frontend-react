@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import c1 from '../club_admin/assets/images/dashboard/c1.jpg';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import c1 from '../assets/images/dashboard/c1.jpg';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
 
 const LOG_TYPES = ['image', 'document', 'video'];

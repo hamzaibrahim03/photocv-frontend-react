@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 
 const authHeaders = () => ({
@@ -30,7 +31,7 @@ function SecretaryCompetitionsList() {
     const [exportOpen, setExportOpen] = useState(false);
     const [exportFilter, setExportFilter] = useState("all");
     const [currentPage, setCurrentPage] = useState(1);
-    const rowsPerPage = 6;
+    const rowsPerPage = 4;
 
     useEffect(() => {
         async function getClub() {
@@ -186,19 +187,25 @@ function SecretaryCompetitionsList() {
                                         {paginated.length === 0 ? (
                                             <p className="secretary-empty-note">No competitions found.</p>
                                         ) : (
-                                            <div className="secretary-comp-grid">
+                                            <div>
                                                 {paginated.map((comp) => {
                                                     const action = actionFor(comp);
                                                     return (
-                                                        <div className="secretary-comp-card" key={comp.id}>
-                                                            <img className="comp-cover" src={comp.featured_medium_url || comp.featured_image_url || "/placeholder.jpg"} alt={comp.name} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
-                                                            <div style={{ flex: '1', display: "flex", flexDirection: "column" }}>
-                                                                <h4>{comp.name}</h4>
-                                                                <div className="comp-date">{formatDate(comp.start_date)}</div>
-                                                                <p style={{ color: "#777", fontSize: '13px', margin: "0 0 10px", display: "-webkit-box", WebkitLineClamp: '2', WebkitBoxOrient: "vertical", overflow: "hidden" }} dangerouslySetInnerHTML={{ __html: comp.description || "" }}></p>
-                                                                <div className="comp-actions">
-                                                                    <button className="btn-outline" onClick={() => navigate(`/secretary/competitions/${comp.id}`)}>View</button>
-                                                                    <button className="btn-solid" onClick={() => navigate(action.path(comp.id))}>{action.label}</button>
+                                                        <div className="custom-card" key={comp.id}>
+                                                            <div className="d-flex gap-3" style={{ flex: '1' }}>
+                                                                <img src={comp.featured_medium_url || comp.featured_image_url || "/placeholder.jpg"} alt={comp.name} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
+                                                                <div className="flex-grow-1 d-flex flex-column justify-content-between">
+                                                                    <div className="d-flex justify-content-between align-items-center">
+                                                                        <h5>{comp.name}</h5>
+                                                                    </div>
+                                                                    <p className="date" style={{ color: 'black' }}>{formatDate(comp.start_date)}</p>
+                                                                    <p className="text-secondary" dangerouslySetInnerHTML={{ __html: comp.description || "" }}></p>
+                                                                    <div className="d-flex justify-content-between align-items-center mt-3 w-100">
+                                                                        <div className="button-group d-flex align-items-center">
+                                                                            <button className="btn" id="e-view" onClick={() => navigate(`/secretary/competitions/${comp.id}`)}>View</button>
+                                                                            <button className="btn" id="e-edit" onClick={() => navigate(action.path(comp.id))}>{action.label}</button>
+                                                                        </div>
+                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -207,17 +214,7 @@ function SecretaryCompetitionsList() {
                                             </div>
                                         )}
 
-                                        {totalPages > 1 && (
-                                            <div className="dt-paging" style={{ marginTop: '20px', display: "flex", justifyContent: "flex-end" }}>
-                                                <nav aria-label="pagination">
-                                                    <button className="dt-paging-button previous" disabled={currentPage === 1} onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>‹</button>
-                                                    {Array.from({ length: totalPages }, (_, i) => (
-                                                        <button key={i + 1} className={`dt-paging-button ${currentPage === i + 1 ? "current" : ""}`} onClick={() => setCurrentPage(i + 1)}>{i + 1}</button>
-                                                    ))}
-                                                    <button className="dt-paging-button next" disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}>›</button>
-                                                </nav>
-                                            </div>
-                                        )}
+                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalItems={filtered.length} pageSize={rowsPerPage} />
                                     </div>
 
                                     <div className="col-md-4">

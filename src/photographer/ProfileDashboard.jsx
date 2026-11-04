@@ -1,10 +1,11 @@
 import { useState, useEffect } from 'react';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from "../Ryton/extra/LoaderAll.jsx";
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from "../extra/LoaderAll.jsx";
+import Pagination from "../extra/Pagination";
 import apiClient from '../api/axios';
-import Hea from '../club_admin/assets/icons/gallery/heart.svg';
-import Com from '../club_admin/assets/icons/gallery/comment.svg';
+import Hea from '../assets/icons/gallery/heart.svg';
+import Com from '../assets/icons/gallery/comment.svg';
 
 function greetingMessage() {
     const hour = new Date().getHours();
@@ -33,7 +34,7 @@ function ProfileDashboard() {
             setIsLoading(true);
             setLoadError(null);
             try {
-                const response = await apiClient.get('/photographer/dashboard');
+                const response = await apiClient.get('/Photographer/dashboard');
                 const data = response.data?.data || response.data;
                 setProfile(data);
             } catch (error) {
@@ -300,15 +301,7 @@ function ProfileDashboard() {
                                                 </div>
                                             ))}
                                         </div>
-                                        {totalPages > 1 && (
-                                            <div className="super-dt-paging">
-                                                <button disabled={currentPage === 1} onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>‹</button>
-                                                {Array.from({ length: totalPages }, (_, i) => (
-                                                    <button key={i + 1} className={currentPage === i + 1 ? "current" : ""} onClick={() => setCurrentPage(i + 1)}>{i + 1}</button>
-                                                ))}
-                                                <button disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}>›</button>
-                                            </div>
-                                        )}
+                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalItems={profile?.galleries?.length || 0} pageSize={rowsPerPage} />
                                     </div>
 
                                 </div>

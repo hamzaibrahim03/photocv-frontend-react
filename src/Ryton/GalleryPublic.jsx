@@ -1,6 +1,6 @@
-import Navbar from "./extra/Navbar";
+import Navbar from "../extra/Navbar";
 import { useEffect, useState } from "react";
-import Loader from './extra/LoaderAll';
+import Loader from '../extra/LoaderAll';
 import { useNavigate } from "react-router";
 function GalleryPublic() {
     const [galleryData, setgalleryData] = useState([]);
@@ -202,19 +202,19 @@ function GalleryPublic() {
                                             <div className="contact-col">
                                                 <h5 className="head mt-5 mb-5" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Contact</h5>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.text_color }}> {galleryData?.clubSettings?.original?.data?.club.address} </p>
+                                                    <p className="footer-text mb-0" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.text_color }}> {galleryData?.clubSettings?.original?.data?.club?.address} </p>
                                                     <div className="icon-circles ms-3" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: galleryData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-map-marker-alt"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.text_color }}> {galleryData?.clubSettings?.original?.data?.club.phone} </p>
+                                                    <p className="footer-text mb-0" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.text_color }}> {galleryData?.clubSettings?.original?.data?.club?.phone} </p>
                                                     <div className="icon-circles ms-3" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: galleryData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-phone"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item d-flex justify-content-md-end justify-content-center align-items-center" id="cla">
-                                                    <p className="footer-text mb-0" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.text_color }}> {galleryData?.clubSettings?.original?.data?.club.email} </p>
+                                                    <p className="footer-text mb-0" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.text_color }}> {galleryData?.clubSettings?.original?.data?.club?.email} </p>
                                                     <div className="icon-circles ms-3" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: galleryData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-envelope"></i>
                                                     </div>
@@ -267,7 +267,7 @@ function GalleryPublic() {
                             </section>
                             <footer className="site-footer">
                                 <div className="footer-content">
-                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {galleryData?.clubSettings?.original?.data?.club.club_name} </p>
+                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {galleryData?.clubSettings?.original?.data?.club?.club_name} </p>
                                     <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank" style={{ color: galleryData?.clubSettings?.original?.data?.settings?.text_color, fontWeight: 'bold' }}>cameraclub.website</a></p>
                                 </div>
                             </footer>

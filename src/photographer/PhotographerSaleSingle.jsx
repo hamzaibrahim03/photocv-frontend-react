@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
 
 function PhotographerSaleSingle() {
@@ -20,7 +20,7 @@ function PhotographerSaleSingle() {
         if (!window.confirm('Remove this listing?')) return;
         setIsDeleting(true);
         try {
-            await apiClient.delete(`/photographer/sales/${id}`);
+            await apiClient.delete(`/Photographer/sales/${id}`);
             navigate('/my-sales');
         } catch (err) {
             console.error('Error deleting listing:', err);
@@ -47,7 +47,7 @@ function PhotographerSaleSingle() {
                             totalComments: galleryData?.total_comments ?? 0,
                         });
                     }),
-                    apiClient.get(`/photographer/sales/${id}`).then((response) => {
+                    apiClient.get(`/Photographer/sales/${id}`).then((response) => {
                         if (!cancelled) setSale(response.data?.data || null);
                     }).catch((err) => {
                         if (!cancelled) setError(err.response?.data?.message || 'Unable to load this listing.');

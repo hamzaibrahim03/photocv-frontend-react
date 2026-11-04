@@ -2,10 +2,10 @@ import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useParams } from "react-router";
 import HeaderRoute from "./HeaderRoute";
 import NavigationRoute from "./NavigationRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
 import { readApiResponse } from "../api/axios";
-import Share from "./assets/icons/event_list/share.svg";
-import Info from "./assets/icons/event_list/information-circle.svg";
+import Share from "../assets/icons/event_list/share.svg";
+import Info from "../assets/icons/event_list/information-circle.svg";
 import CommentsDrawMember from "./CommentsDrawMember";
 function KamranGallerySingle() {
     const { id } = useParams();
@@ -358,7 +358,7 @@ function KamranGallerySingle() {
                                         <div className="thumbs-wrapper">
                                             <div className="thumbnails" ref={thumbContainer}>
                                                 {filteredImages.map((image, index) => (
-                                                    <div key={image?.photo_id ?? index} className={`thumb ${index === currentIndex ? "active" : ""}`} onClick={() => goTo(index)} ref={(el) => (thumbRefs.current[index] = el)}>
+                                                    <div key={image?.photo_id ?? index} className={`thumb ${index === currentIndex ? "active" : ""}`} onClick={() => setCurrentIndex(index)} ref={(el) => (thumbRefs.current[index] = el)}>
                                                         <img key={image?.photo_id ?? index} src={getImageUrl(image)} alt={`Thumbnail ${index + 1}`} className={`rounded cursor-pointer ${index === currentIndex ? "border border-3 border-light" : ""}`} onClick={() => setCurrentIndex(index)} />
                                                     </div>
                                                 ))}
@@ -374,7 +374,7 @@ function KamranGallerySingle() {
                             <div className="container" style={{ maxWidth: '1820px' }}>
                                 <div className="row mt-4">
                                     <div className="col-md-6">
-                                        <div className="comments-card" style={{ maxHeight: "400px", overflowY: "auto", }} >
+                                        <div className="comments-card bg-white" style={{ maxHeight: "400px", overflowY: "auto", width: '700px' }} >
                                             <h5>Comments</h5>
                                             {currentImage?.comments?.length ? (
                                                 currentImage.comments.map(
@@ -404,7 +404,7 @@ function KamranGallerySingle() {
                                         </div>
                                     </div>
                                     <div className="col-md-6">
-                                        <div className="comments-cards bg-white p-3 rounded" style={{ width: '760px' }}>
+                                        <div className="comments-cards bg-white p-3 rounded" style={{ width: '700px' }}>
                                             <h5>Likes</h5>
                                             <p className="text-muted mb-0">
                                                 {Number(

@@ -1,6 +1,7 @@
-import Navbar from "./extra/Navbar";
+import Navbar from "../extra/Navbar";
 import apiClient from "../api/axios";
-import Loader from './extra/LoaderAll';
+import Loader from '../extra/LoaderAll';
+import Pagination from "../extra/Pagination";
 import { useState, useEffect, useMemo, useCallback } from "react";
 import he from "he";
 import { useNavigate } from "react-router";
@@ -249,24 +250,7 @@ function NewsPublic() {
                                                         ) : (
                                                             <div className="text-center text-muted">No news found.</div>
                                                         )}
-                                                        <div className="dt-paging">
-                                                            <nav aria-label="pagination">
-                                                                <button className={`dt-paging-button previous ${currentPage === 1 ? "disabled" : ""}`} disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} aria-label="Previous">
-                                                                    ‹
-                                                                </button>
-                                                                {Array.from({ length: totalPages }, (_, index) => {
-                                                                    const page = index + 1;
-                                                                    return (
-                                                                        <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                                            {page}
-                                                                        </button>
-                                                                    );
-                                                                })}
-                                                                <button className={`dt-paging-button next ${currentPage === totalPages ? "disabled" : ""}`} disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)} aria-label="Next">
-                                                                    ›
-                                                                </button>
-                                                            </nav>
-                                                        </div>
+                                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={filteredNews.length} pageSize={rowsPerPage} />
                                                     </div>
                                                 </div>
                                             </section>
@@ -279,11 +263,11 @@ function NewsPublic() {
                                                         {newsData?.clubNotices?.original?.data?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {newsData?.clubNotices?.original?.data.map((note) => (
-                                                                    <div className="event-item" style={{ marginBottom: '10px' }}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
                                                                         {note.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={note.featured_image_url} alt={note.title} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                             </div>
                                                                         )}
                                                                         <div className="event-details">
@@ -305,20 +289,26 @@ function NewsPublic() {
                                                         {newsData?.events?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {newsData?.events.map((event) => (
-                                                                    <div className="event-item" style={{ marginBottom: '10px' }}>
-                                                                        {event.featured_image_url ? (
-                                                                            <img className="img-fluid event-img" src={event.featured_image_url} alt={event.name} onError={(e) => { e.target.style.display = "none"; }} />
-                                                                        ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
-                                                                            </div>
-                                                                        )}
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className="col-md-2">
+                                                                            {event.featured_image_url ? (
+                                                                                <img className="img-fluid event-img" src={event.featured_image_url} alt={event.name} onError={(e) => { e.target.style.display = "none"; }} />
+                                                                            ) : (
+                                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                                </div>
+                                                                            )}
+                                                                        </div>
                                                                         <div className="event-details">
-                                                                            <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                                <span id="ename">{event.name}</span>
-                                                                                <span id="espeaker" style={{ color: newsData?.clubSettings?.original?.data?.settings?.accent_color }}>Speaker: {event.speaker}</span>
+                                                                            <div className="col-md-5">
+                                                                                <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
+                                                                                    <span id="ename">{event.name}</span>
+                                                                                    <span id="espeaker" style={{ color: newsData?.clubSettings?.original?.data?.settings?.accent_color }}>Speaker: {event.speaker}</span>
+                                                                                </div>
                                                                             </div>
-                                                                            <div className="event-time" id="edate">
-                                                                                <small className="event-date galtext" style={{ color: newsData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(event.event_date)}</small><br />
+                                                                            <div className="col-md-5">
+                                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                                    <small className="event-date galtext" style={{ color: newsData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(event.event_date)}</small><br />
+                                                                                </div>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -335,28 +325,34 @@ function NewsPublic() {
                                                         {newsData?.competitions?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {newsData?.competitions.map((comp) => (
-                                                                    <div className="event-item" style={{ marginBottom: '10px' }}>
-                                                                        {comp.featured_image_url ? (
-                                                                            <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.name} onError={(e) => { e.target.style.display = "none"; }} />
-                                                                        ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
-                                                                            </div>
-                                                                        )}
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className="col-md-2">
+                                                                            {comp.featured_image_url ? (
+                                                                                <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.name} onError={(e) => { e.target.style.display = "none"; }} />
+                                                                            ) : (
+                                                                                <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                                </div>
+                                                                            )}
+                                                                        </div>
                                                                         <div className="event-details">
-                                                                            <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                                <span id="ename">{comp.name}</span>
-                                                                                <span id="espeaker" style={{ color: newsData?.clubSettings?.original?.data?.settings?.accent_color, }}>
-                                                                                    Judge:{" "}
-                                                                                    {comp.judges?.map((judge, index) => (
-                                                                                        <span key={judge.id}>
-                                                                                            {judge.first_name} {judge.last_name}
-                                                                                            {index < comp.judges.length - 1 ? ", " : ""}
-                                                                                        </span>
-                                                                                    ))}
-                                                                                </span>
+                                                                            <div className="col-md-6">
+                                                                                <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
+                                                                                    <span id="ename">{comp.name}</span>
+                                                                                    <span id="espeaker" style={{ color: newsData?.clubSettings?.original?.data?.settings?.accent_color, }}>
+                                                                                        Judge:{" "}
+                                                                                        {comp.judges?.map((judge, index) => (
+                                                                                            <span key={judge.id}>
+                                                                                                {judge.first_name} {judge.last_name}
+                                                                                                {index < comp.judges.length - 1 ? ", " : ""}
+                                                                                            </span>
+                                                                                        ))}
+                                                                                    </span>
+                                                                                </div>
                                                                             </div>
-                                                                            <div className="event-time" id="edate">
-                                                                                <small className="event-date galtext" style={{ color: newsData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(comp.start_date)}</small><br />
+                                                                            <div className="col-md-4">
+                                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                                    <small className="event-date galtext" style={{ color: newsData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(comp.start_date)}</small><br />
+                                                                                </div>
                                                                             </div>
                                                                         </div>
                                                                     </div>
@@ -406,19 +402,19 @@ function NewsPublic() {
                                             <div className="contact-col">
                                                 <h5 className="head mt-5 mb-5" style={{ color: newsData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Contact</h5>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: newsData?.clubSettings?.original?.data?.settings?.text_color }}> {newsData?.clubSettings?.original?.data?.club.address} </p>
+                                                    <p className="footer-text mb-0" style={{ color: newsData?.clubSettings?.original?.data?.settings?.text_color }}> {newsData?.clubSettings?.original?.data?.club?.address} </p>
                                                     <div className="icon-circles ms-3" style={{ color: newsData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: newsData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-map-marker-alt"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: newsData?.clubSettings?.original?.data?.settings?.text_color }}> {newsData?.clubSettings?.original?.data?.club.phone} </p>
+                                                    <p className="footer-text mb-0" style={{ color: newsData?.clubSettings?.original?.data?.settings?.text_color }}> {newsData?.clubSettings?.original?.data?.club?.phone} </p>
                                                     <div className="icon-circles ms-3" style={{ color: newsData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: newsData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-phone"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item d-flex justify-content-md-end justify-content-center align-items-center" id="cla">
-                                                    <p className="footer-text mb-0" style={{ color: newsData?.clubSettings?.original?.data?.settings?.text_color }}> {newsData?.clubSettings?.original?.data?.club.email} </p>
+                                                    <p className="footer-text mb-0" style={{ color: newsData?.clubSettings?.original?.data?.settings?.text_color }}> {newsData?.clubSettings?.original?.data?.club?.email} </p>
                                                     <div className="icon-circles ms-3" style={{ color: newsData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: newsData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-envelope"></i>
                                                     </div>
@@ -471,7 +467,7 @@ function NewsPublic() {
                             </section>
                             <footer className="site-footer">
                                 <div className="footer-content">
-                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {newsData?.clubSettings?.original?.data?.club.club_name} </p>
+                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {newsData?.clubSettings?.original?.data?.club?.club_name} </p>
                                     <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank" style={{ color: newsData?.clubSettings?.original?.data?.settings?.text_color, fontWeight: 'bold' }}>cameraclub.website</a></p>
                                 </div>
                             </footer>

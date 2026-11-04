@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
 import PhotoSavedLibraryCard from "./PhotoSavedLibrary";
-import Calendar from "../Ryton/extra/CalendarRyton";
+import Calendar from "../extra/CalendarRyton";
 import apiClient from "../api/axios";
 function PhotoLibrary() {
     const [isLoading, setIsLoading] = useState(true);

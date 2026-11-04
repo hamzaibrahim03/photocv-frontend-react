@@ -1,22 +1,23 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
+import Pagination from "../extra/Pagination";
 import apiClient from '../api/axios';
-import Calendar from '../Ryton/extra/CalendarRyton';
-import Flo from "../club_admin/assets/icons/quick_comp/flower.svg"
-import Ima from "../club_admin/assets/icons/quick_comp/image.svg"
-import Fax from "../club_admin/assets/icons/quick_comp/fax.svg"
-import Pri from "../club_admin/assets/icons/quick_comp/print.svg"
-import Pai from "../club_admin/assets/icons/quick_comp/paint.svg"
-import Prof from "../club_admin/assets/icons/quick_comp/profile.svg"
-import Pro from "../club_admin/assets/icons/event_list/pro.svg"
-import Cal from "../club_admin/assets/icons/event_list/cal.svg"
-import Cam from "../club_admin/assets/icons/event_list/cam.svg"
-import Mess from "../club_admin/assets/icons/event_list/mess.svg"
-import Share from "../club_admin/assets/icons/event_list/share.svg"
-import Book from "../club_admin/assets/icons/event_list/bookmark.svg"
+import Calendar from '../extra/CalendarRyton';
+import Flo from "../assets/icons/quick_comp/flower.svg"
+import Ima from "../assets/icons/quick_comp/image.svg"
+import Fax from "../assets/icons/quick_comp/fax.svg"
+import Pri from "../assets/icons/quick_comp/print.svg"
+import Pai from "../assets/icons/quick_comp/paint.svg"
+import Prof from "../assets/icons/quick_comp/profile.svg"
+import Pro from "../assets/icons/event_list/pro.svg"
+import Cal from "../assets/icons/event_list/cal.svg"
+import Cam from "../assets/icons/event_list/cam.svg"
+import Mess from "../assets/icons/event_list/mess.svg"
+import Share from "../assets/icons/event_list/share.svg"
+import Book from "../assets/icons/event_list/bookmark.svg"
 
 function PhotographerCompetitions() {
     const navigate = useNavigate();
@@ -413,24 +414,7 @@ function PhotographerCompetitions() {
                                                                 </div>
                                                             </div>
                                                         ))}
-                                                        <div className="dt-paging">
-                                                            <nav aria-label="pagination">
-                                                                <button className={`dt-paging-button previous ${currentPage === 1 ? "disabled" : ""}`} disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} aria-label="Previous">
-                                                                    ‹
-                                                                </button>
-                                                                {Array.from({ length: totalPages }, (_, index) => {
-                                                                    const page = index + 1;
-                                                                    return (
-                                                                        <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                                            {page}
-                                                                        </button>
-                                                                    );
-                                                                })}
-                                                                <button className={`dt-paging-button next ${currentPage === totalPages ? "disabled" : ""}`} disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)} aria-label="Next">
-                                                                    ›
-                                                                </button>
-                                                            </nav>
-                                                        </div>
+                                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={applyFilters(competitions).length} pageSize={rowsPerPage} />
                                                     </div>
                                                 ) : (
                                                     <div className="text-center py-5 text-muted bg-white rounded shadow-sm">No competitions found.</div>
@@ -450,14 +434,14 @@ function PhotographerCompetitions() {
                                                             {recentSubmissions.map((s, i) => (
                                                                 <React.Fragment key={i}>
                                                                     <div className="event-list">
-                                                                        <div className="event-item" style={{ marginBottom: '10px' }}>
+                                                                        <div className="event-item" style={{marginBottom: '20px'}}>
                                                                             <img src={s.entry_image || '/placeholder.jpg'} alt="" style={{ width: '40px', height: '40px', borderRadius: '6px', objectFit: 'cover' }} onError={(e) => { e.target.src = '/placeholder.jpg'; }} />
                                                                             <div className="event-details" style={{ display: 'flex' }}>
                                                                                 <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
                                                                                     <span id="ename">{s.member_username}</span>
                                                                                     <span id="espeaker"> {s.competition_name}</span>
                                                                                 </div>
-                                                                                <div className="event-time" id="edate">
+                                                                                <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                     <small className="event-date galtext">{formatDate(s.submitted_at)}</small><br />
                                                                                     <small className="event-time-details galtext">{formatTime(s.submitted_at)}</small>
                                                                                 </div>
@@ -472,13 +456,13 @@ function PhotographerCompetitions() {
                                                             {recentCompetitions.length === 0 && <p className="text-muted small">No other competitions.</p>}
                                                             {recentCompetitions.map((c) => (
                                                                 <div key={c.id} className="event-list">
-                                                                    <div className="event-item" style={{ marginBottom: '10px' }} onClick={() => navigate(`/my-competitions/${c.id}`)}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}} onClick={() => navigate(`/my-competitions/${c.id}`)}>
                                                                         <img src={c.featured_image || '/placeholder.jpg'} alt="" style={{ width: '40px', height: '40px', borderRadius: '6px', objectFit: 'cover' }} onError={(e) => { e.target.src = '/placeholder.jpg'; }} />
                                                                         <div className="event-details">
                                                                             <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
                                                                                 <span id="ename">{c.title}</span>
                                                                             </div>
-                                                                            <div className="event-time" id="edate">
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date galtext">{formatDate(c.start_date)}</small><br />
                                                                                 <small className="event-time-details galtext">{formatTime(c.start_date)}</small>
                                                                             </div>

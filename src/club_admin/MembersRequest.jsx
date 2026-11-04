@@ -2,7 +2,8 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router';
 import NavigationRoute from './NavigationRoute';
 import HeaderRoute from './HeaderRoute';
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 import { API_URL, readApiResponse } from '../api/axios';
 const MembersRequest = () => {
     const navigate = useNavigate();
@@ -281,19 +282,7 @@ const MembersRequest = () => {
                                             Add New
                                         </button>
                                     </div>
-                                    {memberRequestData.length > 0 && (
-                                        <div className="dt-paging">
-                                            <nav aria-label="pagination">
-                                                <button className={`dt-paging-button previous ${currentPage === 1 ? "disabled" : ""}`} disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} aria-label="Previous"> ‹ </button>
-                                                {Array.from({ length: totalPages }, (_, index) => index + 1).map((page) => (
-                                                    <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                        {page}
-                                                    </button>
-                                                ))}
-                                                <button className={`dt-paging-button next ${currentPage === totalPages ? "disabled" : ""}`} disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)} aria-label="Next"> › </button>
-                                            </nav>
-                                        </div>
-                                    )}
+                                    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={filteredRequests.length} pageSize={itemsPerPage} />
                                 </div>
                             </div>
                         </section>

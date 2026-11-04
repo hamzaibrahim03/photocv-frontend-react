@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
-import Calendar from "../Ryton/extra/CalendarRyton";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
+import Calendar from "../extra/CalendarRyton";
+import Pagination from "../extra/Pagination";
 
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 
@@ -31,13 +32,13 @@ function SecretaryDashboard() {
     const secretary = getSecretary();
     const [isLoading, setIsLoading] = useState(true);
     const [homeData, setHomeData] = useState(null);
+    const [clubsPage, setClubsPage] = useState({ data: [], last_page: 1, total: 0 });
     const [rowsPerPage] = useState(4);
     const [currentPage, setCurrentPage] = useState(1);
 
 
     useEffect(() => {
         async function getClubHome() {
-            setIsLoading(true);
             try {
                 const response = await fetch(`${API_BASE}/club/public/home`, {
                     headers: { "Content-Type": "application/json" },
@@ -46,12 +47,31 @@ function SecretaryDashboard() {
                 setHomeData(json?.data || {});
             } catch (error) {
                 console.error("Secretary dashboard load error:", error);
-            } finally {
-                setIsLoading(false);
             }
         }
         getClubHome();
     }, []);
+
+    useEffect(() => {
+        async function getMyClubs() {
+            setIsLoading(true);
+            try {
+                const response = await fetch(`${API_BASE}/account/clubs?page=${currentPage}&per_page=${rowsPerPage}`, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${localStorage.getItem("token")}`,
+                    },
+                });
+                const json = await response.json();
+                setClubsPage(json?.data || { data: [], last_page: 1, total: 0 });
+            } catch (error) {
+                console.error("Secretary clubs load error:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        }
+        getMyClubs();
+    }, [currentPage, rowsPerPage]);
 
     const club = useMemo(() => {
         if (!homeData) return null;
@@ -80,13 +100,13 @@ function SecretaryDashboard() {
     const recentSubmissions = useMemo(() => {
         const results = homeData?.latestResults?.original?.data || [];
         return results
-            .flatMap((comp) => (comp.competition_members || []).flatMap((m) => (m.entries || []).map((e) => ({ ...e, competitionName: comp.name }))))
+            .flatMap((comp) => (comp.competition_members || []).flatMap((m) => (m.entries || []).map((e) => ({ ...e, competitionName: comp.name, competitionId: comp.id }))))
             .slice(0, 4);
     }, [homeData]);
 
 
-    const totalPages = Math.max(Math.ceil((club ? 1 : 0) / rowsPerPage), 1);
-    const paginatedClubs = club ? [club] : [];
+    const totalPages = Math.max(clubsPage.last_page || 1, 1);
+    const paginatedClubs = clubsPage.data || [];
 
     const formatEventDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "2-digit", month: "long", year: "numeric" });
     const formatEventTime = (iso) => {
@@ -142,14 +162,14 @@ function SecretaryDashboard() {
                                     <div className="col-md-8">
                                         <div className="secretary-club-grid" style={{ marginTop: '20px' }}>
                                             {paginatedClubs.map((c) => (
-                                                <div className="secretary-club-card" key={c.id}>
+                                                <div className="secretary-club-card" key={c.id} style={{ cursor: "pointer" }} onClick={() => navigate(`/secretary/clubs/${c.id}/competitions`)}>
                                                     <img src={c.cover_image || "/placeholder.jpg"} alt={c.name} className="club-cover" onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
                                                     <div className="secretary-club-card-body">
                                                         <h3>{c.name}</h3>
-                                                        <div className="comp-count">{totalCompetitions} Competitions</div>
+                                                        <div className="comp-count">{c.competitions_count} Competitions</div>
                                                         <p>{c.description}</p>
                                                         <div>
-                                                            <button type="button" className="btn" id="e-view" onClick={() => navigate(`/secretary/clubs/${c.id}/competitions`)} >
+                                                            <button type="button" className="btn" id="e-view" onClick={(e) => { e.stopPropagation(); navigate(`/secretary/clubs/${c.id}/competitions`); }} >
                                                                 View
                                                             </button>
                                                         </div>
@@ -158,17 +178,7 @@ function SecretaryDashboard() {
                                             ))}
                                         </div>
 
-                                        {totalPages > 1 && (
-                                            <div className="dt-paging" style={{ marginTop: '20px', display: "flex", justifyContent: "flex-end" }}>
-                                                <nav aria-label="pagination">
-                                                    <button className="dt-paging-button previous" disabled={currentPage === 1} onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}>‹</button>
-                                                    {Array.from({ length: totalPages }, (_, i) => (
-                                                        <button key={i + 1} className={`dt-paging-button ${currentPage === i + 1 ? "current" : ""}`} onClick={() => setCurrentPage(i + 1)}>{i + 1}</button>
-                                                    ))}
-                                                    <button className="dt-paging-button next" disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}>›</button>
-                                                </nav>
-                                            </div>
-                                        )}
+                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalItems={clubsPage.total} pageSize={rowsPerPage} />
                                     </div>
 
                                     <div className="col-md-4">
@@ -182,7 +192,7 @@ function SecretaryDashboard() {
                                             <h5 style={{ color: "#4c4036", marginBottom: '14px' }}>Recent Submissions</h5>
                                             {recentSubmissions.length === 0 && <p style={{ color: "#999" }}>No recent submissions.</p>}
                                             {recentSubmissions.map((entry) => (
-                                                <div key={entry.id} style={{ display: "flex", alignItems: "center", gap: '10px', padding: "8px 0", borderBottom: "1px solid #f2eee9" }}>
+                                                <div key={entry.id} style={{ display: "flex", alignItems: "center", gap: '10px', padding: "8px 0", borderBottom: "1px solid #f2eee9", cursor: "pointer" }} onClick={() => navigate(`/secretary/competitions/${entry.competitionId}/results/${entry.id}`)}>
                                                     <img src={entry.entry_image_url || "/placeholder.jpg"} alt="" style={{ width: '36px', height: '36px', borderRadius: '6px', objectFit: "cover" }} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
                                                     <div>
                                                         <div style={{ fontWeight: '600', color: "#4c4036", fontSize: '13px' }}>{entry.entry_image_title}</div>

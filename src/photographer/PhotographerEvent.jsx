@@ -1,12 +1,13 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import Calendar from '../Ryton/extra/CalendarRyton';
-import Loader from '../Ryton/extra/LoaderAll';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import Calendar from '../extra/CalendarRyton';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
-import Share from "../club_admin/assets/icons/event_list/share.svg"
-import Book from "../club_admin/assets/icons/event_list/bookmark.svg"
+import Share from "../assets/icons/event_list/share.svg"
+import Book from "../assets/icons/event_list/bookmark.svg"
+import Pagination from "../extra/Pagination";
 function PhotographerEvent() {
     const navigate = useNavigate();
     const [events, setEvents] = useState([]);
@@ -113,12 +114,6 @@ function PhotographerEvent() {
         const count = events.filter(e => e.name?.toLowerCase().includes(search.toLowerCase())).length;
         return Math.max(Math.ceil(count / rowsPerPage), 1);
     }, [events, search]);
-    const nextPage = () => {
-        if (currentPage < totalPages) setCurrentPage(p => p + 1);
-    };
-    const prevPage = () => {
-        if (currentPage > 1) setCurrentPage(p => p - 1);
-    };
     const formatDate = (dateStr) => {
         const d = new Date(dateStr);
         return isNaN(d) ? '' : d.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
@@ -210,19 +205,7 @@ function PhotographerEvent() {
                                                                 </div>
                                                             </div>
                                                         ))}
-                                                        <nav className="mt-5">
-                                                            <ul className="pagination justify-content-center">
-                                                                <li className={`page-item ${currentPage === 1 ? 'disabled' : ''}`}>
-                                                                    <button className="page-link text-dark shadow-none" onClick={prevPage}>Previous</button>
-                                                                </li>
-                                                                <li className="page-item disabled">
-                                                                    <span className="page-link text-muted">Page {currentPage} of {totalPages}</span>
-                                                                </li>
-                                                                <li className={`page-item ${currentPage === totalPages ? 'disabled' : ''}`}>
-                                                                    <button className="page-link text-dark shadow-none" onClick={nextPage}>Next</button>
-                                                                </li>
-                                                            </ul>
-                                                        </nav>
+                                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalItems={events.filter(e => e.name?.toLowerCase().includes(search.toLowerCase())).length} pageSize={rowsPerPage} />
                                                     </div>
                                                 ) : (
                                                     <div className="text-center py-5 text-muted bg-white rounded shadow-sm">No events found.</div>
@@ -237,11 +220,11 @@ function PhotographerEvent() {
                                                 <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                     <h5 className="head">Recent Comments</h5>
                                                     <div className="d-flex flex-column gap-3 mb-4">
-                                                        {recentComments.slice(0, 4).map(comment => (
+                                                        {recentComments.slice(0, 5).map(comment => (
                                                             <div className="event-list" key={comment.comment_id}>
-                                                                <div className="event-item">
+                                                                <div className="event-item" style={{marginBottom: '20px'}}>
                                                                     <div className="col-md-2">
-                                                                        <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                        <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                             <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                         </div>
                                                                     </div>
@@ -250,7 +233,7 @@ function PhotographerEvent() {
                                                                         <p className="text-secondary">{comment.comment}</p>
                                                                     </div>
                                                                     <div className="col-md-5">
-                                                                        <div className="event-time" style={{ textAlign: 'left', width: '90%' }}>
+                                                                        <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="event-date">{formatDate(comment.created_at)}</small><br />
                                                                             <small className="event-time-details">{formatTime(comment.created_at)}</small>
                                                                         </div>
@@ -266,13 +249,13 @@ function PhotographerEvent() {
                                                     <h5 className="head">More Events</h5>
                                                     {moreEvents.length === 0 && <span className="text-muted small">No other events.</span>}
                                                     {moreEvents.map((event) => (
-                                                        <div className="event-list" style={{ marginBottom: '10px', cursor: 'pointer' }} key={event.id} onClick={() => navigate(`/my-events/${event.id}`)}>
-                                                            <div className="event-item">
+                                                        <div className="event-list" key={event.id} onClick={() => navigate(`/my-events/${event.id}`)}>
+                                                            <div className="event-item" style={{marginBottom: '20px'}}>
                                                                 <div className="col-md-2">
                                                                     {event.featured_image ? (
                                                                         <img src={event.featured_image} alt="Com" style={{ width: '50px', height: '50px' }} />
                                                                     ) : (
-                                                                        <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                        <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                             <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                         </div>
                                                                     )}
@@ -281,7 +264,7 @@ function PhotographerEvent() {
                                                                     <p className="text-secondary">{event.name}</p>
                                                                 </div>
                                                                 <div className="col-md-5">
-                                                                    <div className="event-time" style={{ textAlign: 'left', width: '90%' }}>
+                                                                    <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                         <small className="event-date">{formatDate(event.event_date)}</small><br />
                                                                         <small className="event-time-details">{formatTime(event.event_date)}</small>
                                                                     </div>

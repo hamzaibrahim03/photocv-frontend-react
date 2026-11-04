@@ -1,10 +1,11 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import c1 from '../club_admin/assets/images/dashboard/c1.jpg';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import c1 from '../assets/images/dashboard/c1.jpg';
+import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
+import Pagination from '../extra/Pagination';
 
 export const suitabilityFields = [
     'birdWildlife', 'sportsAction', 'portraits', 'travel', 'street',
@@ -47,24 +48,7 @@ export function extractRows(response) {
 const GEAR_PAGE_SIZE = 4;
 
 export function GearPager({ page, totalPages, onChange }) {
-    if (totalPages <= 1) return null;
-    return (
-        <nav className="mt-3 d-flex justify-content-end">
-            <ul className="pagination pagination-sm mb-0">
-                <li className={`page-item ${page === 1 ? 'disabled' : ''}`}>
-                    <button className="page-link" onClick={() => onChange(page - 1)}>&lsaquo;</button>
-                </li>
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
-                    <li key={p} className={`page-item ${p === page ? 'active' : ''}`}>
-                        <button className="page-link" onClick={() => onChange(p)} style={p === page ? { backgroundColor: '#cc445e', borderColor: '#cc445e' } : undefined}>{p}</button>
-                    </li>
-                ))}
-                <li className={`page-item ${page === totalPages ? 'disabled' : ''}`}>
-                    <button className="page-link" onClick={() => onChange(page + 1)}>&rsaquo;</button>
-                </li>
-            </ul>
-        </nav>
-    );
+    return <Pagination currentPage={page} totalPages={totalPages} onPageChange={onChange} />;
 }
 
 function PhotographerGear() {
@@ -95,7 +79,7 @@ function PhotographerGear() {
                     apiClient.get('/gears', { params: { draw: 1, start: 0, length: -1 } }),
                     apiClient.get('/gear-extras'),
                     apiClient.get('/member-admin/profile/portfolio'),
-                    apiClient.get('/photographer/sales'),
+                    apiClient.get('/Photographer/sales'),
                     apiClient.get('/gear-wishlists', { params: { list_type: 'wish' } }),
                     apiClient.get('/gear-wishlists', { params: { list_type: 'gift' } }),
                 ]);

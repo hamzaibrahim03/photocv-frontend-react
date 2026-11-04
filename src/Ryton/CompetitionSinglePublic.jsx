@@ -1,9 +1,9 @@
 import { useParams } from "react-router";
-import Navbar from "./extra/Navbar";
-import Loader from './extra/LoaderAll';
-import Calendar from './extra/CalendarRyton'
-import Event from "./assets/icons/navigation/events.svg"
-import Competition from "./assets/icons/navigation/competition.svg"
+import Navbar from "../extra/Navbar";
+import Loader from '../extra/LoaderAll';
+import Calendar from '../extra/CalendarRyton'
+import Event from "../assets/icons/navigation/events.svg"
+import Competition from "../assets/icons/navigation/competition.svg"
 import { useState, useEffect } from "react";
 import he from "he";
 import { NavLink, useNavigate } from "react-router";
@@ -11,9 +11,7 @@ function CompetitionSinglePublic() {
     const navigate = useNavigate();
     const { id } = useParams();
     const [sincompData, setsincompData] = useState([]);
-    const [, setsincompsList] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
-    const [search] = useState("");
     useEffect(() => {
         getsincompData(id);
         const carouselEl = document.querySelector('#carouselExampleIndicators')
@@ -21,16 +19,6 @@ function CompetitionSinglePublic() {
             new window.bootstrap.Carousel(carouselEl)
         }
     }, [id])
-    useEffect(() => {
-        if (search.length >= 3) {
-            fetchSearchedComps(search);
-        } else {
-            setsincompsList(
-                sincompData?.competitions?.original?.data ||
-                []
-            );
-        }
-    }, [search]);
     async function getsincompData(id) {
         try {
             const url = `http://rytonlocal-staging.cameraclub.website:8000/api/v1/club/public/competition/${id}`;
@@ -82,29 +70,29 @@ function CompetitionSinglePublic() {
     const getMedalIcon = (position) => {
         switch (position) {
             case 1:
-                return { src: new URL('./assets/icons/positions/1.svg', import.meta.url).href, name: 'First Medal' };
+                return { src: new URL('../assets/icons/positions/1.svg', import.meta.url).href, name: 'First Medal' };
             case 2:
-                return { src: new URL('./assets/icons/positions/2.svg', import.meta.url).href, name: 'Second Medal' };
+                return { src: new URL('../assets/icons/positions/2.svg', import.meta.url).href, name: 'Second Medal' };
             case 3:
-                return { src: new URL('./assets/icons/positions/3.svg', import.meta.url).href, name: 'Third Medal' };
+                return { src: new URL('../assets/icons/positions/3.svg', import.meta.url).href, name: 'Third Medal' };
             case 4:
-                return { src: new URL('./assets/icons/positions/4.svg', import.meta.url).href, name: 'Forth Medal' };
+                return { src: new URL('../assets/icons/positions/4.svg', import.meta.url).href, name: 'Forth Medal' };
             case 5:
-                return { src: new URL('./assets/icons/positions/5.svg', import.meta.url).href, name: 'Fifth Medal' };
+                return { src: new URL('../assets/icons/positions/5.svg', import.meta.url).href, name: 'Fifth Medal' };
             case 6:
-                return { src: new URL('./assets/icons/positions/6.svg', import.meta.url).href, name: 'Sixth Medal' };
+                return { src: new URL('../assets/icons/positions/6.svg', import.meta.url).href, name: 'Sixth Medal' };
             case 7:
-                return { src: new URL('./assets/icons/positions/7.svg', import.meta.url).href, name: 'Seventh Medal' };
+                return { src: new URL('../assets/icons/positions/7.svg', import.meta.url).href, name: 'Seventh Medal' };
             case 8:
-                return { src: new URL('./assets/icons/positions/8.svg', import.meta.url).href, name: 'Eigthth Medal' };
+                return { src: new URL('../assets/icons/positions/8.svg', import.meta.url).href, name: 'Eigthth Medal' };
             case 9:
-                return { src: new URL('./assets/icons/positions/9.svg', import.meta.url).href, name: 'Ninth Medal' };
+                return { src: new URL('../assets/icons/positions/9.svg', import.meta.url).href, name: 'Ninth Medal' };
             case 10:
-                return { src: new URL('./assets/icons/positions/c.svg', import.meta.url).href, name: 'Commended' };
+                return { src: new URL('../assets/icons/positions/c.svg', import.meta.url).href, name: 'Commended' };
             case 11:
-                return { src: new URL('./assets/icons/positions/h.svg', import.meta.url).href, name: 'Highly' };
+                return { src: new URL('../assets/icons/positions/h.svg', import.meta.url).href, name: 'Highly' };
             case 12:
-                return { src: new URL('./assets/icons/positions/i.svg', import.meta.url).href, name: 'Intermediate' };
+                return { src: new URL('../assets/icons/positions/i.svg', import.meta.url).href, name: 'Intermediate' };
             default:
                 return null;
         }
@@ -426,11 +414,11 @@ function CompetitionSinglePublic() {
                                                         {sincompData?.events?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {sincompData?.events.map((event) => (
-                                                                    <div className="event-item" style={{ marginbottom: '10px' }}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
                                                                         {event.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={event.featured_image_url} alt={event.name} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                             </div>
                                                                         )}
                                                                         <div className="event-details">
@@ -438,7 +426,7 @@ function CompetitionSinglePublic() {
                                                                                 <span id="ename">{event.name}</span>
                                                                                 <span id="espeaker" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.accent_color }}>Speaker: {event.speaker}</span>
                                                                             </div>
-                                                                            <div className="event-time" id="edate">
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date galtext" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(event.event_date)}</small><br />
                                                                             </div>
                                                                         </div>
@@ -528,19 +516,19 @@ function CompetitionSinglePublic() {
                                             <div className="contact-col">
                                                 <h5 className="head mt-5 mb-5" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Contact</h5>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.text_color }}> {sincompData?.clubSettings?.original?.data?.club.address} </p>
+                                                    <p className="footer-text mb-0" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.text_color }}> {sincompData?.clubSettings?.original?.data?.club?.address} </p>
                                                     <div className="icon-circles ms-3" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: sincompData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-map-marker-alt"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.text_color }}> {sincompData?.clubSettings?.original?.data?.club.phone} </p>
+                                                    <p className="footer-text mb-0" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.text_color }}> {sincompData?.clubSettings?.original?.data?.club?.phone} </p>
                                                     <div className="icon-circles ms-3" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: sincompData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-phone"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item d-flex justify-content-md-end justify-content-center align-items-center" id="cla">
-                                                    <p className="footer-text mb-0" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.text_color }}> {sincompData?.clubSettings?.original?.data?.club.email} </p>
+                                                    <p className="footer-text mb-0" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.text_color }}> {sincompData?.clubSettings?.original?.data?.club?.email} </p>
                                                     <div className="icon-circles ms-3" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: sincompData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-envelope"></i>
                                                     </div>
@@ -593,7 +581,7 @@ function CompetitionSinglePublic() {
                             </section>
                             <footer className="site-footer">
                                 <div className="footer-content">
-                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {sincompData?.clubSettings?.original?.data?.club.club_name} </p>
+                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {sincompData?.clubSettings?.original?.data?.club?.club_name} </p>
                                     <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.text_color, fontWeight: 'bold' }}>cameraclub.website</a></p>
                                 </div>
                             </footer>

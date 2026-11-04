@@ -1,10 +1,11 @@
 import React, { useState, useEffect } from 'react';
+import { useLocation } from 'react-router';
 import NavigationRoute from './NavigationRoute';
 import HeaderRoute from './HeaderRoute';
-import Loader from "../Ryton/extra/LoaderAll.jsx";
-import Image from "./assets/icons/dashboard/profile_image.svg";
-import Comment from "./assets/icons/dashboard/comment.svg";
-import Point from "./assets/icons/dashboard/point.svg";
+import Loader from "../extra/LoaderAll.jsx";
+import Image from "../assets/icons/dashboard/profile_image.svg";
+import Comment from "../assets/icons/dashboard/comment.svg";
+import Point from "../assets/icons/dashboard/point.svg";
 import apiClient from '../api/axios';
 import Step1General from '../../steps_club/Step1General.jsx';
 import Step2Appearance from '../../steps_club/Step2Appearance.jsx';
@@ -18,6 +19,7 @@ import Step4Galleries from '../../steps_club_configuration/Step4Galleries.jsx';
 import Step5Competitions from '../../steps_club_configuration/Step5Competitions.jsx';
 import Step1Competition from '../../steps_club_defaults/Step1Competition.jsx';
 function ClubRoute() {
+    const location = useLocation();
     const [dashboardData, setDashboardData] = useState({})
     const [isLoading, setIsLoading] = useState(true);
     useEffect(() => {
@@ -48,11 +50,11 @@ function ClubRoute() {
     const defaultsSteps = ['Competitions'];
     const [settingsStep, setSettingsStep] = useState(0);
     const [configurationStep, setConfigurationStep] = useState(0);
-    const [defaultsStep, setDefaultsStep] = useState(-1);
+    const [defaultsStep, setDefaultsStep] = useState(location.state?.defaultsStep ?? -1);
     const selectSettingsStep = (index) => { setSettingsStep(index); };
     const selectConfigurationStep = (index) => { setConfigurationStep(index); };
     const selectDefaultsStep = (index) => { setDefaultsStep(index); };
-    const [openSection, setOpenSection] = useState("settings");
+    const [openSection, setOpenSection] = useState(location.state?.openSection ?? "settings");
     const toggleSection = (key) => setOpenSection((prev) => (prev === key ? null : key));
     return (
         <>
@@ -142,22 +144,26 @@ function ClubRoute() {
                                             Settings
                                             <i className={`fa-solid fa-chevron-down super-accordion-caret${openSection === "settings" ? " open" : ""}`}></i>
                                         </div>
+                                        <div className="super-accordion-body">
+                                            <p style={{ color: "#cc445e", margin: "18px 0 4px", fontWeight: '400', fontSize: '12px' }}>Control the essentials that shape your club</p>
+                                            <p style={{ color: "#99816B", fontSize: '24px', marginBottom: '18px', fontWeight: '400' }}>
+                                                Manage everything from general preferences to appearance, branding, memberships, content, and privacy. All in one place for your ease!
+                                                </p>
+                                            <div className="tab-control d-flex justify-content-between mb-4 gap-3">
+                                                {settingsSteps.map((step, index) => (
+                                                    <div key={index} className={`step d-flex flex-column align-items-center flex-grow-1 cursor-pointer ${index === settingsStep ? 'active' : ''}`} onClick={() => selectSettingsStep(index)} style={{ cursor: 'pointer', transition: 'all 0.3s ease' }}>
+                                                        <span className="circle d-flex align-items-center justify-content-center rounded-circle head text-white mb-2" style={{ width: '40px', height: '40px', fontSize: '18px', backgroundColor: index === settingsStep ? '#CC445E' : '#ccc' }}>
+                                                            {index + 1}
+                                                        </span>
+                                                        <span className="label text-center" style={{ fontSize: '14px', color: index === settingsStep ? '#CC445E' : '#333', fontWeight: index === settingsStep ? 'bold' : 'normal' }}>
+                                                            {step}
+                                                        </span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
                                         {openSection === "settings" && (
                                             <div className="super-accordion-body">
-                                                <p style={{ color: "#99816b", margin: "18px 0 4px" }}>Control the essentials that shape your club</p>
-                                                <p style={{ color: "#999", fontSize: '13px', marginBottom: '18px' }}>Manage everything from general preferences to appearance, branding, memberships, content, and privacy. All in one place for your ease!</p>
-                                                <div className="tab-control d-flex justify-content-between mb-4 gap-3">
-                                                    {settingsSteps.map((step, index) => (
-                                                        <div key={index} className={`step d-flex flex-column align-items-center flex-grow-1 cursor-pointer ${index === settingsStep ? 'active' : ''}`} onClick={() => selectSettingsStep(index)} style={{ cursor: 'pointer', transition: 'all 0.3s ease' }}>
-                                                            <span className="circle d-flex align-items-center justify-content-center rounded-circle head text-white mb-2" style={{ width: '40px', height: '40px', fontSize: '18px', backgroundColor: index === settingsStep ? '#CC445E' : '#ccc' }}>
-                                                                {index + 1}
-                                                            </span>
-                                                            <span className="label text-center" style={{ fontSize: '14px', color: index === settingsStep ? '#CC445E' : '#333', fontWeight: index === settingsStep ? 'bold' : 'normal' }}>
-                                                                {step}
-                                                            </span>
-                                                        </div>
-                                                    ))}
-                                                </div>
                                                 <div className="step-content mt-4">
                                                     {settingsStep === 0 && <Step1General />}
                                                     {settingsStep === 1 && <Step2Appearance />}
@@ -174,22 +180,26 @@ function ClubRoute() {
                                             Configuration
                                             <i className={`fa-solid fa-chevron-down super-accordion-caret${openSection === "configuration" ? " open" : ""}`}></i>
                                         </div>
+                                        <div className="super-accordion-body">
+                                            <p style={{ color: "#cc445e", margin: "18px 0 4px", fontWeight: '400', fontSize: '12px' }}>Customise modules and make them work your way</p>
+                                            <p style={{ color: "#99816B", fontSize: '24px', marginBottom: '18px', fontWeight: '400' }}>
+                                                Personalize your modules such as news, events, galleries, and competitions. Enable, disable, or adjust them to fit your club's needs.
+                                            </p>
+                                            <div className="tab-control d-flex justify-content-between mb-4 gap-3">
+                                                {configurationSteps.map((step, index) => (
+                                                    <div key={index} className={`step d-flex flex-column align-items-center flex-grow-1 cursor-pointer ${index === configurationStep ? 'active' : ''}`} onClick={() => selectConfigurationStep(index)} style={{ cursor: 'pointer', transition: 'all 0.3s ease' }}>
+                                                        <span className="circle d-flex align-items-center justify-content-center rounded-circle head text-white mb-2" style={{ width: '40px', height: '40px', fontSize: '18px', backgroundColor: index === configurationStep ? '#CC445E' : '#ccc' }}>
+                                                            {index + 1}
+                                                        </span>
+                                                        <span className="label text-center" style={{ fontSize: '14px', color: index === configurationStep ? '#CC445E' : '#333', fontWeight: index === configurationStep ? 'bold' : 'normal' }}>
+                                                            {step}
+                                                        </span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
                                         {openSection === "configuration" && (
                                             <div className="super-accordion-body">
-                                                <p style={{ color: "#99816b", margin: "18px 0 4px" }}>Customise modules and make them work your way</p>
-                                                <p style={{ color: "#999", fontSize: '13px', marginBottom: '18px' }}>Personalize your modules such as news, events, galleries, and competitions. Enable, disable, or adjust them to fit your club's needs.</p>
-                                                <div className="tab-control d-flex justify-content-between mb-4 gap-3">
-                                                    {configurationSteps.map((step, index) => (
-                                                        <div key={index} className={`step d-flex flex-column align-items-center flex-grow-1 cursor-pointer ${index === configurationStep ? 'active' : ''}`} onClick={() => selectConfigurationStep(index)} style={{ cursor: 'pointer', transition: 'all 0.3s ease' }}>
-                                                            <span className="circle d-flex align-items-center justify-content-center rounded-circle head text-white mb-2" style={{ width: '40px', height: '40px', fontSize: '18px', backgroundColor: index === configurationStep ? '#CC445E' : '#ccc' }}>
-                                                                {index + 1}
-                                                            </span>
-                                                            <span className="label text-center" style={{ fontSize: '14px', color: index === configurationStep ? '#CC445E' : '#333', fontWeight: index === configurationStep ? 'bold' : 'normal' }}>
-                                                                {step}
-                                                            </span>
-                                                        </div>
-                                                    ))}
-                                                </div>
                                                 <div className="step-content mt-4">
                                                     {configurationStep === 0 && <Step1GeneralConfiguration />}
                                                     {configurationStep === 1 && <Step2News />}
@@ -206,27 +216,30 @@ function ClubRoute() {
                                             Defaults
                                             <i className={`fa-solid fa-chevron-down super-accordion-caret${openSection === "defaults" ? " open" : ""}`}></i>
                                         </div>
+                                        <div className="super-accordion-body">
+                                            <p style={{ color: "#cc445e", margin: "18px 0 4px", fontWeight: '400', fontSize: '12px' }}>Save time with smart presets</p>
+                                            <p style={{ color: "#99816B", fontSize: '24px', marginBottom: '18px', fontWeight: '400' }}>
+                                                Set up default values for new items so you don't have to repeat the same steps every time. Perfect for competitions, events, or any recurring content.
+                                            </p>
+                                            <div className="tab-control d-flex justify-content-between mb-4 gap-3">
+                                                {defaultsSteps.map((step, index) => (
+                                                    <div key={index} className={`step d-flex flex-column flex-grow-1 ${index === defaultsStep ? "active" : ""}`} onClick={() => selectDefaultsStep(index)} style={{ cursor: "pointer", transition: "all 0.3s ease", marginLeft: '120px' }}>
+                                                        <span className="circle d-flex align-items-center justify-content-center rounded-circle head text-white mb-2"
+                                                            style={{ width: "40px", height: "40px", fontSize: "18px", backgroundColor: index === defaultsStep ? "#CC445E" : "#ccc", marginLeft: '18px' }}>
+                                                            {index + 1}
+                                                        </span>
+                                                        <span className="label" style={{ fontSize: "14px", color: index === defaultsStep ? "#CC445E" : "#333", fontWeight: index === defaultsStep ? "bold" : "normal", }}>
+                                                            {step}
+                                                        </span>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        </div>
                                         {openSection === "defaults" && (
                                             <div className="super-accordion-body">
                                                 {defaultsStep === -1 ? (
                                                     <>
-                                                        <p style={{ color: "#99816b", margin: "18px 0 4px" }}>Save time with smart presets</p>
-                                                        <p style={{ color: "#999", fontSize: '13px', marginBottom: '18px' }}>
-                                                            Set up default values for new items so you don't have to repeat the same steps every time. Perfect for competitions, events, or any recurring content.
-                                                        </p>
-                                                        <div className="tab-control d-flex justify-content-between mb-4 gap-3">
-                                                            {defaultsSteps.map((step, index) => (
-                                                                <div key={index} className={`step d-flex flex-column align-items-center flex-grow-1 ${index === defaultsStep ? "active" : ""}`} onClick={() => selectDefaultsStep(index)} style={{ cursor: "pointer", transition: "all 0.3s ease", }}>
-                                                                    <span className="circle d-flex align-items-center justify-content-center rounded-circle head text-white mb-2"
-                                                                        style={{ width: "40px", height: "40px", fontSize: "18px", backgroundColor: index === defaultsStep ? "#CC445E" : "#ccc", }}>
-                                                                        {index + 1}
-                                                                    </span>
-                                                                    <span className="label text-center" style={{ fontSize: "14px", color: index === defaultsStep ? "#CC445E" : "#333", fontWeight: index === defaultsStep ? "bold" : "normal", }}>
-                                                                        {step}
-                                                                    </span>
-                                                                </div>
-                                                            ))}
-                                                        </div>
+
                                                     </>
                                                 ) : (
                                                     <div className="step-screen mt-4">

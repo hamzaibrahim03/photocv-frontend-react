@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router';
 import dayjs from 'dayjs';
-import Calendar from "../Ryton/extra/CalendarRyton";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import Calendar from "../extra/CalendarRyton";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import Loader from "../extra/LoaderAll";
 import apiClient from "../api/axios";
 function NoticeSingle() {
     const { id } = useParams();
@@ -42,7 +42,7 @@ function NoticeSingle() {
     const getNoticeData = async () => {
         try {
             setError(null);
-            const response = await apiClient.get(`/photographer/notices/${id}`);
+            const response = await apiClient.get(`/Photographer/notices/${id}`);
             setNotice(response.data?.data || null);
         } catch (error) {
             console.error("NOTICE API ERROR:", error);
@@ -51,7 +51,7 @@ function NoticeSingle() {
     };
     async function getNoticeExtra() {
         try {
-            const response = await apiClient.get('/photographer/notice-extras');
+            const response = await apiClient.get('/Photographer/notice-extras');
             setNoticeExtra(response.data?.data || {});
         } catch (error) {
             console.error("NOTICE EXTRAS API ERROR:", error);
@@ -197,13 +197,13 @@ function NoticeSingle() {
                                                     <div id="news">
                                                         <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                             <h5 className="head">Recent Comments on Notice</h5>
-                                                            {noticeExtra?.recent_comments?.slice(0, 4)?.map((comment) => (
-                                                                <div className="event-list" style={{ marginBottom: '10px' }} key={comment.id}>
-                                                                    <div className="event-item">
+                                                            {noticeExtra?.recent_comments?.slice(0, 5)?.map((comment) => (
+                                                                <div className="event-list" key={comment.id}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
                                                                         {comment?.comments?.[0]?.user?.profile_image_url ? (
                                                                             <img className="img-fluid event-img" src={comment?.comments?.[0]?.user?.profile_image_url} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                                                                         ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                                 <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                             </div>
                                                                         )}
@@ -212,7 +212,7 @@ function NoticeSingle() {
                                                                                 <span className="text-secondary">{comment?.comments?.[0]?.comment}</span>
                                                                             </div>
                                                                         </div>
-                                                                        <div className="event-time" id="edate">
+                                                                        <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="event-date galtext">{formatDate(comment?.created_at)}</small><br />
                                                                             <small className="event-time-details galtext">{formatTime(comment?.created_at)}</small>
                                                                         </div>
@@ -222,13 +222,13 @@ function NoticeSingle() {
                                                         </div>
                                                         <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                             <h5 className="head">More Notices</h5>
-                                                            {noticeExtra?.random_notices?.slice(0, 6)?.map((notice) => (
-                                                                <div className="event-list" style={{ marginBottom: '10px' }} key={notice.id}>
-                                                                    <div className="event-item">
+                                                            {noticeExtra?.random_notices?.slice(0, 5)?.map((notice) => (
+                                                                <div className="event-list" key={notice.id}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
                                                                         {notice.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={notice.featured_image_url} onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                                                                         ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                                 <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                             </div>
                                                                         )}
@@ -237,7 +237,7 @@ function NoticeSingle() {
                                                                                 <span className="text-secondary">{notice?.title}</span>
                                                                             </div>
                                                                         </div>
-                                                                        <div className="event-time" id="edate">
+                                                                        <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="event-date galtext">{formatDate(notice?.created_at)}</small><br />
                                                                             <small className="event-time-details galtext">{formatTime(notice?.created_at)}</small>
                                                                         </div>

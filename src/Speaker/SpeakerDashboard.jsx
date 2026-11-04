@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
-import Calendar from "../Ryton/extra/CalendarRyton";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
+import Calendar from "../extra/CalendarRyton";
+import Pagination from "../extra/Pagination";
 
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 function getSpeaker() {
@@ -30,12 +31,12 @@ function SpeakerDashboard() {
     const speaker = getSpeaker();
     const [isLoading, setIsLoading] = useState(true);
     const [homeData, setHomeData] = useState(null);
+    const [clubsPage, setClubsPage] = useState({ data: [], last_page: 1, total: 0 });
     const [rowsPerPage] = useState(4);
     const [currentPage, setCurrentPage] = useState(1);
 
     useEffect(() => {
         async function getClubHome() {
-            setIsLoading(true);
             try {
                 const response = await fetch(`${API_BASE}/club/public/home`, {
                     headers: { "Content-Type": "application/json" },
@@ -44,12 +45,31 @@ function SpeakerDashboard() {
                 setHomeData(json?.data || {});
             } catch (error) {
                 console.error("Speaker dashboard load error:", error);
-            } finally {
-                setIsLoading(false);
             }
         }
         getClubHome();
     }, []);
+
+    useEffect(() => {
+        async function getMyClubs() {
+            setIsLoading(true);
+            try {
+                const response = await fetch(`${API_BASE}/account/clubs?page=${currentPage}&per_page=${rowsPerPage}`, {
+                    headers: {
+                        "Content-Type": "application/json",
+                        Authorization: `Bearer ${localStorage.getItem("token")}`,
+                    },
+                });
+                const json = await response.json();
+                setClubsPage(json?.data || { data: [], last_page: 1, total: 0 });
+            } catch (error) {
+                console.error("Speaker clubs load error:", error);
+            } finally {
+                setIsLoading(false);
+            }
+        }
+        getMyClubs();
+    }, [currentPage, rowsPerPage]);
 
     const club = useMemo(() => {
         if (!homeData) return null;
@@ -76,8 +96,8 @@ function SpeakerDashboard() {
     }, [homeData]);
 
 
-    const totalPages = Math.max(Math.ceil((club ? 1 : 0) / rowsPerPage), 1);
-    const paginatedClubs = club ? [club] : [];
+    const totalPages = Math.max(clubsPage.last_page || 1, 1);
+    const paginatedClubs = clubsPage.data || [];
 
     const formatEventDate = (iso) => {
         const d = new Date(iso);
@@ -140,45 +160,26 @@ function SpeakerDashboard() {
                                             <div className="container" style={{ maxWidth: '1820px' }}>
                                                 <div className="mt-4">
                                                     <div className="custom-card mb-3 p-3" style={{ marginTop: '20px' }}>
-                                                        {paginatedClubs.map((c) => {
-                                                            const count = totalEvents;
-                                                            return (
-                                                                <div className="d-flex gap-3" style={{ flex: '1' }} key={c.id}>
-                                                                    <img src={c.cover_image || "/placeholder.jpg"} alt={c.name} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
-                                                                    <div className="flex-grow-1 d-flex flex-column justify-content-between">
-                                                                        <div className="d-flex justify-content-between align-items-center">
-                                                                            <h3>{c.name}</h3>
-                                                                        </div>
-                                                                        <div className="event-count">{count} Events</div>
-                                                                        <p>{c.description}</p>
-                                                                        <div>
-                                                                            <button type="button" className="btn" id="e-view" onClick={() => navigate(`/speaker/clubs/${c.id}/events`)} >
-                                                                                View
-                                                                            </button>
-                                                                        </div>
+                                                        {paginatedClubs.map((c) => (
+                                                            <div className="d-flex gap-3" style={{ flex: '1', cursor: "pointer" }} key={c.id} onClick={() => navigate(`/speaker/clubs/${c.id}/events`)}>
+                                                                <img src={c.cover_image || "/placeholder.jpg"} alt={c.name} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
+                                                                <div className="flex-grow-1 d-flex flex-column justify-content-between">
+                                                                    <div className="d-flex justify-content-between align-items-center">
+                                                                        <h3>{c.name}</h3>
+                                                                    </div>
+                                                                    <div className="event-count">{c.events_count} Events</div>
+                                                                    <p>{c.description}</p>
+                                                                    <div>
+                                                                        <button type="button" className="btn" id="e-view" onClick={(e) => { e.stopPropagation(); navigate(`/speaker/clubs/${c.id}/events`); }} >
+                                                                            View
+                                                                        </button>
                                                                     </div>
                                                                 </div>
-                                                            );
-                                                        })}
+                                                            </div>
+                                                        ))}
                                                     </div>
 
-                                                    {totalPages > 1 && (
-                                                        <div className="dt-paging" style={{ marginTop: '20px', display: "flex", justifyContent: "flex-end" }}>
-                                                            <nav aria-label="pagination">
-                                                                <button className="dt-paging-button previous" disabled={currentPage === 1} onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} >
-                                                                    ‹
-                                                                </button>
-                                                                {Array.from({ length: totalPages }, (_, i) => (
-                                                                    <button key={i + 1} className={`dt-paging-button ${currentPage === i + 1 ? "current" : ""}`} onClick={() => setCurrentPage(i + 1)} >
-                                                                        {i + 1}
-                                                                    </button>
-                                                                ))}
-                                                                <button className="dt-paging-button next" disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))} >
-                                                                    ›
-                                                                </button>
-                                                            </nav>
-                                                        </div>
-                                                    )}
+                                                    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalItems={clubsPage.total} pageSize={rowsPerPage} />
                                                 </div>
                                             </div>
                                         </section>

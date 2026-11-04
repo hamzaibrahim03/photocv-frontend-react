@@ -1,10 +1,10 @@
-import heart from './images/Heart.svg'
+import heart from '../assets/images/Heart.svg'
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
 import { useEffect, useState } from 'react'
-import Calendar from './extra/CalendarRyton'
-import Navbar from './extra/Navbar'
-import Loader from './extra/LoaderAll';
+import Calendar from '../extra/CalendarRyton'
+import Navbar from '../extra/Navbar'
+import Loader from '../extra/LoaderAll';
 import { useNavigate } from 'react-router';
 function HomeRoute() {
     const navigate = useNavigate();
@@ -380,9 +380,9 @@ function HomeRoute() {
                                                                     <div className="event-details">
                                                                         <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
                                                                             <span id="ename" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}>{event.name}</span>
-                                                                            <span id="espeaker" style={{ color: homeData?.clubSettings?.original?.data?.settings?.primary_color }}>Speaker: {event.speaker}</span>
+                                                                            <span id="espeaker" style={{ color: homeData?.clubSettings?.original?.data?.settings?.primary_color, width: '200px' }}>Speaker: {event.speaker}</span>
                                                                         </div>
-                                                                        <div className="galtext" id="edate">
+                                                                        <div className="galtext event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="galtext" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}>{formatDate(event.event_date)}</small><br />
                                                                         </div>
                                                                     </div>
@@ -426,7 +426,7 @@ function HomeRoute() {
                                                                             <span id="ename" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color, }}>
                                                                                 {competition.name}
                                                                             </span>
-                                                                            <span id="espeaker" style={{ color: homeData?.clubSettings?.original?.data?.settings?.primary_color, }}>
+                                                                            <span id="espeaker" style={{ color: homeData?.clubSettings?.original?.data?.settings?.primary_color, width: '200px' }}>
                                                                                 Judge: {" "}
                                                                                 {competition.judges?.map((judge, index) => (
                                                                                     <span key={judge.id}>
@@ -436,7 +436,7 @@ function HomeRoute() {
                                                                                 ))}
                                                                             </span>
                                                                         </div>
-                                                                        <div className="galtext" id="edate">
+                                                                        <div className="galtext event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="galtext" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color, }}>
                                                                                 {formatDate(competition.start_date)}
                                                                             </small>
@@ -697,19 +697,19 @@ function HomeRoute() {
                                             <div className="contact-col">
                                                 <h5 className="head mt-5 mb-5" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Contact</h5>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}> {homeData?.clubSettings?.original?.data?.club.address} </p>
+                                                    <p className="footer-text mb-0" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}> {homeData?.clubSettings?.original?.data?.club?.address} </p>
                                                     <div className="icon-circles ms-3" style={{ color: homeData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: homeData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-map-marker-alt"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item mb-3 d-flex justify-content-md-end justify-content-center align-items-center" id="cla" style={{ paddingBottom: '10px' }}>
-                                                    <p className="footer-text mb-0" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}> {homeData?.clubSettings?.original?.data?.club.phone} </p>
+                                                    <p className="footer-text mb-0" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}> {homeData?.clubSettings?.original?.data?.club?.phone} </p>
                                                     <div className="icon-circles ms-3" style={{ color: homeData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: homeData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-phone"></i>
                                                     </div>
                                                 </div>
                                                 <div className="contact-item d-flex justify-content-md-end justify-content-center align-items-center" id="cla">
-                                                    <p className="footer-text mb-0" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}> {homeData?.clubSettings?.original?.data?.club.email} </p>
+                                                    <p className="footer-text mb-0" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}> {homeData?.clubSettings?.original?.data?.club?.email} </p>
                                                     <div className="icon-circles ms-3" style={{ color: homeData?.clubSettings?.original?.data?.settings?.background_color, backgroundColor: homeData?.clubSettings?.original?.data?.settings?.accent_color }}>
                                                         <i className="fas fa-envelope"></i>
                                                     </div>
@@ -762,7 +762,7 @@ function HomeRoute() {
                             </section>
                             <footer className="site-footer">
                                 <div className="footer-content">
-                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {homeData?.clubSettings?.original?.data?.club.club_name} </p>
+                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – {homeData?.clubSettings?.original?.data?.club?.club_name} </p>
                                     <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color, fontWeight: 'bold' }}>cameraclub.website</a></p>
                                 </div>
                             </footer>

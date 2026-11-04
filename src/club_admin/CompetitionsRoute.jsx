@@ -1,21 +1,22 @@
 import { useNavigate } from "react-router";
-import Calendar from "../Ryton/extra/CalendarRyton"
+import Calendar from "../extra/CalendarRyton"
 import HeaderRoute from "./HeaderRoute"
 import NavigationRoute from "./NavigationRoute"
 import { useEffect, useMemo, useState, useRef } from "react";
-import Loader from "../Ryton/extra/LoaderAll";
-import Flo from "./assets/icons/quick_comp/flower.svg"
-import Ima from "./assets/icons/quick_comp/image.svg"
-import Fax from "./assets/icons/quick_comp/fax.svg"
-import Pri from "./assets/icons/quick_comp/print.svg"
-import Pai from "./assets/icons/quick_comp/paint.svg"
-import Prof from "./assets/icons/quick_comp/profile.svg"
-import Pro from "./assets/icons/event_list/pro.svg"
-import Cal from "./assets/icons/event_list/cal.svg"
-import Cam from "./assets/icons/event_list/cam.svg"
-import Mess from "./assets/icons/event_list/mess.svg"
-import Share from "./assets/icons/event_list/share.svg"
-import Book from "./assets/icons/event_list/bookmark.svg"
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
+import Flo from "../assets/icons/quick_comp/flower.svg"
+import Ima from "../assets/icons/quick_comp/image.svg"
+import Fax from "../assets/icons/quick_comp/fax.svg"
+import Pri from "../assets/icons/quick_comp/print.svg"
+import Pai from "../assets/icons/quick_comp/paint.svg"
+import Prof from "../assets/icons/quick_comp/profile.svg"
+import Pro from "../assets/icons/event_list/pro.svg"
+import Cal from "../assets/icons/event_list/cal.svg"
+import Cam from "../assets/icons/event_list/cam.svg"
+import Mess from "../assets/icons/event_list/mess.svg"
+import Share from "../assets/icons/event_list/share.svg"
+import Book from "../assets/icons/event_list/bookmark.svg"
 import apiClient from "../api/axios";
 function CompetitionsRoute() {
     const navigate = useNavigate();
@@ -186,6 +187,10 @@ function CompetitionsRoute() {
             competition.end_date?.toLowerCase().includes(search.toLowerCase())
         );
     }, [competitionData, search, quickFilterCategory]);
+    const moreCompetitions = useMemo(() => {
+        const competitions = competitionData.competitions?.original?.data || [];
+        return competitions.slice(0, 5);
+    }, [competitionData]);
     const totalPages = useMemo(() => {
         return Math.max(
             Math.ceil(filteredCompetitions.length / rowsPerPage),
@@ -491,24 +496,7 @@ function CompetitionsRoute() {
                                                         ) : (
                                                             <div className="text-center text-muted">No competitions found.</div>
                                                         )}
-                                                        <div className="dt-paging">
-                                                            <nav aria-label="pagination">
-                                                                <button className={`dt-paging-button previous ${currentPage === 1 ? "disabled" : ""}`} disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} aria-label="Previous">
-                                                                    ‹
-                                                                </button>
-                                                                {Array.from({ length: totalPages }, (_, index) => {
-                                                                    const page = index + 1;
-                                                                    return (
-                                                                        <button key={page} className={`dt-paging-button ${page === currentPage ? "current" : ""}`} onClick={() => goToPage(page)}>
-                                                                            {page}
-                                                                        </button>
-                                                                    );
-                                                                })}
-                                                                <button className={`dt-paging-button next ${currentPage === totalPages ? "disabled" : ""}`} disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)} aria-label="Next">
-                                                                    ›
-                                                                </button>
-                                                            </nav>
-                                                        </div>
+                                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={filteredCompetitions.length} pageSize={rowsPerPage} />
                                                     </div>
                                                 </div>
                                             </section>
@@ -524,13 +512,13 @@ function CompetitionsRoute() {
                                                             <h5 className="head">Recent Submissions</h5>
                                                             {competitionExtra?.recent_submissions?.length > 0 ? (
                                                                 <>
-                                                                    {competitionExtra?.recent_submissions?.slice(0, 4)?.map((co) => (
+                                                                    {competitionExtra?.recent_submissions?.slice(0, 5)?.map((co) => (
                                                                         <div className="event-list" if="recentsubmissions.length">
-                                                                            <div className="event-item" v-htmlFor="co in recentsubmissions.slice(0, 4)" key="co.id" style={{ marginBottom: '10px' }}>
+                                                                            <div className="event-item" v-htmlFor="co in recentsubmissions.slice(0, 4)" key="co.id" style={{marginBottom: '20px'}}>
                                                                                 {co.entry_image ? (
                                                                                     <img className="img-fluid event-img" src={co.entry_image} alt="Event" />
                                                                                 ) : (
-                                                                                    <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                                    <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                                     </div>
                                                                                 )}
                                                                                 <div className="event-details" style={{ display: 'flex' }}>
@@ -538,7 +526,7 @@ function CompetitionsRoute() {
                                                                                         <span id="ename">{co.member_username}</span>
                                                                                         <span id="espeaker"> {co.competition_name}</span>
                                                                                     </div>
-                                                                                    <div className="event-time" id="edate">
+                                                                                    <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                         <small className="event-date galtext">{formatDate(co.submitted_at)}</small><br />
                                                                                         <small className="event-time-details galtext">{formatTime(co.submitted_at)}</small>
                                                                                     </div>
@@ -550,6 +538,86 @@ function CompetitionsRoute() {
                                                             ) : (
                                                                 <div className="text-center text-muted">No competitions found.</div>
                                                             )}
+                                                        </div>
+                                                        <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
+                                                            <h5 className="head">More Competitions</h5>
+                                                            <div className="event-list">
+                                                                {moreCompetitions.length === 0 && (
+                                                                    <p className="text-muted mb-0">No competitions yet.</p>
+                                                                )}
+                                                                {moreCompetitions.map((comp) => (
+                                                                    <div className="event-item" style={{marginBottom: '20px'}} key={comp.id}>
+                                                                        {comp.featured_image_url ? (
+                                                                            <img className="img-fluid event-img" src={comp.featured_image_url} alt="Comp" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
+                                                                        ) : (
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                                <i className="fa-regular fa-image" style={{ fontSize: '24px', color: 'gray' }}></i>
+                                                                            </div>
+                                                                        )}
+                                                                        <div className="event-details" style={{ display: 'flex' }}>
+                                                                            <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
+                                                                                <span id="ename">{comp.name}</span>
+                                                                            </div>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                                <small className="event-date galtext">{comp.start_date ? formatDate(comp.start_date) : ''}</small><br />
+                                                                                <small className="event-time-details galtext">{comp.start_date ? formatTime(comp.start_date) : ''}</small>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                ))}
+                                                            </div>
+                                                            <div className="button-group mt-auto">
+                                                                <button type="button" className="btn" id="e-view" onClick={() => navigate('/competitions')}>
+                                                                    View All
+                                                                </button>
+                                                                <button type="button" className="btn" id="new" onClick={() => navigate('/competitions/create')}>
+                                                                    Add New
+                                                                </button>
+                                                            </div>
+                                                        </div>
+                                                        <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
+                                                            <h5 className="head">Competitions Global Settings</h5>
+                                                            <div className="catalog-settings-row">
+                                                                <div>
+                                                                    <div className="catalog-settings-label">Default Values</div>
+                                                                    <div className="catalog-settings-sub">Set default values for fields</div>
+                                                                </div>
+                                                                <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/club', { state: { openSection: 'defaults', defaultsStep: 0 } })}>
+                                                                    Edit
+                                                                </button>
+                                                            </div>
+                                                            <div className="catalog-settings-row">
+                                                                <div>
+                                                                    <div className="catalog-settings-label">Competition Types</div>
+                                                                    <div className="catalog-settings-sub">Available Competition Types</div>
+                                                                </div>
+                                                                <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/competitions/catalog/competition_type')}>
+                                                                    Edit
+                                                                </button>
+                                                            </div>
+                                                            <div className="catalog-settings-row">
+                                                                <div>
+                                                                    <div className="catalog-settings-label">Competition Themes</div>
+                                                                    <div className="catalog-settings-sub">Available Competition Themes</div>
+                                                                </div>
+                                                                <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/competitions/catalog/competition_theme')}>
+                                                                    Edit
+                                                                </button>
+                                                            </div>
+                                                            <div className="catalog-settings-row catalog-settings-row-last">
+                                                                <div>
+                                                                    <div className="catalog-settings-label">Competition Categories</div>
+                                                                    <div className="catalog-settings-sub">Available Competition Categories</div>
+                                                                </div>
+                                                                <button type="button" className="catalog-settings-edit-btn" onClick={() => navigate('/competitions/catalog/competition_catagories')}>
+                                                                    Edit
+                                                                </button>
+                                                            </div>
+                                                            <div className="button-group mt-auto" style={{ marginTop: '18px' }}>
+                                                                <button type="button" className="btn" id="e-view" onClick={() => navigate('/competitions/catalog')}>
+                                                                    View All
+                                                                </button>
+                                                            </div>
                                                         </div>
                                                     </div>
                                                 </div>

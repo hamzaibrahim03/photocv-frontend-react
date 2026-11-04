@@ -1,16 +1,17 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router';
-import NavigationRoute from '../club_admin/NavigationRoute';
-import HeaderRoute from '../club_admin/HeaderRoute';
-import Loader from '../Ryton/extra/LoaderAll';
+import NavigationRoute from '../Club_Admin/NavigationRoute';
+import HeaderRoute from '../Club_Admin/HeaderRoute';
+import Loader from '../extra/LoaderAll';
+import Pagination from "../extra/Pagination";
 import apiClient from '../api/axios';
-import Calendar from '../Ryton/extra/CalendarRyton';
-import Mess from "../club_admin/assets/icons/event_list/mess.svg"
-import Cam from "../club_admin/assets/icons/event_list/cam.svg"
-import Pro from "../club_admin/assets/icons/event_list/pro.svg"
-import Cal from "../club_admin/assets/icons/event_list/cal.svg"
-import Share from "../club_admin/assets/icons/event_list/share.svg"
-import Book from "../club_admin/assets/icons/event_list/bookmark.svg"
+import Calendar from '../extra/CalendarRyton';
+import Mess from "../assets/icons/event_list/mess.svg"
+import Cam from "../assets/icons/event_list/cam.svg"
+import Pro from "../assets/icons/event_list/pro.svg"
+import Cal from "../assets/icons/event_list/cal.svg"
+import Share from "../assets/icons/event_list/share.svg"
+import Book from "../assets/icons/event_list/bookmark.svg"
 
 function PostNotice() {
     const navigate = useNavigate();
@@ -29,8 +30,8 @@ function PostNotice() {
             setIsLoading(true);
             try {
                 const [noticesRes, extrasRes, profileRes, savedRes] = await Promise.all([
-                    apiClient.get('/photographer/notices'),
-                    apiClient.get('/photographer/notice-extras'),
+                    apiClient.get('/Photographer/notices'),
+                    apiClient.get('/Photographer/notice-extras'),
                     apiClient.get('/member-admin/profile/portfolio'),
                     apiClient.get('/saved-library-items', { params: { category: 'Notices' } }).catch(() => null),
                 ]);
@@ -122,7 +123,7 @@ function PostNotice() {
 
     const recentCommentEntries = (extras.recent_comments || [])
         .flatMap((notice) => (notice.comments || []).map((comment) => ({ ...comment, noticeTitle: notice.title })))
-        .slice(0, 4);
+        .slice(0, 5);
 
     return (
         <>
@@ -218,26 +219,7 @@ function PostNotice() {
                                                         ) : (
                                                             <div className="text-center text-muted">No notices found.</div>
                                                         )}
-                                                        {totalPages > 1 && (
-                                                            <div className="dt-paging">
-                                                                <nav aria-label="pagination">
-                                                                    <button className={`dt-paging-button previous ${currentPage === 1 ? 'disabled' : ''}`} disabled={currentPage === 1} onClick={() => goToPage(currentPage - 1)} aria-label="Previous">
-                                                                        &lsaquo;
-                                                                    </button>
-                                                                    {Array.from({ length: totalPages }, (_, index) => {
-                                                                        const page = index + 1;
-                                                                        return (
-                                                                            <button key={page} className={`dt-paging-button ${page === currentPage ? 'current' : ''}`} onClick={() => goToPage(page)}>
-                                                                                {page}
-                                                                            </button>
-                                                                        );
-                                                                    })}
-                                                                    <button className={`dt-paging-button next ${currentPage === totalPages ? 'disabled' : ''}`} disabled={currentPage === totalPages} onClick={() => goToPage(currentPage + 1)} aria-label="Next">
-                                                                        &rsaquo;
-                                                                    </button>
-                                                                </nav>
-                                                            </div>
-                                                        )}
+                                                        <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={goToPage} totalItems={filteredNotices.length} pageSize={rowsPerPage} />
                                                     </div>
                                                 </div>
                                             </section>
@@ -250,12 +232,12 @@ function PostNotice() {
                                                             <h5 className="head">Recent Comments on Notices</h5>
                                                             {recentCommentEntries.length === 0 && <span className="text-muted small">No comments yet.</span>}
                                                             {recentCommentEntries.map((comment) => (
-                                                                <div className="event-list" style={{ marginBottom: '10px' }} key={comment.id}>
-                                                                    <div className="event-item">
+                                                                <div className="event-list" key={comment.id}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
                                                                         {comment.user?.profile_image_url ? (
                                                                             <img className="img-fluid event-img" src={comment.user.profile_image_url} alt="User" onError={(e) => { e.target.style.display = 'none'; }} />
                                                                         ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                                 <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                             </div>
                                                                         )}
@@ -265,7 +247,7 @@ function PostNotice() {
                                                                                 <span className="text-secondary">{comment?.comment}</span>
                                                                             </div>
                                                                         </div>
-                                                                        <div className="event-time" id="edate">
+                                                                        <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="event-date galtext">{formatDate(comment?.created_at)}</small><br />
                                                                             <small className="event-time-details galtext">{formatTime(comment?.created_at)}</small>
                                                                         </div>
@@ -276,13 +258,13 @@ function PostNotice() {
                                                         <div className="more-card d-flex flex-column" style={{ padding: '35px' }}>
                                                             <h5 className="head">More Notices</h5>
                                                             {(extras.random_notices || []).length === 0 && <span className="text-muted small">No other notices.</span>}
-                                                            {(extras.random_notices || []).slice(0, 6).map((notice) => (
-                                                                <div className="event-list" style={{ marginBottom: '10px', cursor: 'pointer' }} key={notice.id} onClick={() => navigate(`/notice/${notice.id}`)}>
-                                                                    <div className="event-item">
+                                                            {(extras.random_notices || []).slice(0, 5).map((notice) => (
+                                                                <div className="event-list" key={notice.id} onClick={() => navigate(`/notice/${notice.id}`)}>
+                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
                                                                         {notice.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={notice.featured_image_url} alt="Notice" onError={(e) => { e.target.style.display = 'none'; }} />
                                                                         ) : (
-                                                                            <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                                 <i className="fa-regular fa-bell" style={{ fontSize: '24px', color: 'gray' }}></i>
                                                                             </div>
                                                                         )}
@@ -291,7 +273,7 @@ function PostNotice() {
                                                                                 <span className="text-secondary">{notice?.title}</span>
                                                                             </div>
                                                                         </div>
-                                                                        <div className="event-time" id="edate">
+                                                                        <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="event-date galtext">{formatDate(notice?.created_at)}</small><br />
                                                                             <small className="event-time-details galtext">{formatTime(notice?.created_at)}</small>
                                                                         </div>

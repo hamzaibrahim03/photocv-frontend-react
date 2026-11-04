@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from "react";
-import Hea from './assets/icons/gallery/heart.svg';
-import Com from './assets/icons/gallery/comment.svg';
+import Hea from '../assets/icons/gallery/heart.svg';
+import Com from '../assets/icons/gallery/comment.svg';
 import { useNavigate, useParams } from "react-router";
 import HeaderRoute from "./HeaderRoute";
 import NavigationRoute from "./NavigationRoute";
-import Loader from "../Ryton/extra/LoaderAll";
+import Loader from "../extra/LoaderAll";
+import Pagination from "../extra/Pagination";
 const API_URL = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 const PLACEHOLDER_IMAGE = "/assets/images/dashboard/simple.png";
 function MemberSingle() {
@@ -233,7 +234,7 @@ function MemberSingle() {
                                             <h5 style={{ color: "#cc445e", fontSize: "15px", marginBottom: "12px", }}>
                                                 {member?.tag_line || "Photographer"}
                                             </h5>
-                                            <p style={{ color: "#625b55", lineHeight: '1.55px', marginBottom: "15px", }}>
+                                            <p style={{ color: "#625b55", marginBottom: "15px", }}>
                                                 {member?.bio || member?.about || "No biography available."}
                                             </p>
                                             <div className="row" style={{ color: "#625b55", }}>
@@ -453,21 +454,7 @@ function MemberSingle() {
                                             ))}
                                         </div>
                                     )}
-                                    {galleryTotalPages > 1 && (
-                                        <div className="d-flex justify-content-end" style={{ padding: "20px", gap: "5px", }}>
-                                            <button type="button" className="dt-paging-button" disabled={galleryPage === 1} onClick={() => setGalleryPage((page) => Math.max(1, page - 1))}>‹</button>
-                                            {Array.from({ length: galleryTotalPages }, (_, index) => {
-                                                const page = index + 1;
-                                                return (
-                                                    <button type="button" key={page} className={`dt-paging-button ${galleryPage === page ? "current" : ""}`} onClick={() => setGalleryPage(page)}>
-                                                        {page}
-                                                    </button>
-                                                );
-                                            }
-                                            )}
-                                            <button type="button" className="dt-paging-button" disabled={galleryPage === galleryTotalPages} onClick={() => setGalleryPage((page) => Math.min(galleryTotalPages, page + 1))}>›</button>
-                                        </div>
-                                    )}
+                                    <Pagination currentPage={galleryPage} totalPages={galleryTotalPages} onPageChange={setGalleryPage} totalItems={allGalleryPhotos.length} pageSize={photosPerPage} />
                                 </div>
                             </div>
                         </section>

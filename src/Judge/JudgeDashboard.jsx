@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
-import HeaderRoute from "../club_admin/HeaderRoute";
-import Loader from "../Ryton/extra/LoaderAll";
-import NavigationRoute from "../club_admin/NavigationRoute";
-import Calendar from "../Ryton/extra/CalendarRyton.jsx"
+import HeaderRoute from "../Club_Admin/HeaderRoute";
+import Loader from "../extra/LoaderAll";
+import NavigationRoute from "../Club_Admin/NavigationRoute";
+import Calendar from "../extra/CalendarRyton.jsx"
+import Pagination from "../extra/Pagination";
 
 const API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 
@@ -157,23 +158,7 @@ function JudgeDashboard() {
                                                         </div>
                                                     ))}
 
-                                                    {totalPages > 1 && (
-                                                        <div className="dt-paging" style={{ marginTop: '20px', display: "flex", justifyContent: "flex-end" }}>
-                                                            <nav aria-label="pagination">
-                                                                <button className="dt-paging-button previous" disabled={currentPage === 1} onClick={() => setCurrentPage((p) => Math.max(1, p - 1))} >
-                                                                    ‹
-                                                                </button>
-                                                                {Array.from({ length: totalPages }, (_, i) => (
-                                                                    <button key={i + 1} className={`dt-paging-button ${currentPage === i + 1 ? "current" : ""}`} onClick={() => setCurrentPage(i + 1)} >
-                                                                        {i + 1}
-                                                                    </button>
-                                                                ))}
-                                                                <button className="dt-paging-button next" disabled={currentPage === totalPages} onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))} >
-                                                                    ›
-                                                                </button>
-                                                            </nav>
-                                                        </div>
-                                                    )}
+                                                    <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} />
                                                 </div>
                                             </div>
                                         </section>
@@ -193,20 +178,26 @@ function JudgeDashboard() {
                                                         {upcomingCompetitions.map((ev) => (
                                                             <div className="event-list" key={ev.id}>
                                                                 <div className="event-item" style={{ marginBottom: '10px' }}>
-                                                                    {ev.featured_image_url ? (
+                                                                    <div className="col-md-2">
+                                                                        {ev.featured_image_url ? (
                                                                         <img className="img-fluid event-img" src={ev.featured_image_url} alt="Comp" />
                                                                     ) : (
-                                                                        <div className="event-img fallback-box d-flex justify-content-center align-items-center">
+                                                                        <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                         </div>
                                                                     )}
+                                                                    </div>
                                                                     <div className="event-details">
+                                                                    <div className="col-md-5">
                                                                         <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
                                                                             <span id="ename">{ev.name}</span>
                                                                             <small style={{ color: "#99816b" }}>{ev.club?.club_name}</small>
                                                                         </div>
-                                                                        <div className="event-time" id="edate">
+                                                                        </div>
+                                                                    <div className="col-md-5">
+                                                                        <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                             <small className="event-date galtext">{formatDate(ev.start_date)}</small><br />
                                                                             <small className="event-time-details galtext">{formatTime(ev.start_date)}</small>
+                                                                        </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
