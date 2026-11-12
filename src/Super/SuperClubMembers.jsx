@@ -106,7 +106,7 @@ function SuperClubMembers() {
                                                     {dropdownOpen && (
                                                         <div style={{ position: "absolute", top: "100%", left: '0', background: "#fff", border: "1px solid #eee", borderRadius: '8px', boxShadow: "0 8px 24px rgba(0,0,0,0.12)", zIndex: '30', minWidth: '220px' }}>
                                                             {clubs.map((c) => (
-                                                                <button key={c.id} type="button" style={{ display: "block", width: "100%", textAlign: "left", padding: "10px 14px", border: "none", background: "none", cursor: "pointer", color: "#4c4036" }} onClick={() => { navigate(`/super/clubs/${c.id}/members`); setDropdownOpen(false); }} >
+                                                                <button key={c.id} type="button" style={{ display: "block", width: "100%", textAlign: "left", padding: "10px 14px", border: "none", background: "none", cursor: "pointer", color: "#4c4036" }} onClick={() => { navigate(`/super/clubs/${c.id}/members`); setDropdownOpen(false); }}>
                                                                     {c.name}
                                                                 </button>
                                                             ))}

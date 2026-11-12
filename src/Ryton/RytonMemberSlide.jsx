@@ -71,7 +71,7 @@ function RytonMemberSlide() {
         }
     };
     const prev = () => {
-        if (currentIndex > 0) {
+        if (currentIndex> 0) {
             setCurrentIndex((prev) => prev - 1);
         }
     };

@@ -268,7 +268,7 @@ function PhotographerGearLibrary() {
                                                     <div className="col-md-4" key={kit.id}>
                                                         <div className="h-100 d-flex flex-column rounded p-3" style={{ background: '#F3EEE8' }}>
                                                             <h6 className="head mb-2">{kit.title}</h6>
-                                                            <p className="text-secondary mb-3" style={{ width: '300px', fontSize: '12px', fontWeight: '400', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical', overflow: 'hidden', }} >
+                                                            <p className="text-secondary mb-3" style={{ width: '300px', fontSize: '12px', fontWeight: '400', display: '-webkit-box', WebkitLineClamp: '2', WebkitBoxOrient: 'vertical', overflow: 'hidden', }}>
                                                                 {kit.description}
                                                             </p>
                                                             <div className="bg-white rounded p-3 mb-3 flex-grow-1" style={{ border: '1px solid #e4ddd6' }}>
@@ -281,10 +281,10 @@ function PhotographerGearLibrary() {
                                                             <div className="d-flex justify-content-between align-items-center">
                                                                 <button className="btn" id="e-edit" onClick={() => setDetailId(kit.id)}>View Details</button>
                                                                 <div className="d-flex gap-3">
-                                                                    <button type="button" className="btn p-0 border-0 bg-transparent" style={{ color: '#cc445e' }} onClick={() => handleDelete(kit.id)} aria-label="Delete library" >
+                                                                    <button type="button" className="btn p-0 border-0 bg-transparent" style={{ color: '#cc445e' }} onClick={() => handleDelete(kit.id)} aria-label="Delete library">
                                                                         <i className="fas fa-trash-alt"></i>
                                                                     </button>
-                                                                    <button type="button" className="btn p-0 border-0 bg-transparent" style={{ color: '#cc445e' }} onClick={() => openEditWizard(kit)} aria-label="Edit library" >
+                                                                    <button type="button" className="btn p-0 border-0 bg-transparent" style={{ color: '#cc445e' }} onClick={() => openEditWizard(kit)} aria-label="Edit library">
                                                                         <i className="fas fa-pen"></i>
                                                                     </button>
                                                                 </div>

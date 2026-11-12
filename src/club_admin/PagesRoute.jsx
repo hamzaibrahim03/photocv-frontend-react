@@ -108,7 +108,7 @@ function PagesRoute() {
         return filteredPages.slice(start, start + rowsPerPage);
     }, [filteredPages, currentPage, rowsPerPage]);
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page> 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -218,7 +218,7 @@ function PagesRoute() {
                                                         <h5 className="head">Recent Comments on Pages</h5>
                                                         {pagesData?.original?.data?.flatMap((page) => page.comments || [])?.slice(0, 5)?.map((comment) => (
                                                             <div className="event-list" key={comment.id}>
-                                                                <div key={comment.id} className="event-item" style={{marginBottom: '20px'}}>
+                                                                <div key={comment.id} className="event-item" style={{ marginBottom: '20px' }}>
                                                                     <div className='col-md-2'>
                                                                         {comment.user?.profile_image_url ? (
                                                                             <img className="img-fluid event-img" src={comment.user.profile_image_url} />
@@ -245,7 +245,7 @@ function PagesRoute() {
                                                         <h5 className="head">More Pages</h5>
                                                         {(pagesExtra.random_pages || []).map((page) => (
                                                             <div className="event-list">
-                                                                <div className="event-item" style={{marginBottom: '20px'}} key={page.id}>
+                                                                <div className="event-item" style={{ marginBottom: '20px' }} key={page.id}>
                                                                     <div className='col-md-2'>
                                                                         {page.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={page.featured_image_url} />

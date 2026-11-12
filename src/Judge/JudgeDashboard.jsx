@@ -180,31 +180,31 @@ function JudgeDashboard() {
                                                                 <div className="event-item" style={{ marginBottom: '10px' }}>
                                                                     <div className="col-md-2">
                                                                         {ev.featured_image_url ? (
-                                                                        <img className="img-fluid event-img" src={ev.featured_image_url} alt="Comp" />
-                                                                    ) : (
-                                                                        <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
-                                                                        </div>
-                                                                    )}
+                                                                            <img className="img-fluid event-img" src={ev.featured_image_url} alt="Comp" />
+                                                                        ) : (
+                                                                            <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
+                                                                            </div>
+                                                                        )}
                                                                     </div>
                                                                     <div className="event-details">
-                                                                    <div className="col-md-5">
-                                                                        <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
-                                                                            <span id="ename">{ev.name}</span>
-                                                                            <small style={{ color: "#99816b" }}>{ev.club?.club_name}</small>
+                                                                        <div className="col-md-5">
+                                                                            <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
+                                                                                <span id="ename">{ev.name}</span>
+                                                                                <small style={{ color: "#99816b" }}>{ev.club?.club_name}</small>
+                                                                            </div>
                                                                         </div>
-                                                                        </div>
-                                                                    <div className="col-md-5">
-                                                                        <div className="event-time" id="edate" style={{ width: '80%' }}>
-                                                                            <small className="event-date galtext">{formatDate(ev.start_date)}</small><br />
-                                                                            <small className="event-time-details galtext">{formatTime(ev.start_date)}</small>
-                                                                        </div>
+                                                                        <div className="col-md-5">
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
+                                                                                <small className="event-date galtext">{formatDate(ev.start_date)}</small><br />
+                                                                                <small className="event-time-details galtext">{formatTime(ev.start_date)}</small>
+                                                                            </div>
                                                                         </div>
                                                                     </div>
                                                                 </div>
                                                             </div>
                                                         ))}
                                                         <div className="button-group">
-                                                            <button type="button" className="btn" id="e-view" onClick={() => navigate("/judge/competitions")} >
+                                                            <button type="button" className="btn" id="e-view" onClick={() => navigate("/judge/competitions")}>
                                                                 View All
                                                             </button>
                                                         </div>

@@ -19,10 +19,10 @@ function getSpeaker() {
 
 function greetingMessage() {
     const hour = new Date().getHours();
-    if (hour >= 5 && hour < 12) return "Good morning!";
+    if (hour>= 5 && hour < 12) return "Good morning!";
     if (hour === 12) return "Good noon!";
-    if (hour > 12 && hour < 17) return "Good afternoon!";
-    if (hour >= 17 && hour < 21) return "Good evening!";
+    if (hour> 12 && hour < 17) return "Good afternoon!";
+    if (hour>= 17 && hour < 21) return "Good evening!";
     return "Good night!";
 }
 
@@ -170,7 +170,7 @@ function SpeakerDashboard() {
                                                                     <div className="event-count">{c.events_count} Events</div>
                                                                     <p>{c.description}</p>
                                                                     <div>
-                                                                        <button type="button" className="btn" id="e-view" onClick={(e) => { e.stopPropagation(); navigate(`/speaker/clubs/${c.id}/events`); }} >
+                                                                        <button type="button" className="btn" id="e-view" onClick={(e) => { e.stopPropagation(); navigate(`/speaker/clubs/${c.id}/events`); }}>
                                                                             View
                                                                         </button>
                                                                     </div>
@@ -198,7 +198,7 @@ function SpeakerDashboard() {
                                                             <p style={{ color: "#999" }}>No upcoming events.</p>
                                                         )}
                                                         {upcomingEvents.map((ev) => (
-                                                            <div key={ev.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: "1px solid #f2eee9", cursor: "pointer" }} onClick={() => navigate(`/speaker/events/${ev.id}`)} >
+                                                            <div key={ev.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: "1px solid #f2eee9", cursor: "pointer" }} onClick={() => navigate(`/speaker/events/${ev.id}`)}>
                                                                 <div>
                                                                     <div style={{ fontWeight: '600', color: "#4c4036" }}>{ev.name}</div>
                                                                     <small style={{ color: "#99816b" }}>{club?.name}</small>
@@ -210,7 +210,7 @@ function SpeakerDashboard() {
                                                                 </div>
                                                             </div>
                                                         ))}
-                                                        <button type="button" style={{ marginTop: '14px', width: "100%", background: "#99816b", color: "#fff", border: "none", borderRadius: '7px', padding: '10px', cursor: "pointer" }} onClick={() => navigate("/speaker/events")} >
+                                                        <button type="button" style={{ marginTop: '14px', width: "100%", background: "#99816b", color: "#fff", border: "none", borderRadius: '7px', padding: '10px', cursor: "pointer" }} onClick={() => navigate("/speaker/events")}>
                                                             View All
                                                         </button>
                                                     </div>

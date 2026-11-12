@@ -51,9 +51,9 @@ function BarChart({ title, data, color, total, totalLabel }) {
                 {data.map((v, i) => (
                     <div key={i} style={{ flex: '1', display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-end", height: "100%" }}>
                         <span style={{ fontSize: '13px', fontWeight: '600', color: v > 0 ? color : "#c9c0b6", marginBottom: '8px' }}>{v}</span>
-                        <div style={{ width: "60%", maxWidth: '32px', height: `${Math.max((v / max) * 100, 3)}%`, background: v > 0 ? `linear-gradient(180deg, ${color} 0%, ${color}cc 100%)` : "#eee5dd", borderRadius: '8px', boxShadow: v > 0 ? `0 6px 14px -6px ${color}88` : "none", transition: "height 0.3s ease", }} ></div>
-                    </div>
-                ))}
+                        <div style={{ width: "60%", maxWidth: '32px', height: `${Math.max((v / max) * 100, 3)}%`, background: v > 0 ? `linear-gradient(180deg, ${color} 0%, ${color}cc 100%)` : "#eee5dd", borderRadius: '8px', boxShadow: v > 0 ? `0 6px 14px -6px ${color}88` : "none", transition: "height 0.3s ease", }}></div>
+        </div>
+    ))}
             </div>
             <div style={{ display: "flex", gap: '16px', marginTop: '10px' }}>
                 {WEEK_DAYS.map((d, i) => (

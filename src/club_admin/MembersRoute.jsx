@@ -83,7 +83,7 @@ const MembersRoute = () => {
         return chunks;
     }, [paginatedCards]);
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page> 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -146,7 +146,7 @@ const MembersRoute = () => {
                         </section>
                         <section>
                             <div className="container" style={{ maxWidth: '1820px', margin: '0 auto', padding: '0 15px' }}>
-                                {chunkedCards.length > 0 ? (
+                                {chunkedCards.length>0 ? (
                                     chunkedCards.map((row, rowIndex) => (
                                         <div key={rowIndex} className="row-wrapper d-flex mb-4">
                                             <div className="photographers d-flex flex-wrap mt-2">
@@ -184,14 +184,14 @@ const MembersRoute = () => {
                                                                 <div className="icon d-flex align-items-center gap-2"><span style={{ fontFamily: 'Inter', fontWeight: '400', fontStyle: 'Regular', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', textAlign: 'right', }}>{member.gallery_total_likes || 0}</span><img src={Lik} alt="icon" style={{ width: '20px', height: '20px', borderRadius: '0px' }} /></div>
                                                             </div>
                                                             <div className="gallery-preview d-flex">
-                                                                {member?.galleries?.[0]?.photos?.length > 0 ? (
+                                                                {member?.galleries?.[0]?.photos?.length>0 ? (
                                                                     member.galleries[0].photos.slice(0, 2).map((photo) => (
                                                                         <div key={photo.id} className="pic-item position-relative">
                                                                             <img src={photo?.thumb_url || photo?.image_url || "/placeholder.jpg"} alt={photo?.title || "Gallery"} className="rounded" style={{ width: "170px", height: "123px", objectFit: "cover", margin: "0px" }} />
                                                                             <div className="pic-info" style={{ fontSize: "12px" }}>
                                                                                 <span>
                                                                                     {photo?.title
-                                                                                        ? decodeHtml(photo.title).length > 10
+                                                                                        ? decodeHtml(photo.title).length>10
                                                                                             ? decodeHtml(photo.title).slice(0, 10) + "..."
                                                                                             : decodeHtml(photo.title)
                                                                                         : "Gallery"

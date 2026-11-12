@@ -65,15 +65,15 @@ function CompetitionImageLightbox() {
     }, [lightsOut]);
 
     const currentIndex = entries.findIndex((e) => String(e.entry_id) === String(entryId));
-    const entry = currentIndex >= 0 ? entries[currentIndex] : null;
+    const entry = currentIndex> 0 ? entries[currentIndex] : null;
     const judges = entry ? normalizeJudges(entry) : [];
     const totalScore = judges.reduce((sum, j) => sum + (j.score || 0), 0);
     const totalMax = judges.reduce((sum, j) => sum + (j.maxScore || 0), 0) || 300;
     const positionLabel = ordinal(entry?.position);
 
     const goToEntry = (targetId) => navigate(`/competitions/${competitionId}/results/${targetId}`);
-    const goPrev = () => { if (currentIndex > 0) goToEntry(entries[currentIndex - 1].entry_id); };
-    const goNext = () => { if (currentIndex >= 0 && currentIndex < entries.length - 1) goToEntry(entries[currentIndex + 1].entry_id); };
+    const goPrev = () => { if (currentIndex>0) goToEntry(entries[currentIndex - 1].entry_id); };
+    const goNext = () => { if (currentIndex> 0 && currentIndex < entries.length - 1) goToEntry(entries[currentIndex + 1].entry_id); };
 
     if (isLoading) {
         return (
@@ -123,9 +123,9 @@ function CompetitionImageLightbox() {
                     <button type="button" className="secretary-lightbox-nav-btn prev" onClick={goPrev} disabled={currentIndex <= 0}>‹</button>
                     <img src={entry.entry_image} alt={entry.entry_image_title} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
                     <div className="secretary-lightbox-title">{entry.entry_image_title} <span style={{ opacity: '0.7', fontSize: '15px' }}>by {entry.member_name}</span></div>
-                    <button type="button" className="secretary-lightbox-nav-btn next" onClick={goNext} disabled={currentIndex < 0 || currentIndex >= entries.length - 1}>›</button>
+                    <button type="button" className="secretary-lightbox-nav-btn next" onClick={goNext} disabled={currentIndex < 0 || currentIndex> entries.length - 1}>›</button>
 
-                    {entries.length > 1 && (
+                    {entries.length>1 && (
                         <div className="secretary-lightbox-thumbs" style={{ width: "100%", justifyContent: "center" }}>
                             {entries.map((thumb) => (
                                 <button key={thumb.entry_id} type="button" className={String(thumb.entry_id) === String(entry.entry_id) ? "active" : ""} onClick={() => goToEntry(thumb.entry_id)}>

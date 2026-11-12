@@ -192,14 +192,14 @@ function JudgeCompetitionDetail() {
                                         </div>
 
                                         <div style={{ display: "flex", justifyContent: "space-between", marginTop: '34px' }}>
-                                            <button type="button" className="btn" id="e-view" onClick={() => navigate(-1)} >
+                                            <button type="button" className="btn" id="e-view" onClick={() => navigate(-1)}>
                                                 Back
                                             </button>
                                             <div style={{ display: "flex", gap: '12px' }}>
-                                                <button type="button" className="btn" id="edit" onClick={() => navigate(`/judge/competitions/${competition.id}/edit`)} >
+                                                <button type="button" className="btn" id="edit" onClick={() => navigate(`/judge/competitions/${competition.id}/edit`)}>
                                                     Edit
                                                 </button>
-                                                <button type="button" className="btn" id="e-view" style={{ background: "#cc445e", color: "#fff", border: "none", width: '250px', maxWidth: '250px' }} onClick={() => navigate(`/judge/competitions/${competition.id}/submissions`)} >
+                                                <button type="button" className="btn" id="e-view" style={{ background: "#cc445e", color: "#fff", border: "none", width: '250px', maxWidth: '250px' }} onClick={() => navigate(`/judge/competitions/${competition.id}/submissions`)}>
                                                     View Submissions
                                                 </button>
                                             </div>

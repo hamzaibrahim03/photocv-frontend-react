@@ -89,7 +89,7 @@ function ClubGalleryPublic() {
                             <div className="carousel-inner">
                                 <div className="carousel-item active">
                                     {
-                                        clubgallerydata?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                        clubgallerydata?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                             <div className="hero-section" style={{ backgroundImage: `url(${clubgallerydata?.clubSettings?.original?.data?.settings?.cover_images[0]?.image_medium_url})` }}>
                                                 <div className="hero-overlay">
                                                     {

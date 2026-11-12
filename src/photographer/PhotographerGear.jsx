@@ -180,7 +180,7 @@ function PhotographerGear() {
     };
 
     const TabButton = ({ id, label }) => (
-        <button className="btn" style={activeTab === id ? { backgroundColor: '#3a2e26', color: '#fff', border: '1px solid #3a2e26' } : { border: '1px solid #99816b', color: '#99816b' }} onClick={() => setActiveTab(id)} >
+        <button className="btn" style={activeTab === id ? { backgroundColor: '#3a2e26', color: '#fff', border: '1px solid #3a2e26' } : { border: '1px solid #99816b', color: '#99816b' }} onClick={() => setActiveTab(id)}>
             {label}
         </button>
     );
@@ -250,7 +250,7 @@ function PhotographerGear() {
                                 <section>
                                     <div className='container' style={{ maxWidth: '1820px' }}>
                                         <div className="card bg-white border-0 rounded shadow-sm p-4 mb-4">
-                                            <div className="card bg-white border-0 rounded shadow-sm p-2 mb-2" style={{ display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center", }} >
+                                            <div className="card bg-white border-0 rounded shadow-sm p-2 mb-2" style={{ display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center", }}>
                                                 <h5 className="head mb-0">My Cameras</h5>
                                                 <button className="btn" id="e-view" onClick={() => navigate('/gear/list')}>
                                                     View All
@@ -266,7 +266,7 @@ function PhotographerGear() {
                                 <section>
                                     <div className='container' style={{ maxWidth: '1820px' }}>
                                         <div className="card bg-white border-0 rounded shadow-sm p-4 mb-4">
-                                            <div className="card bg-white border-0 rounded shadow-sm p-2 mb-2" style={{ display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center", }} >
+                                            <div className="card bg-white border-0 rounded shadow-sm p-2 mb-2" style={{ display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center", }}>
                                                 <h5 className="head mb-0">My Lenses</h5>
                                                 <button className="btn" id="e-view" onClick={() => navigate('/gear/list')}>
                                                     View All
@@ -282,7 +282,7 @@ function PhotographerGear() {
                                 <section>
                                     <div className='container' style={{ maxWidth: '1820px' }}>
                                         <div className="card bg-white border-0 rounded shadow-sm p-4 mb-4">
-                                            <div className="card bg-white border-0 rounded shadow-sm p-2 mb-2" style={{ display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center", }} >
+                                            <div className="card bg-white border-0 rounded shadow-sm p-2 mb-2" style={{ display: "flex", flexDirection: "row", justifyContent: "space-between", alignItems: "center", }}>
                                                 <h5 className="head mb-0">My Accessories</h5>
                                                 <button className="btn" id="e-view" onClick={() => navigate('/gear/list')}>
                                                     View All
@@ -311,7 +311,7 @@ function PhotographerGear() {
                                                                 <h6 className="mb-1 fw-bold">{sale.title}</h6>
                                                                 <strong style={{ color: '#cc445e' }}>£{Number(sale.price).toFixed(0)}</strong>
                                                             </div>
-                                                            {sale.sold_count > 0 && <p className="text-muted small mb-1">{String(sale.sold_count).padStart(2, '0')} Sold</p>}
+                                                            {sale.sold_count>0 && <p className="text-muted small mb-1">{String(sale.sold_count).padStart(2, '0')} Sold</p>}
                                                             <span className="d-inline-block px-2 py-1 rounded mb-2" style={sale.status === 'active' ? { fontSize: '12px', backgroundColor: '#f3e2e6', color: '#cc445e' } : { fontSize: '12px', backgroundColor: '#f3e9e0', color: '#99816b' }}>
                                                                 {sale.status === 'active' ? 'Available' : sale.status}
                                                             </span>

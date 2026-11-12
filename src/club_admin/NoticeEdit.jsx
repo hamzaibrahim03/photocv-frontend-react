@@ -383,11 +383,11 @@ function NoticeEdit() {
                                                                         <div className="row">
                                                                             <div className="col-md-6">
                                                                                 <label htmlFor="image"> Image to be chosen </label>
-                                                                                <input type="file" id="imageUpload" className="form-control" accept="image/*" multiple disabled={images.length >= 4} onChange={handleImageUpload} />
+                                                                                <input type="file" id="imageUpload" className="form-control" accept="image/*" multiple disabled={images.length > 4} onChange={handleImageUpload} />
                                                                             </div>
                                                                             <div className="col-md-6">
                                                                                 <label htmlFor="image"> Documents to be download </label>
-                                                                                <input type="file" id="docUpload" className="form-control" multiple disabled={documents.length >= 4} onChange={handleDocumentUpload} />
+                                                                                <input type="file" id="docUpload" className="form-control" multiple disabled={documents.length > 4} onChange={handleDocumentUpload} />
                                                                             </div>
                                                                         </div>
                                                                         <div className="divider3"></div>
@@ -543,7 +543,7 @@ function NoticeEdit() {
                                                                                 {isSaving ? 'Saving...' : isEditMode ? 'Update' : 'Save'}
                                                                             </button>
                                                                         </div>
-                                                                    </form >
+                                                                    </form>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -562,7 +562,7 @@ function NoticeEdit() {
                                                             <h5 className="head">Recent Comments on Notice</h5>
                                                             {noticeData?.original?.data?.flatMap((notice) => notice.comments || [])?.slice(0, 5)?.map((comment) => (
                                                                 <div className="event-list" key={comment.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className='col-md-2'>
                                                                             {comment.user?.profile_image_url ? (
                                                                                 <img className="img-fluid event-img" src={comment.user.profile_image_url} onError={(e) => {
@@ -578,7 +578,7 @@ function NoticeEdit() {
                                                                             <p className="text-secondary">{comment?.comment}</p>
                                                                         </div>
                                                                         <div className='col-md-5'>
-                                                                            <div className="event-time" id="edate" style={{width: '80%'}}>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date galtext">{formatDate(comment?.created_at)}</small><br />
                                                                                 <small className="event-time-details galtext">{formatTime(comment?.created_at)}</small>
                                                                             </div>
@@ -591,7 +591,7 @@ function NoticeEdit() {
                                                             <h5 className="head">More Notices</h5>
                                                             {noticeData?.original?.data?.slice(0, 5)?.map((notice) => (
                                                                 <div className="event-list" key={notice.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className='col-md-2'>
                                                                             {notice.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={notice.featured_image_url} onError={(e) => {
@@ -607,7 +607,7 @@ function NoticeEdit() {
                                                                             <p className="text-secondary">{notice?.title}</p>
                                                                         </div>
                                                                         <div className='col-md-5'>
-                                                                            <div className="event-time" id="edate" style={{width: '80%'}}>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date galtext">{formatDate(notice?.created_at)}</small><br />
                                                                                 <small className="event-time-details galtext">{formatTime(notice?.created_at)}</small>
                                                                             </div>

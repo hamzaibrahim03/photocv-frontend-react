@@ -106,7 +106,7 @@ function Step5SetupSignup({ formData, updateFormData, onPrevious, onSubmit, subm
             </div>
             <div className="sp-actions">
                 <button className="btn" id="e-view" type="button" onClick={onPrevious}>Previous</button>
-                <button className="btn" id="edit" style={{width: '160px', maxWidth: '160px'}} type="button" disabled={submitting || !username || !email || !password || !confirmPassword || password !== confirmPassword} onClick={handleContinue} >
+                <button className="btn" id="edit" style={{ width: '160px', maxWidth: '160px' }} type="button" disabled={submitting || !username || !email || !password || !confirmPassword || password !== confirmPassword} onClick={handleContinue}>
                     {submitting && <span className="sp-spinner"></span>}
                     {submitting ? 'Launching...' : 'Launch Website'}
                 </button>

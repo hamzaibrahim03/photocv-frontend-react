@@ -46,7 +46,7 @@ function HomeRoute() {
         return dayjs(date).fromNow();
     };
     const validMembers = homeData?.memberGalleries?.filter(
-        (member) => member.galleries?.length > 0
+        (member) => member.galleries?.length>0
     ) || [];
     const resultData = homeData?.latestResults?.original?.data || [];
     const hexToRgba = (hex, alpha) => {
@@ -74,7 +74,7 @@ function HomeRoute() {
         if (index === 0) classes.push("top-left");
         if (row === 0 && col === columns - 1) {
             classes.push("top-right");
-            if (total >= 6 && total <= 9) {
+            if (total> 6 && total <= 9) {
                 classes.push("special-radius");
             }
         }
@@ -109,7 +109,7 @@ function HomeRoute() {
                             <div className="carousel-inner">
                                 <div className="carousel-item active">
                                     {
-                                        homeData?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                        homeData?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                             <div className="hero-section" style={{ backgroundImage: `url(${homeData?.clubSettings?.original?.data?.settings?.cover_images[0]?.image_medium_url})` }}>
                                                 <div className="hero-overlay">
                                                     {
@@ -148,7 +148,7 @@ function HomeRoute() {
                                 </div>
                                 <div className="carousel-item">
                                     {
-                                        homeData?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                        homeData?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                             <div className="hero-section" style={{ backgroundImage: `url(${homeData?.clubSettings?.original?.data?.settings?.cover_images[1]?.image_medium_url})` }}>
                                                 <div className="hero-overlay" style={{ alignItems: 'center', justifyContent: 'center', display: 'flex' }}>
                                                     <div className="card-section" style={{ width: '100%' }}>
@@ -195,7 +195,7 @@ function HomeRoute() {
                                         )}
                                 </div>
                                 <div className="carousel-item">
-                                    {homeData?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                    {homeData?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                         <div className="hero-section" style={{ backgroundImage: `url(${homeData?.clubSettings?.original?.data?.settings?.cover_images?.[2]?.image_medium_url})` }}>
                                             <div className="hero-overlay">
                                                 {homeData?.singleEvent?.map((event) => (
@@ -225,7 +225,7 @@ function HomeRoute() {
                                     )}
                                 </div>
                                 <div className="carousel-item">
-                                    {homeData?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                    {homeData?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                         <div className="hero-section" style={{ backgroundImage: `url(${homeData?.clubSettings?.original?.data?.settings?.cover_images[3]?.image_medium_url})` }}>
                                             <div className="hero-overlay">
                                                 <div className="events-card">
@@ -371,7 +371,7 @@ function HomeRoute() {
                                         <div className="upcoming-sections" style={{ display: 'flex', flexDirection: 'row' }}>
                                             <div className="event-card d-flex flex-column" style={{ backgroundColor: homeData?.clubSettings?.original?.data?.settings?.secondary_color }}>
                                                 <h5 className="head" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Upcoming Events</h5>
-                                                {homeData?.upcomingEvents?.length > 0 ? (
+                                                {homeData?.upcomingEvents?.length>0 ? (
                                                     <>
                                                         {homeData.upcomingEvents.map((event) => (
                                                             <div className="ryton-event-list">
@@ -415,7 +415,7 @@ function HomeRoute() {
                                             </div>
                                             <div className="competition-card d-flex flex-column" style={{ backgroundColor: homeData?.clubSettings?.original?.data?.settings?.secondary_color }}>
                                                 <h5 className="head" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Upcoming Competitions</h5>
-                                                {homeData?.upcomingCompetitions?.length > 0 ? (
+                                                {homeData?.upcomingCompetitions?.length>0 ? (
                                                     <>
                                                         {homeData.upcomingCompetitions.map((competition) => (
                                                             <div key={competition.id} className="ryton-event-list">
@@ -600,7 +600,7 @@ function HomeRoute() {
                                         <div className="ryton-news-card d-flex flex-column" style={{ backgroundColor: homeData?.clubSettings?.original?.data?.settings?.secondary_color }}>
                                             <h5 className="head" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}>Latest News</h5>
                                             {
-                                                homeData?.clubNews?.length > 0 ? (
+                                                homeData?.clubNews?.length>0 ? (
                                                     <>
                                                         {homeData.clubNews.slice(0, 3).map((news) => (
                                                             <div key={news.id} className="ryton-event-list">
@@ -652,7 +652,7 @@ function HomeRoute() {
                                                             <div style={{ color: homeData?.clubSettings?.original?.data?.settings?.background_color, }}>
                                                                 {(() => {
                                                                     const title = result?.competition_members?.[0]?.entries?.[0]?.entry_image_title || "";
-                                                                    return title.length > 18
+                                                                    return title.length>18
                                                                         ? `${title.slice(0, 18)}...`
                                                                         : title;
                                                                 })()}

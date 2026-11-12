@@ -236,7 +236,7 @@ function Step2AppearanceSignup({ formData, updateFormData, onPrevious, onNext, o
                     <h5 style={{ marginTop: '24px' }}>Typography & Fonts</h5>
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                         {FONT_PRESETS.map((preset) => (
-                            <div key={preset.key} onClick={() => { setFontCombo(preset); setIsCustomFont(false); }} style={{ border: fontCombo.heading === preset.heading ? '2px solid #cc445e' : '1px solid #e5ded7', borderRadius: '8px', padding: '12px', cursor: 'pointer' }} >
+                            <div key={preset.key} onClick={() => { setFontCombo(preset); setIsCustomFont(false); }} style={{ border: fontCombo.heading === preset.heading ? '2px solid #cc445e' : '1px solid #e5ded7', borderRadius: '8px', padding: '12px', cursor: 'pointer' }}>
                                 <div style={{ fontFamily: `'${preset.heading}', serif`, fontSize: '20px', textTransform: 'uppercase' }}>{preset.heading}</div>
                                 <div style={{ fontFamily: `'${preset.body}', sans-serif`, fontSize: '13px', textTransform: 'uppercase', color: '#99816b' }}>{preset.body}</div>
                                 <p style={{ fontFamily: `'${preset.body}', sans-serif`, fontSize: '11px', color: '#777', margin: '6px 0 0' }}>
@@ -292,9 +292,9 @@ function Step2AppearanceSignup({ formData, updateFormData, onPrevious, onNext, o
                                 <div style={{ display: 'flex', gap: '8px', cursor: 'pointer' }} onClick={() => applyPalette(palette)} title="Apply this whole palette">
                                     {COLOR_ROLES.map(({ key, label }) => (
                                         <div key={key} style={{ textAlign: 'center' }} onClick={(e) => e.stopPropagation()}>
-                                            <div style={{ width: '34px', height: '28px', borderRadius: '6px', backgroundColor: palette.colors[key], border: '1px solid rgba(0,0,0,0.1)', cursor: 'pointer' }} onClick={() => applySwatch(palette, key)} title={`Use this ${label.toLowerCase()} color`} ></div>
+                                            <div style={{ width: '34px', height: '28px', borderRadius: '6px', backgroundColor: palette.colors[key], border: '1px solid rgba(0,0,0,0.1)', cursor: 'pointer' }} onClick={() => applySwatch(palette, key)} title={`Use this ${label.toLowerCase()} color`}></div>
                                             <div style={{ fontSize: '9px', color: '#999', marginTop: '2 px' }}>{label}</div>
-                                            <button type="button" onClick={() => regenerateSwatch(palette.id, key)} style={{ border: 'none', background: 'none', color: '#99816b', fontSize: '11px', cursor: 'pointer', padding: '0' }} title={`Regenerate ${label.toLowerCase()}`} >
+                                            <button type="button" onClick={() => regenerateSwatch(palette.id, key)} style={{ border: 'none', background: 'none', color: '#99816b', fontSize: '11px', cursor: 'pointer', padding: '0' }} title={`Regenerate ${label.toLowerCase()}`}>
                                                 <i className="fas fa-rotate"></i>
                                             </button>
                                         </div>
@@ -307,7 +307,7 @@ function Step2AppearanceSignup({ formData, updateFormData, onPrevious, onNext, o
                     <h6 style={{ marginTop: '20px' }}>Font Combos</h6>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(200px, 1fr))', gap: '14px' }}>
                         {generatedFontCombos.map((combo, idx) => (
-                            <div key={idx} onClick={() => { setFontCombo(combo); setIsCustomFont(false); }} style={{ border: fontCombo.heading === combo.heading ? '2px solid #cc445e' : '1px solid #e5ded7', borderRadius: '8px', padding: '12px', cursor: 'pointer' }} >
+                            <div key={idx} onClick={() => { setFontCombo(combo); setIsCustomFont(false); }} style={{ border: fontCombo.heading === combo.heading ? '2px solid #cc445e' : '1px solid #e5ded7', borderRadius: '8px', padding: '12px', cursor: 'pointer' }}>
                                 <div style={{ fontFamily: `'${combo.heading}', serif`, fontSize: '18px' }}>{combo.heading}</div>
                                 <div style={{ fontFamily: `'${combo.subheading}', sans-serif`, fontSize: '12px', color: '#777' }}>{combo.subheading}</div>
                                 <div style={{ fontFamily: `'${combo.body}', sans-serif`, fontSize: '11px', color: '#777' }}>{combo.body}</div>

@@ -157,7 +157,7 @@ function PhotographerSignup() {
                     <div className="sp-stepper">
                         {steps.map((step, index) => (
                             <div key={index} className="sp-step-wrap">
-                                <button type="button" className={`sp-step ${index === currentStep ? 'active' : ''} ${index < currentStep ? 'completed' : ''}`} onClick={() => selectStep(index)} disabled={index > currentStep} >
+                                <button type="button" className={`sp-step ${index === currentStep ? 'active' : ''} ${index < currentStep ? 'completed' : ''}`} onClick={() => selectStep(index)} disabled={index > currentStep}>
                                     <span className="sp-step-circle">
                                         {index < currentStep ? <i className="fa-solid fa-check sp-check"></i> : index + 1}
                                     </span>

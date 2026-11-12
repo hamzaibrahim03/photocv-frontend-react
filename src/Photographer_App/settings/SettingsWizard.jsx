@@ -79,7 +79,7 @@ function SettingsWizard() {
             <div style={{ display: "flex", justifyContent: "space-between", padding: "0 20px", marginBottom: "18px" }}>
                 {STEP_TITLES.map((label, i) => (
                     <div key={label} style={{ textAlign: "center", flex: 1 }}>
-                        <div style={{ width: "26px", height: "26px", borderRadius: "50%", background: step >= i ? colors.accent : "#e4ddd6", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 4px", fontSize: "12px" }}>{i + 1}</div>
+                        <div style={{ width: "26px", height: "26px", borderRadius: "50%", background: step> i ? colors.accent : "#e4ddd6", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", margin: "0 auto 4px", fontSize: "12px" }}>{i + 1}</div>
                         <small style={{ color: step === i ? colors.accent : "#999", fontSize: "8px" }}>{label}</small>
                     </div>
                 ))}

@@ -238,7 +238,7 @@ function PhotographerPortfolio() {
                                                 <h5 className="head mb-3">Recent Comments</h5>
                                                 {recentComments.length === 0 && <p className="text-muted small mb-0">No comments yet.</p>}
                                                 {recentComments.map((c) => (
-                                                    <div key={c.id || c.comment_id} className="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom" style={{marginBottom: '20px'}}>
+                                                    <div key={c.id || c.comment_id} className="d-flex justify-content-between align-items-start mb-2 pb-2 border-bottom" style={{ marginBottom: '20px' }}>
                                                         <div style={{ minWidth: '0' }}>
                                                             <strong className="small d-block">{(typeof c.user === 'object' ? c.user?.username : c.user) || 'Unknown'}</strong>
                                                             <span className="small text-muted">{c.comment}</span>
@@ -350,7 +350,7 @@ function PhotographerPortfolio() {
 
                                                 {showAddListing && (
                                                     <form className="add-listing-form mb-3" onSubmit={handleCreateListing}>
-                                                        <select className="form-select form-select-sm mb-2" value={newListing.photo_id} onChange={(e) => setNewListing((v) => ({ ...v, photo_id: e.target.value }))} >
+                                                        <select className="form-select form-select-sm mb-2" value={newListing.photo_id} onChange={(e) => setNewListing((v) => ({ ...v, photo_id: e.target.value }))}>
                                                             <option value="">Choose a photo to sell...</option>
                                                             {portfolioPhotos.map((p) => (
                                                                 <option key={p.id} value={p.id}>{p.title || `Photo #${p.id}`}</option>

@@ -243,7 +243,7 @@ function SuperGlobalSettings() {
                                                             </div>
                                                             <Toggle on={settings.customSignupEnabled} onClick={() => update("customSignupEnabled", !settings.customSignupEnabled)} />
                                                         </div>
-                                                        <textarea rows={3} placeholder="Text here..." value={settings.customSignupMessage} onChange={(e) => update("customSignupMessage", e.target.value)} style={{ marginTop: '14px', width: "100%", border: "1px solid #e5ded7", borderRadius: '8px', padding: '12px', fontFamily: "inherit" }} ></textarea>
+                                                        <textarea rows={3} placeholder="Text here..." value={settings.customSignupMessage} onChange={(e) => update("customSignupMessage", e.target.value)} style={{ marginTop: '14px', width: "100%", border: "1px solid #e5ded7", borderRadius: '8px', padding: '12px', fontFamily: "inherit" }}></textarea>
                                                     </div>
                                                     <div style={{ display: "flex", gap: '12px', marginTop: '24px' }}>
                                                         <button type="submit" className="btn" id="edit" disabled={saving}>{saving ? "Saving..." : "Save"}</button>
@@ -268,9 +268,9 @@ function SuperGlobalSettings() {
                                                         <Toggle on={settings.cookieConsentEnabled} onClick={() => update("cookieConsentEnabled", !settings.cookieConsentEnabled)} />
                                                     </div>
                                                     <div style={{ marginTop: '20px' }}>
-                                                        <label style={{ display: "block", color: "#4c4036", fontWeight: '500', marginBottom: '4px'}}>Cookie Message Text</label>
+                                                        <label style={{ display: "block", color: "#4c4036", fontWeight: '500', marginBottom: '4px' }}>Cookie Message Text</label>
                                                         <small style={{ color: "#999" }}>Customizable consent message shown to users</small>
-                                                        <textarea rows={5} placeholder="Text here..." value={settings.cookieMessage} onChange={(e) => update("cookieMessage", e.target.value)} style={{ marginTop: '10px', width: "100%", border: "1px solid #e5ded7", borderRadius: '8px', padding: '12px', fontFamily: "inherit" }} ></textarea>
+                                                        <textarea rows={5} placeholder="Text here..." value={settings.cookieMessage} onChange={(e) => update("cookieMessage", e.target.value)} style={{ marginTop: '10px', width: "100%", border: "1px solid #e5ded7", borderRadius: '8px', padding: '12px', fontFamily: "inherit" }}></textarea>
                                                     </div>
                                                     <div style={{ display: "flex", gap: '12px', marginTop: '24px' }}>
                                                         <button type="submit" className="btn" id="edit" disabled={saving}>{saving ? "Saving..." : "Save"}</button>
@@ -288,9 +288,9 @@ function SuperGlobalSettings() {
                                             {openSection === "privacy" && (
                                                 <div className="super-accordion-body">
                                                     <label style={{ display: "block", color: "#4c4036", fontWeight: '500', margin: "18px 0 8px" }}>Privacy Policy Content</label>
-                                                    <textarea rows={7} placeholder="Text here..." value={settings.privacyPolicy} onChange={(e) => update("privacyPolicy", e.target.value)} style={{ width: "100%", border: "1px solid #e5ded7", borderRadius: '8px', padding: '12px', fontFamily: "inherit" }} ></textarea>
+                                                    <textarea rows={7} placeholder="Text here..." value={settings.privacyPolicy} onChange={(e) => update("privacyPolicy", e.target.value)} style={{ width: "100%", border: "1px solid #e5ded7", borderRadius: '8px', padding: '12px', fontFamily: "inherit" }}></textarea>
                                                     <label style={{ display: "block", color: "#4c4036", fontWeight: '500', margin: "20px 0 8px" }}>Terms &amp; Conditions</label>
-                                                    <textarea rows={7} placeholder="Text here..." value={settings.termsConditions} onChange={(e) => update("termsConditions", e.target.value)} style={{ width: "100%", border: "1px solid #e5ded7", borderRadius: '8px', padding: '12px', fontFamily: "inherit" }} ></textarea>
+                                                    <textarea rows={7} placeholder="Text here..." value={settings.termsConditions} onChange={(e) => update("termsConditions", e.target.value)} style={{ width: "100%", border: "1px solid #e5ded7", borderRadius: '8px', padding: '12px', fontFamily: "inherit" }}></textarea>
                                                     <div style={{ display: "flex", gap: '12px', marginTop: '24px' }}>
                                                         <button type="submit" className="btn" id="edit" disabled={saving}>{saving ? "Saving..." : "Save"}</button>
                                                         <button type="button" className="btn" id="e-view" onClick={handleCancel}>Cancel</button>

@@ -35,7 +35,7 @@ function LoginRoute() {
     }, []);
 
     const passwordRules = [
-        { label: "8 Chars", valid: password.length >= 8 },
+        { label: "8 Chars", valid: password.length> 8 },
         { label: "A-Z", valid: /[A-Z]/.test(password) },
         { label: "a-z", valid: /[a-z]/.test(password) },
         { label: "0-9", valid: /\d/.test(password) },
@@ -112,7 +112,7 @@ function LoginRoute() {
                                     <label htmlFor="lp-password">Password</label>
                                     <div className="lp-input-wrap">
                                         <input id="lp-password" ref={passwordRef} type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password" autoComplete="current-password" required />
-                                        <button type="button" className="lp-toggle-visibility" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((visible) => !visible)} >
+                                        <button type="button" className="lp-toggle-visibility" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((visible) => !visible)}>
                                             <i className={`fa-solid ${showPassword ? "fa-eye-slash" : "fa-eye"}`} aria-hidden="true"></i>
                                         </button>
                                     </div>
@@ -120,7 +120,7 @@ function LoginRoute() {
                                     {password && (
                                         <div className="lp-strength">
                                             <div className="lp-strength-track">
-                                                <div className={`lp-strength-fill ${strengthClass}`} style={{ width: `${(passwordStrength / passwordRules.length) * 100}%` }} ></div>
+                                                <div className={`lp-strength-fill ${strengthClass}`} style={{ width: `${(passwordStrength / passwordRules.length) * 100}%` }}></div>
                                             </div>
                                             <div className="lp-strength-label">
                                                 <span>Password strength</span>

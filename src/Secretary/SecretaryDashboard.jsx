@@ -20,10 +20,10 @@ function getSecretary() {
 
 function greetingMessage() {
     const hour = new Date().getHours();
-    if (hour >= 5 && hour < 12) return "Good morning!";
+    if (hour> 5 && hour < 12) return "Good morning!";
     if (hour === 12) return "Good noon!";
-    if (hour > 12 && hour < 17) return "Good afternoon!";
-    if (hour >= 17 && hour < 21) return "Good evening!";
+    if (hour>12 && hour < 17) return "Good afternoon!";
+    if (hour> 17 && hour < 21) return "Good evening!";
     return "Good night!";
 }
 
@@ -169,7 +169,7 @@ function SecretaryDashboard() {
                                                         <div className="comp-count">{c.competitions_count} Competitions</div>
                                                         <p>{c.description}</p>
                                                         <div>
-                                                            <button type="button" className="btn" id="e-view" onClick={(e) => { e.stopPropagation(); navigate(`/secretary/clubs/${c.id}/competitions`); }} >
+                                                            <button type="button" className="btn" id="e-view" onClick={(e) => { e.stopPropagation(); navigate(`/secretary/clubs/${c.id}/competitions`); }}>
                                                                 View
                                                             </button>
                                                         </div>
@@ -206,7 +206,7 @@ function SecretaryDashboard() {
                                             <h5 style={{ color: "#4c4036", marginBottom: '14px' }}>Upcoming Competitions</h5>
                                             {upcomingCompetitions.length === 0 && <p style={{ color: "#999" }}>No upcoming competitions.</p>}
                                             {upcomingCompetitions.map((ev) => (
-                                                <div key={ev.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: "1px solid #f2eee9", cursor: "pointer" }} onClick={() => navigate(`/secretary/competitions/${ev.id}`)} >
+                                                <div key={ev.id} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderBottom: "1px solid #f2eee9", cursor: "pointer" }} onClick={() => navigate(`/secretary/competitions/${ev.id}`)}>
                                                     <div>
                                                         <div style={{ fontWeight: '600', color: "#4c4036" }}>{ev.name}</div>
                                                         <small style={{ color: "#99816b" }}>{club?.name}</small>
@@ -218,7 +218,7 @@ function SecretaryDashboard() {
                                                     </div>
                                                 </div>
                                             ))}
-                                            <button type="button" className="btn" id="e-view" onClick={() => navigate("/secretary/competitions")} >
+                                            <button type="button" className="btn" id="e-view" onClick={() => navigate("/secretary/competitions")}>
                                                 View All
                                             </button>
                                         </div>

@@ -142,10 +142,10 @@ function CompetitionResultsGallery() {
                 <section>
                     <div className="container" style={{ maxWidth: '1820px' }}>
                         <div style={{ display: "flex", justifyContent: "space-between", margin: "20px 0" }}>
-                            <button type="button" className="btn" style={{ background: showGalleries ? "#99816b" : "#4c4036", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 24px" }} onClick={() => setShowGalleries((v) => !v)} >
+                            <button type="button" className="btn" style={{ background: showGalleries ? "#99816b" : "#4c4036", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 24px" }} onClick={() => setShowGalleries((v) => !v)}>
                                 {showGalleries ? "View Submissions by Member" : "View Member Galleries"}
                             </button>
-                            <button type="button" className="btn" style={{ background: "#4c4036", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 30px" }} onClick={() => navigate(`/competitions/${competitionId}/scores`)} >
+                            <button type="button" className="btn" style={{ background: "#4c4036", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 30px" }} onClick={() => navigate(`/competitions/${competitionId}/scores`)}>
                                 Open for Judging
                             </button>
                         </div>

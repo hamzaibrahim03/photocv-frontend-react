@@ -19,7 +19,7 @@ import Member from "../assets/icons/navigation/members.svg"
 
 function AdminDashboardStyle() {
     const [dashboardData, setDashboardData] = useState({})
-    const columns = 3;
+    const columns = 5;
     const [isLoading, setIsLoading] = useState(true);
     useEffect(() => {
         getDashboardData();
@@ -164,7 +164,7 @@ function AdminDashboardStyle() {
                                 <h1>My Club</h1>
                             </a>
                         </div>
-                        <div className="sidebar" style={{ background: '#4C4036', height: '950px', overflowY: 'auto', marginTop: '80px' }}>
+                        <div className="sidebar" style={{ background: '#4C4036', height: '950px', overflowY: 'auto', marginTop: '80px', width: '260px' }}>
                             <NavLink to="/dashboard" className="nav-link" href="/dashboard" style={{ color: 'white', background: ' #99816B33', width: '220px', height: '50px', padding: '10px', borderRadius: '4px' }}>
                                 <img src={Dashboard} style={{ width: '20px', height: '20px', backgroundColor: 'white' }} /> Dashboard
                             </NavLink>
@@ -193,7 +193,7 @@ function AdminDashboardStyle() {
                                 <img src={Settings} style={{ width: '20px', height: '20px', backgroundColor: 'white' }} /> Admin
                             </NavLink>
                         </div>
-                        <div className="nav-header" style={{ background: '#99816B' }}>
+                        <div className="nav-header" style={{ background: '#99816B', marginLeft: '260px', width: 'calc(100% - 260px)' }}>
                             <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                                 <div className="left-header">
                                 </div>
@@ -201,7 +201,7 @@ function AdminDashboardStyle() {
                                     <div className="icon">
                                     </div>
                                     <div className="hr-user-dropdown" ref={menuRef}>
-                                        <div className="hr-user-trigger" onClick={() => setIsOpen((prev) => !prev)} role="button" aria-haspopup="true" aria-expanded={isOpen} >
+                                        <div className="hr-user-trigger" onClick={() => setIsOpen((prev) => !prev)} role="button" aria-haspopup="true" aria-expanded={isOpen}>
                                             {isLoggedIn && profileImage ? (
                                                 <img src={profileImage} alt="Profile" />
                                             ) : (
@@ -237,12 +237,12 @@ function AdminDashboardStyle() {
                                 </div>
                             </div>
                         </div>
-                        <div className="content" style={{ background: "white" }}>
+                        <div className="content" style={{ background: "white", padding: '0 15px 20px 260px', marginLeft: '75px' }}>
                             <section>
                                 <div className="container" style={{ maxWidth: '1820px' }}>
                                     <div className="nav-header" style={{ background: "white", marginLeft: '0' }}>
                                         <div style={{ marginTop: '10px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                                            <div className="left-header">
+                                            <div className="left-header" style={{ marginLeft: '0' }}>
                                                 <h2 style={{ fontFamily: 'Inter', fontWeight: '300', fontStyle: 'Light', fontSize: '36px', color: '#4C4036', lineHeight: '100%', marginBottom: '0%' }}>Dashboard</h2>
                                             </div>
                                         </div>
@@ -515,43 +515,49 @@ function AdminDashboardStyle() {
                             <section>
                                 <div className="container" style={{ maxWidth: '1820px' }}>
                                     <div className="dash-upcoming-sections">
-                                        <div className="card">
+                                        <div className="card" style={{ height: '320px', padding: '20px' }}>
                                             <div className="d-flex justify-content-between align-items-center" style={{ padding: '10px' }}>
                                                 <h5 className="head">Club Galleries</h5>
                                                 <button className="btn" id="aview" onClick={() => navigate('/gallery/club')}>
                                                     View All
                                                 </button>
                                             </div>
-                                            <div className="pics" style={{ gridTemplateColumns: 'repeat(3,1fr' }}>
-                                                {dashboardData?.clubGalleries?.original?.data.slice(0, 6).map((item, index) => (
-                                                    <div key={item.id || index} className={`pics-items ${getPositionClass(index, dashboardData?.clubGalleries?.original?.data.length)}`}>
+                                            <div className="pics" style={{ display: 'flex', gap: '20px' }}>
+                                                {dashboardData?.clubGalleries?.original?.data.slice(0, 7).map((item, index) => (
+                                                    <div key={item.id || index} className='pics-items'>
                                                         {item.photos && item.photos.length && (
                                                             <>
-                                                                <img src={item.photos[0].image} alt={item.photos[0].title} style={{ height: '172px' }} />
-                                                                <div className={`pics-infos ${getPositionClass(index, dashboardData?.clubGalleries?.original?.data.length)}`} style={{ backgroundColor: hexToRgba('#7FA483', 0.7) }}>
+                                                                <img src={item.photos[0].image} alt={item.photos[0].title} style={{ height: '200px', width: '200px' }} />
+                                                                <div style={{ textAlign: 'center' }}>
                                                                     {item.gallery_name}
                                                                 </div>
                                                             </>
-                                                        )
-                                                        }
+                                                        )}
                                                     </div>
                                                 ))}
                                             </div>
                                         </div>
-                                        <div className="card">
+                                    </div>
+                                </div>
+                            </section>
+
+                            <section>
+                                <div className="container" style={{ maxWidth: '1820px' }}>
+                                    <div className="dash-upcoming-sections">
+                                        <div className="card" style={{ height: '320px', padding: '20px' }}>
                                             <div className="d-flex justify-content-between align-items-center" style={{ padding: '10px' }}>
                                                 <h5 className="head">Member Galleries</h5>
                                                 <button className="btn" id="aview" onClick={() => navigate('/gallery/member')}>
                                                     View All
                                                 </button>
                                             </div>
-                                            <div className="pics" style={{ gridTemplateColumns: 'repeat(3,1fr' }}>
-                                                {dashboardData?.member_galleries?.slice(0, 6).map((item, index) => (
-                                                    <div key={item.id} className={`pics-items ${getPositionClass(index, dashboardData?.member_galleries.length)}`}>
+                                            <div className="pics" style={{ display: 'flex', gap: '20px' }}>
+                                                {dashboardData?.member_galleries?.slice(0, 7).map((item, index) => (
+                                                    <div key={item.id} className='pics-items'>
                                                         {item?.galleries?.[0]?.photos?.[0]?.image_url && (
-                                                            <img src={item?.galleries?.[0]?.photos?.[0]?.image_url} alt={item?.galleries?.[0]?.gallery_name} />
+                                                            <img src={item?.galleries?.[0]?.photos?.[0]?.image_url} alt={item?.galleries?.[0]?.gallery_name} style={{ height: '200px', width: '200px' }} />
                                                         )}
-                                                        <div className={`pics-infos ${getPositionClass(index, dashboardData?.member_galleries.length)}`} style={{ backgroundColor: hexToRgba('#7FA483', 0.7) }}>
+                                                        <div style={{ textAlign: 'center' }}>
                                                             <div>
                                                                 {item?.galleries?.[0]?.gallery_name}
                                                             </div>
@@ -575,7 +581,7 @@ function AdminDashboardStyle() {
                     </>
                 )
                 }
-            </div >
+            </div>
         </>
     );
 }

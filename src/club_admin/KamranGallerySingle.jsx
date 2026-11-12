@@ -244,7 +244,7 @@ function KamranGallerySingle() {
                     <HeaderRoute title={`${memberName}'s Gallery`} />
                     <div className="content">
                         <section>
-                            <div className="container" style={{ maxWidth: "1820px" }} >
+                            <div className="container" style={{ maxWidth: "1820px" }}>
                                 <div className="dashboard-card">
                                     <div className="profile-card">
                                         <div className="profile-left">
@@ -273,18 +273,18 @@ function KamranGallerySingle() {
 
                                     <div className="card-section">
                                         <div className="stat-card">
-                                            <small className="ca-details" >
+                                            <small className="ca-details">
                                                 Likes
                                             </small>
-                                            <h3 className="number" >
+                                            <h3 className="number">
                                                 {totalLikes}
                                             </h3>
                                         </div>
-                                        <div className="event-cards" >
-                                            <small className="ca-details" >
+                                        <div className="event-cards">
+                                            <small className="ca-details">
                                                 Comments
                                             </small>
-                                            <h3 className="number" >
+                                            <h3 className="number">
                                                 {totalComments}
                                             </h3>
                                         </div>
@@ -295,16 +295,16 @@ function KamranGallerySingle() {
 
                         <section>
                             <div className="container" style={{ maxWidth: '1820px' }}>
-                                <div className="card" style={{ position: "relative", border: "none", }} >
+                                <div className="card" style={{ position: "relative", border: "none", }}>
                                     <div className="d-flex justify-content-between align-items-center mb-3">
                                         <h5 className="mt-3 ms-2">
                                             {`${memberName}'s Gallery`}
                                         </h5>
-                                        <div className="gallery-actions d-flex align-items-center gap-3" style={{ marginRight: "15px", }} >
-                                            <button type="button" className="border-0 bg-transparent p-0" onClick={handleShare} disabled={!currentImage} title="Share gallery" style={{ cursor: currentImage ? "pointer" : "not-allowed", }} >
+                                        <div className="gallery-actions d-flex align-items-center gap-3" style={{ marginRight: "15px", }}>
+                                            <button type="button" className="border-0 bg-transparent p-0" onClick={handleShare} disabled={!currentImage} title="Share gallery" style={{ cursor: currentImage ? "pointer" : "not-allowed", }}>
                                                 <img src={Share} alt="Share" style={{ width: "20px", height: "20px", }} />
                                             </button>
-                                            <button type="button" className="border-0 bg-transparent p-0" onClick={handleInfo} disabled={!currentImage} title="View details" style={{ cursor: currentImage ? "pointer" : "not-allowed", }} >
+                                            <button type="button" className="border-0 bg-transparent p-0" onClick={handleInfo} disabled={!currentImage} title="View details" style={{ cursor: currentImage ? "pointer" : "not-allowed", }}>
                                                 <img src={Info} alt="Information" style={{ width: "20px", height: "20px", }} />
                                             </button>
                                         </div>
@@ -313,15 +313,15 @@ function KamranGallerySingle() {
                                     {currentImage ? (
                                         <>
                                             <div className="d-flex align-items-center justify-content-center position-relative mt-3">
-                                                <button type="button" className="btn prev" style={{ zIndex: '10', width: "30px", padding: "0 20px 30px 0", height: "60px", opacity: "1", fontSize: "35px", marginRight: "10px", color: "#CC445E", }} onClick={() => changeImage(-1)} aria-label="Previous image" >
+                                                <button type="button" className="btn prev" style={{ zIndex: '10', width: "30px", padding: "0 20px 30px 0", height: "60px", opacity: "1", fontSize: "35px", marginRight: "10px", color: "#CC445E", }} onClick={() => changeImage(-1)} aria-label="Previous image">
                                                     &#10094;
                                                 </button>
                                                 <img id="display-img" className="card-img-top" src={getImageUrl(currentImage)} alt={currentImage?.title || "Gallery image"} onClick={() => setIsLightboxOpen(true)} onError={(event) => { console.error("Image failed:", getImageUrl(currentImage)); event.currentTarget.style.display = "none"; }} style={{ height: "1200px", maxHeight: "1200px", width: "90%", maxWidth: "90%", objectFit: "contain", cursor: "pointer", borderRadius: "0", }} />
-                                                <button type="button" className="btn prev" style={{ zIndex: '10', width: "30px", padding: "0 20px 30px 0", height: "60px", opacity: "1", fontSize: "35px", marginLeft: "10px", color: "#CC445E", }} onClick={() => changeImage(1)} aria-label="Next image" >
+                                                <button type="button" className="btn prev" style={{ zIndex: '10', width: "30px", padding: "0 20px 30px 0", height: "60px", opacity: "1", fontSize: "35px", marginLeft: "10px", color: "#CC445E", }} onClick={() => changeImage(1)} aria-label="Next image">
                                                     &#10095;
                                                 </button>
                                             </div>
-                                            <p id="img-description" className="card-text mt-3 ms-5" style={{ color: "black", }} >
+                                            <p id="img-description" className="card-text mt-3 ms-5" style={{ color: "black", }}>
                                                 {currentImage?.title || ""}
                                             </p>
                                             <small className="text-muted ms-5">
@@ -342,16 +342,16 @@ function KamranGallerySingle() {
                                 )}
 
                                 {isLightboxOpen && currentImage && (
-                                    <div className="lightbox position-fixed top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center" style={{ zIndex: '1050', background: "rgba(0,0,0,0.9)", }} >
-                                        <button type="button" className="close position-absolute top-0 end-0 text-white p-4 border-0 bg-transparent" style={{ fontSize: "40px", cursor: "pointer", zIndex: '1060', }} onClick={() => setIsLightboxOpen(false)} aria-label="Close lightbox" >
+                                    <div className="lightbox position-fixed top-0 start-0 w-100 h-100 d-flex flex-column align-items-center justify-content-center" style={{ zIndex: '1050', background: "rgba(0,0,0,0.9)", }}>
+                                        <button type="button" className="close position-absolute top-0 end-0 text-white p-4 border-0 bg-transparent" style={{ fontSize: "40px", cursor: "pointer", zIndex: '1060', }} onClick={() => setIsLightboxOpen(false)} aria-label="Close lightbox">
                                             &times;
                                         </button>
                                         <div className="d-flex align-items-center justify-content-center w-100 flex-grow-1 position-relative">
-                                            <button type="button" className="btn btn-light position-absolute start-0 ms-5" onClick={() => changeImage(-1)} style={{ zIndex: '1060', fontSize: "24px", }} aria-label="Previous image" >
+                                            <button type="button" className="btn btn-light position-absolute start-0 ms-5" onClick={() => changeImage(-1)} style={{ zIndex: '1060', fontSize: "24px", }} aria-label="Previous image">
                                                 &#10094;
                                             </button>
                                             <img id="full-size-img" className="img-fluid shadow-lg" src={getImageUrl(currentImage)} alt={currentImage?.title || "Full size gallery image"} style={{ maxHeight: "80vh", maxWidth: "80vw", objectFit: "contain", }} />
-                                            <button type="button" className="btn btn-light position-absolute end-0 me-5" onClick={() => changeImage(1)} style={{ zIndex: '1060', fontSize: "24px", }} aria-label="Next image" >
+                                            <button type="button" className="btn btn-light position-absolute end-0 me-5" onClick={() => changeImage(1)} style={{ zIndex: '1060', fontSize: "24px", }} aria-label="Next image">
                                                 &#10095;
                                             </button>
                                         </div>
@@ -374,18 +374,18 @@ function KamranGallerySingle() {
                             <div className="container" style={{ maxWidth: '1820px' }}>
                                 <div className="row mt-4">
                                     <div className="col-md-6">
-                                        <div className="comments-card bg-white" style={{ maxHeight: "400px", overflowY: "auto", width: '700px' }} >
+                                        <div className="comments-card bg-white" style={{ maxHeight: "400px", overflowY: "auto", width: '700px' }}>
                                             <h5>Comments</h5>
                                             {currentImage?.comments?.length ? (
                                                 currentImage.comments.map(
                                                     (comment, index) => (
-                                                        <div key={comment?.id ?? index} className="row mb-3 pb-3 border-bottom" >
+                                                        <div key={comment?.id ?? index} className="row mb-3 pb-3 border-bottom">
                                                             <div className="col-md-1">
-                                                                <div className="bg-secondary rounded-circle" style={{ width: "40px", height: "40px", }} ></div>
+                                                                <div className="bg-secondary rounded-circle" style={{ width: "40px", height: "40px", }}></div>
                                                             </div>
                                                             <div className="col-md-10 ms-3">
-                                                                <p className="m-0" style={{ color: "black", }} >
-                                                                    <label className="head" style={{ color: "#cc445e", }} >
+                                                                <p className="m-0" style={{ color: "black", }}>
+                                                                    <label className="head" style={{ color: "#cc445e", }}>
                                                                         {
                                                                             comment?.posted_by
                                                                         }

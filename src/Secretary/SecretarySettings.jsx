@@ -99,10 +99,10 @@ function SecretarySettings() {
                             <input type="password" className="form-control mb-4" value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} minLength={8} required />
 
                             <div className="button-group d-flex gap-2">
-                                <button type="button" className="btn" id="e-view" onClick={() => navigate(-1)} >
+                                <button type="button" className="btn" id="e-view" onClick={() => navigate(-1)}>
                                     Back
                                 </button>
-                                <button type="submit" className="btn" id="edit" disabled={isSaving} >
+                                <button type="submit" className="btn" id="edit" disabled={isSaving}>
                                     {isSaving ? "Saving..." : "Update Password"}
                                 </button>
                             </div>

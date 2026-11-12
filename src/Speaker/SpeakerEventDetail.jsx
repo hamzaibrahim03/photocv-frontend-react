@@ -141,7 +141,7 @@ function SpeakerEventDetail() {
                             <div className="speaker-detail-field" style={{ marginTop: '26px' }}>
                                 <label>Tags / Keywords</label>
                                 <div>
-                                    {keywords.length > 0
+                                    {keywords.length>0
                                         ? keywords.map((k, i) => <span className="speaker-tag-pill" key={i}>{k}</span>)
                                         : <div className="value">N/A</div>}
                                 </div>
@@ -159,7 +159,7 @@ function SpeakerEventDetail() {
                                 </label>
                             </div>
 
-                            {images.length > 0 && (
+                            {images.length>0 && (
                                 <>
                                     <div className="speaker-detail-section-title">Event Gallery</div>
                                     <div className="speaker-gallery-grid">
@@ -171,10 +171,10 @@ function SpeakerEventDetail() {
                             )}
 
                             <div style={{ display: "flex", justifyContent: "space-between" }}>
-                                <button type="button" className="btn" id="e-view" onClick={() => navigate(-1)} >
+                                <button type="button" className="btn" id="e-view" onClick={() => navigate(-1)}>
                                     Back
                                 </button>
-                                <button type="button" className="btn" id="edit" onClick={() => navigate(`/speaker/events/${event.id}/edit`)} >
+                                <button type="button" className="btn" id="edit" onClick={() => navigate(`/speaker/events/${event.id}/edit`)}>
                                     Edit
                                 </button>
                             </div>

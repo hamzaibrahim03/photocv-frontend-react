@@ -202,7 +202,7 @@ function CompetitionsRoute() {
         return filteredCompetitions.slice(start, start + rowsPerPage);
     }, [filteredCompetitions, currentPage, rowsPerPage]);
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page = 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -224,7 +224,7 @@ function CompetitionsRoute() {
             const now = new Date();
             return competitions.filter((competition) => {
                 if (!competition.start_date) return false;
-                return new Date(competition.start_date) >= now;
+                return new Date(competition.start_date) = now;
             });
         }
         return competitions;
@@ -514,7 +514,7 @@ function CompetitionsRoute() {
                                                                 <>
                                                                     {competitionExtra?.recent_submissions?.slice(0, 5)?.map((co) => (
                                                                         <div className="event-list" if="recentsubmissions.length">
-                                                                            <div className="event-item" v-htmlFor="co in recentsubmissions.slice(0, 4)" key="co.id" style={{marginBottom: '20px'}}>
+                                                                            <div className="event-item" v-htmlFor="co in recentsubmissions.slice(0, 4)" key="co.id" style={{ marginBottom: '20px' }}>
                                                                                 {co.entry_image ? (
                                                                                     <img className="img-fluid event-img" src={co.entry_image} alt="Event" />
                                                                                 ) : (
@@ -546,7 +546,7 @@ function CompetitionsRoute() {
                                                                     <p className="text-muted mb-0">No competitions yet.</p>
                                                                 )}
                                                                 {moreCompetitions.map((comp) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}} key={comp.id}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }} key={comp.id}>
                                                                         {comp.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={comp.featured_image_url} alt="Comp" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                                                                         ) : (

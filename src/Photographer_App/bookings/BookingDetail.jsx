@@ -52,13 +52,7 @@ function BookingDetail() {
 
     return (
         <div style={page}>
-            <BackHeader
-                title={booking.title || "Booking"}
-                actions={<>
-                    <button type="button" onClick={() => navigate(`/photographer-app/bookings/${id}/edit`)} style={{ background: "#fde8ec", color: colors.accent, border: "none", borderRadius: "8px", width: "34px", height: "34px" }}><i className="fa-regular fa-pen-to-square"></i></button>
-                    <button type="button" onClick={handleDelete} style={{ background: colors.accent, color: "#fff", border: "none", borderRadius: "8px", width: "34px", height: "34px" }}><i className="fa-regular fa-trash-can"></i></button>
-                </>}
-            />
+            <BackHeader title={booking.title || "Booking"} actions={<> <button type="button" onClick={() => navigate(`/photographer-app/bookings/${id}/edit`)} style={{ background: "#fde8ec", color: colors.accent, border: "none", borderRadius: "8px", width: "34px", height: "34px" }}><i className="fa-regular fa-pen-to-square"></i></button> <button type="button" onClick={handleDelete} style={{ background: colors.accent, color: "#fff", border: "none", borderRadius: "8px", width: "34px", height: "34px" }}><i className="fa-regular fa-trash-can"></i></button> </>} />
             <div style={{ padding: "0 20px" }}>
                 <div style={{ display: "flex", gap: "8px", margin: "4px 0 16px" }}>
                     <span style={{ fontSize: "11px", background: "#d6f0da", color: "#2f7d4f", borderRadius: "10px", padding: "3px 10px" }}>{booking.booking_status || "Pending"}</span>

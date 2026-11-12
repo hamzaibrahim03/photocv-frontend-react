@@ -541,7 +541,7 @@ function NewsEdit() {
                                                                                 {isSaving ? 'Saving...' : isEditMode ? 'Update' : 'Save'}
                                                                             </button>
                                                                         </div>
-                                                                    </form >
+                                                                    </form>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -560,7 +560,7 @@ function NewsEdit() {
                                                             <h5 className="head">Recent Comments on News</h5>
                                                             {newsData?.original?.data?.flatMap((news) => news.comments || [])?.slice(0, 5)?.map((comment) => (
                                                                 <div className="event-list" key={comment.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className='col-md-2'>
                                                                             {comment.user?.profile_image_url ? (
                                                                                 <img className="img-fluid event-img" src={comment.user.profile_image_url} onError={(e) => {
@@ -589,7 +589,7 @@ function NewsEdit() {
                                                             <h5 className="head">More News</h5>
                                                             {newsData?.original?.data?.slice(0, 5)?.map((news) => (
                                                                 <div className="event-list" key={news.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className='col-md-2'>
                                                                             {news.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={news.featured_image_url} onError={(e) => {

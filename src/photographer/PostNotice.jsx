@@ -233,7 +233,7 @@ function PostNotice() {
                                                             {recentCommentEntries.length === 0 && <span className="text-muted small">No comments yet.</span>}
                                                             {recentCommentEntries.map((comment) => (
                                                                 <div className="event-list" key={comment.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         {comment.user?.profile_image_url ? (
                                                                             <img className="img-fluid event-img" src={comment.user.profile_image_url} alt="User" onError={(e) => { e.target.style.display = 'none'; }} />
                                                                         ) : (
@@ -260,7 +260,7 @@ function PostNotice() {
                                                             {(extras.random_notices || []).length === 0 && <span className="text-muted small">No other notices.</span>}
                                                             {(extras.random_notices || []).slice(0, 5).map((notice) => (
                                                                 <div className="event-list" key={notice.id} onClick={() => navigate(`/notice/${notice.id}`)}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         {notice.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={notice.featured_image_url} alt="Notice" onError={(e) => { e.target.style.display = 'none'; }} />
                                                                         ) : (

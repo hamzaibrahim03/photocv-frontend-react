@@ -30,7 +30,7 @@ function EventPublic() {
         }
     }, [isLoading]);
     useEffect(() => {
-        if (search.length >= 3) {
+        if (search.length> 3) {
             fetchSearchedEvents(search);
         } else {
             setEventsList(
@@ -40,7 +40,7 @@ function EventPublic() {
         }
     }, [search]);
     useEffect(() => {
-        if (filters.length > 0 && !activeFilter) {
+        if (filters.length>0 && !activeFilter) {
             setActiveFilter(filters[0].name);
         }
     }, [filters]);
@@ -70,7 +70,7 @@ function EventPublic() {
     let lastSearched = "";
     const fetchSearchedEvents = useCallback(
         debounce(async (query) => {
-            if (query.length >= 3 && query !== lastSearched) {
+            if (query.length> 3 && query !== lastSearched) {
                 lastSearched = query;
                 try {
                     const response = await apiClient.get("/club/public/events", {
@@ -158,7 +158,7 @@ function EventPublic() {
         );
     }, [filteredEvents, rowsPerPage]);
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page> 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -235,7 +235,7 @@ function EventPublic() {
                                                         ))}
                                                     </div>
                                                     <div className="mt-4">
-                                                        {paginatedEvents.length > 0 ? (
+                                                        {paginatedEvents.length>0 ? (
                                                             <>
                                                                 {paginatedEvents.map((event) => (
                                                                     <div className="events-cards p-3">
@@ -279,10 +279,10 @@ function EventPublic() {
                                                     </div>
                                                     <div className="more-card d-flex flex-column" id="eve">
                                                         <h5 className="head">Competitions</h5>
-                                                        {eventData?.competitions?.length > 0 ? (
+                                                        {eventData?.competitions?.length>0 ? (
                                                             <div className="event-list">
                                                                 {eventData.competitions.map((comp) => (
-                                                                    <div className="event-item" key={comp.id} style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" key={comp.id} style={{ marginBottom: '20px' }}>
                                                                         {comp.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.name} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (
@@ -319,7 +319,7 @@ function EventPublic() {
                                                     </div>
                                                     <div className="ryton-season-card">
                                                         <h5 className="head">Seasons</h5>
-                                                        {eventData?.clubSettings?.original?.data?.seasons.length > 0 ? (
+                                                        {eventData?.clubSettings?.original?.data?.seasons.length>0 ? (
                                                             <div className="session-container">
                                                                 {eventData?.clubSettings?.original?.data?.seasons?.map((seas) => (
                                                                     <div key={seas.id} className={`session-card ${seas.status?.toLowerCase()}`} style={{ backgroundColor: eventData?.clubSettings?.original?.data?.settings?.background_color, opacity: '0.7', }}>

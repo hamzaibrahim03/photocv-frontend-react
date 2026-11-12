@@ -365,7 +365,7 @@ function CompetitionPublic() {
                                                         {compData?.events?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {compData?.events.map((event) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         {event.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={event.featured_image_url} alt={event.name} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (

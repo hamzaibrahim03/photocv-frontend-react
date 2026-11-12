@@ -32,7 +32,7 @@ function HeaderRoute({ title = "Dashboard", dashboardData }) {
                         <div className="icon">
                         </div>
                         <div className="hr-user-dropdown" ref={menuRef}>
-                            <div className="hr-user-trigger" onClick={() => setIsOpen((prev) => !prev)} role="button" aria-haspopup="true" aria-expanded={isOpen} >
+                            <div className="hr-user-trigger" onClick={() => setIsOpen((prev) => !prev)} role="button" aria-haspopup="true" aria-expanded={isOpen}>
                                 {isLoggedIn && profileImage ? (
                                     <img src={profileImage} alt="Profile" />
                                 ) : (

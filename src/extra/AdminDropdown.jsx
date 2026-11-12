@@ -29,7 +29,7 @@ function AdminDropdown({ dashboardData }) {
     }, []);
     return (
         <div className="admin-dropdown position-relative" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "12px", cursor: "pointer" }} onClick={toggleDropdown} role="button" aria-haspopup="true" aria-expanded={isDropdownOpen} >
+            <div style={{ display: "flex", alignItems: "center", gap: "12px", cursor: "pointer" }} onClick={toggleDropdown} role="button" aria-haspopup="true" aria-expanded={isDropdownOpen}>
                 {isLoggedIn && profileImage ? (
                     <img src={profileImage} alt="Profile" style={{ cursor: "pointer", width: '38px', height: '38px', borderRadius: '50%' }} />
                 ) : (

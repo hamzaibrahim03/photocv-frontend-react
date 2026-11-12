@@ -39,10 +39,10 @@ function ClubRoute() {
     };
     const hour = new Date().getHours();
     const greetingMessage = () => {
-        if (hour >= 5 && hour < 12) return "Good morning!";
+        if (hour= 5 && hour < 12) return "Good morning!";
         if (hour === 12) return "Good noon!";
         if (hour > 12 && hour < 17) return "Good afternoon!";
-        if (hour >= 17 && hour < 21) return "Good evening!";
+        if (hour= 17 && hour < 21) return "Good evening!";
         return "Good night!";
     };
     const settingsSteps = ['General Settings', 'Appearance & Branding', 'Membership Settings', 'Content Management', 'Privacy Settings'];
@@ -148,7 +148,7 @@ function ClubRoute() {
                                             <p style={{ color: "#cc445e", margin: "18px 0 4px", fontWeight: '400', fontSize: '12px' }}>Control the essentials that shape your club</p>
                                             <p style={{ color: "#99816B", fontSize: '24px', marginBottom: '18px', fontWeight: '400' }}>
                                                 Manage everything from general preferences to appearance, branding, memberships, content, and privacy. All in one place for your ease!
-                                                </p>
+                                            </p>
                                             <div className="tab-control d-flex justify-content-between mb-4 gap-3">
                                                 {settingsSteps.map((step, index) => (
                                                     <div key={index} className={`step d-flex flex-column align-items-center flex-grow-1 cursor-pointer ${index === settingsStep ? 'active' : ''}`} onClick={() => selectSettingsStep(index)} style={{ cursor: 'pointer', transition: 'all 0.3s ease' }}>

@@ -566,7 +566,7 @@ function PhotographerGearAdd() {
                                                         {galleryPhotos.map((photo) => {
                                                             const isSelected = selectedGalleryPhotos.some((p) => p.id === photo.id);
                                                             return (
-                                                                <div key={photo.id} className="position-relative" style={{ cursor: 'pointer', border: isSelected ? '3px solid #cc445e' : '3px solid transparent', borderRadius: '6px' }} onClick={() => toggleGalleryPhoto(photo)} >
+                                                                <div key={photo.id} className="position-relative" style={{ cursor: 'pointer', border: isSelected ? '3px solid #cc445e' : '3px solid transparent', borderRadius: '6px' }} onClick={() => toggleGalleryPhoto(photo)}>
                                                                     <img src={photo.image} alt={photo.title} style={{ width: '90px', height: '90px', objectFit: 'cover', borderRadius: '4px' }} onError={(e) => { e.currentTarget.src = '/placeholder.jpg'; }} />
                                                                     {isSelected && <i className="fas fa-check-circle position-absolute" style={{ top: '4px', right: '4px', color: '#cc445e', background: 'white', borderRadius: '50%' }}></i>}
                                                                 </div>

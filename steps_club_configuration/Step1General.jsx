@@ -169,7 +169,7 @@ function Step1GeneralConfiguration() {
                             <button type="button" className="add-btn" id="e-view" onClick={handleAddNotice}>
                                 <i className="fa-solid fa-plus"></i> Add
                             </button>
-                            {noticeTypes.length > 0 && (
+                            {noticeTypes.length>0 && (
                                 <div className="added-items">
                                     {noticeTypes.map((notice) => (
                                         <div className="added-item" key={notice.id}>
@@ -206,7 +206,7 @@ function Step1GeneralConfiguration() {
                             <button type="button" className="add-btn" id="e-view" onClick={handleAddPage}>
                                 <i className="fa-solid fa-plus"></i> Add
                             </button>
-                            {pageTypes.length > 0 && (
+                            {pageTypes.length>0 && (
                                 <div className="added-items">
                                     {pageTypes.map((page) => (
                                         <div className="added-item" key={page.id}>

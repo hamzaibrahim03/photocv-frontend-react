@@ -313,7 +313,7 @@ function EventSinglePublic() {
                                                         {sineventData?.competitions?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {sineventData.competitions.map((comp) => (
-                                                                    <div className="event-item" key={comp.id} style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" key={comp.id} style={{ marginBottom: '20px' }}>
                                                                         {comp.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.name} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (

@@ -375,7 +375,7 @@ function NoticeEdit() {
                                                                 <div className="tag-dropdown">
                                                                     <div className="d-flex flex-wrap gap-2 mb-2">
                                                                         {formData.tags.map((tag) => (
-                                                                            <div className="tag" key={tag} >
+                                                                            <div className="tag" key={tag}>
                                                                                 {tag}
                                                                                 <button type="button" onClick={() => removeTag(tag)}>
                                                                                     ×
@@ -428,7 +428,7 @@ function NoticeEdit() {
                                                                     {isSaving ? 'Saving...' : isEditMode ? 'Update' : 'Save'}
                                                                 </button>
                                                             </div>
-                                                        </form >
+                                                        </form>
                                                     </div>
                                                 </div>
                                             </div>
@@ -444,7 +444,7 @@ function NoticeEdit() {
                                                             <h5 className="head">Recent Comments on Notice</h5>
                                                             {noticeExtra?.recent_comments?.flatMap((notice) => notice.comments || [])?.slice(0, 5)?.map((comment) => (
                                                                 <div className="event-list" key={comment.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         {comment.user?.profile_image_url ? (
                                                                             <img className="img-fluid event-img" src={comment.user.profile_image_url} onError={(e) => {
                                                                                 e.currentTarget.style.display = 'none';
@@ -471,7 +471,7 @@ function NoticeEdit() {
                                                             <h5 className="head">More Notices</h5>
                                                             {noticeData?.slice(0, 5)?.map((notice) => (
                                                                 <div className="event-list" key={notice.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         {notice.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={notice.featured_image_url} onError={(e) => {
                                                                                 e.currentTarget.style.display = 'none';

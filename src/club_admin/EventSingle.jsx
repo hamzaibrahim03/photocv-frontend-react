@@ -418,7 +418,7 @@ function EventSingle() {
                                                             {eventExtra?.recent_comments?.slice(0, 5)?.map((event) =>
                                                                 event.comments?.map((comment) => (
                                                                     <div className="event-list" key={comment.id}>
-                                                                        <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                             <div className="col-md-2">
                                                                                 {comment.user?.profile_image_url ? (
                                                                                     <img src={comment.user.profile_image_url} alt="Commenter" style={{ width: '50px', height: '50px', objectFit: 'cover' }} />
@@ -447,7 +447,7 @@ function EventSingle() {
                                                             <h5 className="head">More Events</h5>
                                                             {eventExtra?.random_events?.map((event) => (
                                                                 <div className="event-list">
-                                                                    <div key={event.id} className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div key={event.id} className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {event.featured_image_url ? (
                                                                                 <img src={event.featured_image_url} alt="Com" style={{ width: '50px', height: '50px' }} />

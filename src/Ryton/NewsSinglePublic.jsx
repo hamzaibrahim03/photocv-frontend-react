@@ -134,10 +134,10 @@ function NewsSinglePublic() {
                                                 <div className="container" style={{ maxWidth: '1820px' }} id="right">
                                                     <div className="more-card d-flex flex-column" id="eve">
                                                         <h5 className="head">Club Notices</h5>
-                                                        {sinnewsData?.clubNotices?.original?.data?.length > 0 ? (
+                                                        {sinnewsData?.clubNotices?.original?.data?.length>0 ? (
                                                             <div className="event-list">
                                                                 {sinnewsData?.clubNotices?.original?.data.slice(0, 3).map((note) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         {note.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={note.featured_image_url} alt={note.title} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (
@@ -160,10 +160,10 @@ function NewsSinglePublic() {
                                                     </div>
                                                     <div className="more-card d-flex flex-column" id="eve">
                                                         <h5 className="head">Events</h5>
-                                                        {sinnewsData?.events?.length > 0 ? (
+                                                        {sinnewsData?.events?.length>0 ? (
                                                             <div className="event-list">
                                                                 {sinnewsData?.events.map((event) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {event.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={event.featured_image_url} alt={event.name} onError={(e) => { e.target.style.display = "none"; }} />
@@ -196,10 +196,10 @@ function NewsSinglePublic() {
                                                     </div>
                                                     <div className="more-card d-flex flex-column" id="eve">
                                                         <h5 className="head">Competitions</h5>
-                                                        {sinnewsData?.competitions?.length > 0 ? (
+                                                        {sinnewsData?.competitions?.length>0 ? (
                                                             <div className="event-list">
                                                                 {sinnewsData?.competitions.map((comp) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {comp.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.name} onError={(e) => { e.target.style.display = "none"; }} />

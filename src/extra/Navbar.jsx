@@ -56,7 +56,7 @@ function Navbar() {
                         <a className="navbar-brand d-flex align-items-center" href="/">
                             <img src={homeData?.clubSettings?.original?.data?.settings?.logo_url} id="logo" alt="Ryton" />
                         </a>
-                        <button className="navbar-toggler me-2" type="button" onClick={() => setNavOpen((prev) => !prev)} aria-expanded={navOpen} aria-controls="navbarSupportedContent" aria-label="Toggle navigation" >
+                        <button className="navbar-toggler me-2" type="button" onClick={() => setNavOpen((prev) => !prev)} aria-expanded={navOpen} aria-controls="navbarSupportedContent" aria-label="Toggle navigation">
                             <span className="navbar-toggler-icon"></span>
                         </button>
                         <div className={`collapse navbar-collapse custom-collapse${navOpen ? " show" : ""}`} id="navbarSupportedContent">

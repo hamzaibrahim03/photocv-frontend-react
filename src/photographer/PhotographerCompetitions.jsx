@@ -288,10 +288,10 @@ function PhotographerCompetitions() {
                         <section>
                             <div className='container' style={{ maxWidth: '1820px' }}>
                                 <div className="d-flex gap-2 mb-3">
-                                    <button className="btn" style={activeTab === 'browse' ? { backgroundColor: '#3a2e26', color: '#fff' } : { border: '1px solid #99816b', color: '#99816b' }} onClick={() => setActiveTab('browse')} >
+                                    <button className="btn" style={activeTab === 'browse' ? { backgroundColor: '#3a2e26', color: '#fff' } : { border: '1px solid #99816b', color: '#99816b' }} onClick={() => setActiveTab('browse')}>
                                         Browse Competitions
                                     </button>
-                                    <button className="btn" style={activeTab === 'entries' ? { backgroundColor: '#3a2e26', color: '#fff' } : { border: '1px solid #99816b', color: '#99816b' }} onClick={() => setActiveTab('entries')} >
+                                    <button className="btn" style={activeTab === 'entries' ? { backgroundColor: '#3a2e26', color: '#fff' } : { border: '1px solid #99816b', color: '#99816b' }} onClick={() => setActiveTab('entries')}>
                                         My Competition Entries
                                     </button>
                                 </div>
@@ -434,7 +434,7 @@ function PhotographerCompetitions() {
                                                             {recentSubmissions.map((s, i) => (
                                                                 <React.Fragment key={i}>
                                                                     <div className="event-list">
-                                                                        <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                             <img src={s.entry_image || '/placeholder.jpg'} alt="" style={{ width: '40px', height: '40px', borderRadius: '6px', objectFit: 'cover' }} onError={(e) => { e.target.src = '/placeholder.jpg'; }} />
                                                                             <div className="event-details" style={{ display: 'flex' }}>
                                                                                 <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>
@@ -456,7 +456,7 @@ function PhotographerCompetitions() {
                                                             {recentCompetitions.length === 0 && <p className="text-muted small">No other competitions.</p>}
                                                             {recentCompetitions.map((c) => (
                                                                 <div key={c.id} className="event-list">
-                                                                    <div className="event-item" style={{marginBottom: '20px'}} onClick={() => navigate(`/my-competitions/${c.id}`)}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }} onClick={() => navigate(`/my-competitions/${c.id}`)}>
                                                                         <img src={c.featured_image || '/placeholder.jpg'} alt="" style={{ width: '40px', height: '40px', borderRadius: '6px', objectFit: 'cover' }} onError={(e) => { e.target.src = '/placeholder.jpg'; }} />
                                                                         <div className="event-details">
                                                                             <div className="event-info" style={{ display: 'flex', flexDirection: 'column' }}>

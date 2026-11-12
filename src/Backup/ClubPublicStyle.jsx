@@ -6,7 +6,7 @@ import Calendar from '../extra/CalendarRyton'
 import Navbar from '../extra/Navbar'
 import Loader from '../extra/LoaderAll';
 import { useNavigate } from 'react-router';
-function ClubPublicStyle({theme}) {
+function ClubPublicStyle({ theme }) {
     const navigate = useNavigate();
     const [homeData, sethomeData] = useState([]);
     const [isLoading, setIsLoading] = useState(true);

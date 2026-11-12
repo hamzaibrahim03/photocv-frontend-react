@@ -224,13 +224,7 @@ function CompetitionCatalogSettings() {
                                     <p className="text-muted">Loading…</p>
                                 ) : (
                                     typesToShow.map((t) => (
-                                        <CatalogTypeEditor
-                                            key={t.key}
-                                            typeKey={t.key}
-                                            label={t.label}
-                                            items={catalogsByType[t.key] || []}
-                                            onItemsChange={(items) => setCatalogsByType((prev) => ({ ...prev, [t.key]: items }))}
-                                        />
+                                        <CatalogTypeEditor key={t.key} typeKey={t.key} label={t.label} items={catalogsByType[t.key] || []} onItemsChange={(items) => setCatalogsByType((prev) => ({ ...prev, [t.key]: items }))} />
                                     ))
                                 )}
                             </div>

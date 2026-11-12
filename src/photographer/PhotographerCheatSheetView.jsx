@@ -136,9 +136,9 @@ function PhotographerCheatSheetView() {
                             <section>
                                 <div className="container" style={{ maxWidth: '1820px' }}>
                                     <div className="card bg-white border-0 rounded shadow-sm p-4 mt-4">
-                                        <div className="card border-0 rounded shadow-sm p-4 mb-4" style={{ position: "relative", backgroundColor: "#fff" }} >
-                                            <div style={{ position: "absolute", top: "12px", right: "20px", }} >
-                                                <Pill bg={sheet.visibility === "private" ? "#e9e4df" : "#d7f3e3"} color={sheet.visibility === "private" ? "#6b5d53" : "#1e8a4c"} style={{ fontSize: "9px", padding: "2px 6px", textTransform: "capitalize", }} >
+                                        <div className="card border-0 rounded shadow-sm p-4 mb-4" style={{ position: "relative", backgroundColor: "#fff" }}>
+                                            <div style={{ position: "absolute", top: "12px", right: "20px", }}>
+                                                <Pill bg={sheet.visibility === "private" ? "#e9e4df" : "#d7f3e3"} color={sheet.visibility === "private" ? "#6b5d53" : "#1e8a4c"} style={{ fontSize: "9px", padding: "2px 6px", textTransform: "capitalize", }}>
                                                     • {sheet.visibility || "public"}
                                                 </Pill>
                                             </div>
@@ -149,13 +149,13 @@ function PhotographerCheatSheetView() {
                                                             {sheet.title}
                                                         </h4>
                                                         {sheet.category?.name && (
-                                                            <Pill bg="#fde5e9" color="#d95370" style={{ fontSize: "10px", padding: "3px 8px", }} >
+                                                            <Pill bg="#fde5e9" color="#d95370" style={{ fontSize: "10px", padding: "3px 8px", }}>
                                                                 {sheet.category.name}
                                                             </Pill>
                                                         )}
                                                     </div>
                                                     {sheet.description && (
-                                                        <p className="text-secondary mb-2" style={{ width: "100%", padding: '10px 0 0 10px' }} >
+                                                        <p className="text-secondary mb-2" style={{ width: "100%", padding: '10px 0 0 10px' }}>
                                                             {sheet.description}
                                                         </p>
                                                     )}

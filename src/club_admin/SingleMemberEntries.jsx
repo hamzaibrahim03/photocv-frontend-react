@@ -93,7 +93,7 @@ function SingleMemberEntries() {
     }, [filteredEntries, currentPage, itemsPerPage]);
 
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page> 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -136,8 +136,8 @@ function SingleMemberEntries() {
                     <HeaderRoute title="Member Entries" />
                     <div className="content">
                         <section>
-                            <div className="container" style={{ maxWidth: "1820px", marginBottom: "20px", }} >
-                                <button type="button" onClick={() => navigate(`/competitions/seasons/${id}`)} style={{ border: "none", background: "transparent", padding: "0", cursor: "pointer", fontSize: "15px", fontWeight: "600", color: "#555", }} >
+                            <div className="container" style={{ maxWidth: "1820px", marginBottom: "20px", }}>
+                                <button type="button" onClick={() => navigate(`/competitions/seasons/${id}`)} style={{ border: "none", background: "transparent", padding: "0", cursor: "pointer", fontSize: "15px", fontWeight: "600", color: "#555", }}>
                                     ← Back to Season Results
                                 </button>
                             </div>
@@ -145,15 +145,15 @@ function SingleMemberEntries() {
 
                         {entries.length === 0 ? (
                             <section>
-                                <div className="container" style={{ maxWidth: "1820px", }} >
-                                    <div style={{ background: "#fff", borderRadius: "14px", border: "1px solid #eee", padding: "60px 20px", textAlign: "center", }} >
-                                        <h3 style={{ margin: "0 0 10px", }} >
+                                <div className="container" style={{ maxWidth: "1820px", }}>
+                                    <div style={{ background: "#fff", borderRadius: "14px", border: "1px solid #eee", padding: "60px 20px", textAlign: "center", }}>
+                                        <h3 style={{ margin: "0 0 10px", }}>
                                             No entries found
                                         </h3>
-                                        <p style={{ margin: '0', color: "#777", }} >
+                                        <p style={{ margin: '0', color: "#777", }}>
                                             No entries were found for this member in this season.
                                         </p>
-                                        <button type="button" onClick={() => navigate(`/competitions/seasons/${id}`)} style={{ marginTop: "20px", border: "none", background: "#4C4036", color: "#fff", padding: "11px 20px", borderRadius: "8px", cursor: "pointer", fontWeight: "600", }} >
+                                        <button type="button" onClick={() => navigate(`/competitions/seasons/${id}`)} style={{ marginTop: "20px", border: "none", background: "#4C4036", color: "#fff", padding: "11px 20px", borderRadius: "8px", cursor: "pointer", fontWeight: "600", }}>
                                             Back to Season
                                         </button>
                                     </div>
@@ -162,27 +162,27 @@ function SingleMemberEntries() {
                         ) : (
                             <>
                                 <section>
-                                    <div className="container" style={{ maxWidth: "1820px", }} >
-                                        <div className="dashboard-card" id="cl" >
+                                    <div className="container" style={{ maxWidth: "1820px", }}>
+                                        <div className="dashboard-card" id="cl">
                                             <div className="profile-card">
                                                 <div className="profile-left">
                                                     <img src={member.member_profile_image} alt={member.member_name || "Member"} style={{ width: "90px", height: "90px", borderRadius: "50%", objectFit: "cover", border: "1px solid #ddd", }} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
                                                     <div className="profile-info">
                                                         <div style={{ marginLeft: '10px' }}>
-                                                            <h2 style={{ margin: '0', fontSize: "26px", fontWeight: "700", color: "#222", }} >
+                                                            <h2 style={{ margin: '0', fontSize: "26px", fontWeight: "700", color: "#222", }}>
                                                                 {member.member_name}
                                                             </h2>
-                                                            <p style={{ margin: "6px 0", color: "#777", fontSize: "14px", }} >
+                                                            <p style={{ margin: "6px 0", color: "#777", fontSize: "14px", }}>
                                                                 {member.member_title}
                                                             </p>
-                                                            <p style={{ margin: '0', color: "#999", fontSize: "13px", }} >
+                                                            <p style={{ margin: '0', color: "#999", fontSize: "13px", }}>
                                                                 Competition ID:{" "} {member.member_comp_id}
                                                             </p>
                                                         </div>
                                                     </div>
                                                 </div>
 
-                                                <div className="search-bar d-flex" style={{ alignItems: "center", gap: "10px", }} >
+                                                <div className="search-bar d-flex" style={{ alignItems: "center", gap: "10px", }}>
                                                     <input type="search" id="dt-search-1" className="search-input" placeholder="Search entry..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                                     <i className="fas fa-search"></i>
                                                 </div>
@@ -203,25 +203,25 @@ function SingleMemberEntries() {
                                 </section>
 
                                 <section>
-                                    <div className="container" style={{ maxWidth: "1820px", }} >
+                                    <div className="container" style={{ maxWidth: "1820px", }}>
                                         <div className="card" style={{ marginTop: '15px', paddingTop: '15px', width: '1480px', border: 'none' }}>
                                             <div className="card" style={{ padding: '20px 40px', width: '1480px', border: 'none' }}>
                                                 <h1 className="head">Result Galleries</h1>
                                             </div>
-                                            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }} >
+                                            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}>
                                                 {paginatedCards.map((entry, index) => (
-                                                    <div key={entry.entry_id || index} onClick={() => navigate(`/competitions/seasons/${id}/${memberCompId}/${entry.entry_id}`)} style={{ background: "#fff", overflow: "hidden", cursor: "pointer", }} >
+                                                    <div key={entry.entry_id || index} onClick={() => navigate(`/competitions/seasons/${id}/${memberCompId}/${entry.entry_id}`)} style={{ background: "#fff", overflow: "hidden", cursor: "pointer", }}>
                                                         <img src={entry.entry_image} alt={entry.entry_image_title || "Competition entry"} style={{ width: "493px", height: "370px", objectFit: "cover", display: "block", }} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
-                                                        <div style={{ padding: "16px", backgroundColor: index % 2 === 0 ? "#99816b" : "#4c4036" }} >
-                                                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", }} >
+                                                        <div style={{ padding: "16px", backgroundColor: index % 2 === 0 ? "#99816b" : "#4c4036" }}>
+                                                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px", }}>
                                                                 <div>
                                                                     <img src={entry.member_profile_image} alt={entry.member_name || "Member"} style={{ width: "45px", height: "45px", borderRadius: "7px", objectFit: "cover", border: "1px solid #ddd", }} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
-                                                                    <span style={{ fontSize: "16px", color: "white", fontWeight: "500", marginLeft: '15px' }} >
+                                                                    <span style={{ fontSize: "16px", color: "white", fontWeight: "500", marginLeft: '15px' }}>
                                                                         {entry.member_name}
                                                                     </span>
                                                                 </div>
                                                                 {entry.position && (
-                                                                    <span style={{ padding: "4px 8px", borderRadius: "5px", color: "#555", fontSize: "12px", fontWeight: "600", }} >
+                                                                    <span style={{ padding: "4px 8px", borderRadius: "5px", color: "#555", fontSize: "12px", fontWeight: "600", }}>
                                                                         {getMedalIcon(entry.position) && (
                                                                             <img src={getMedalIcon(entry.position).src} alt={getMedalIcon(entry.position).name} id="sco-medal-inline" />
                                                                         )}

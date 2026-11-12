@@ -90,8 +90,8 @@ function MySales() {
             if (priceFilter) {
                 const price = Number(s.price || 0);
                 if (priceFilter === 'under50' && !(price < 50)) return false;
-                if (priceFilter === '50to200' && !(price >= 50 && price <= 200)) return false;
-                if (priceFilter === 'over200' && !(price > 200)) return false;
+                if (priceFilter === '50to200' && !(price>= 50 && price <= 200)) return false;
+                if (priceFilter === 'over200' && !(price> 200)) return false;
             }
             return true;
         });
@@ -192,7 +192,7 @@ function MySales() {
                                                 <div className="flex-grow-1" style={{ minWidth: 0 }}>
                                                     <h4 className="head mt-5 mb-5">{sale.title}</h4>
                                                     <p className="mb-2" style={{ color: '#cc445e', fontWeight: '600' }}>£ {Number(sale.price).toFixed(0)}</p>
-                                                    {sale.sold_count > 0 && <p className="text-muted small mb-2">{String(sale.sold_count).padStart(2, '0')} Sold</p>}
+                                                    {sale.sold_count> 0 && <p className="text-muted small mb-2">{String(sale.sold_count).padStart(2, '0')} Sold</p>}
                                                     {sale.description && <p className="text-secondary mb-3">{sale.description}</p>}
                                                     <button className="btn" id="e-view" onClick={() => navigate(`/my-sales/${sale.id}`)}>View Details</button>
                                                 </div>
@@ -221,7 +221,7 @@ function MySales() {
                                                             </div>
                                                             <p className="sale-desc mb-1">by {sale.seller?.name || 'Unknown'}</p>
                                                             {sale.description && <p className="sale-desc">{sale.description}</p>}
-                                                            <button type="button" className="btn-sales-add" disabled={requested || requestingId === sale.id} onClick={() => handleRequest(sale.id)} >
+                                                            <button type="button" className="btn-sales-add" disabled={requested || requestingId === sale.id} onClick={() => handleRequest(sale.id)}>
                                                                 {requested ? 'Requested' : requestingId === sale.id ? 'Sending...' : 'Request This Photo'}
                                                             </button>
                                                         </div>

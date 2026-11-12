@@ -89,7 +89,7 @@ function PostView() {
                             <section>
                                 <div className='container' style={{ maxWidth: '1820px' }}>
                                     <div className="dashboard-card">
-                                        <div className="profile-card" >
+                                        <div className="profile-card">
                                             <div className="profile-left">
                                                 <img className="img-fluid" src={user.profile_image_url || '/placeholder.jpg'} alt="Profile" onError={(e) => e.target.src = '/placeholder.jpg'} />
                                                 <div className="profile-info">

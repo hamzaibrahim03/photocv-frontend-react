@@ -23,7 +23,7 @@ function UploadCompetitionEntries() {
     };
 
     const addEntry = () => {
-        if (entries.length >= 2) return;
+        if (entries.length> 2) return;
         setEntries((prev) => [...prev, { title: "", file: null, preview: "" }]);
     };
 

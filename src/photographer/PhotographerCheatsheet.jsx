@@ -147,12 +147,12 @@ function PhotographerCheatsheet() {
                                             <span className="input-group-text bg-white" style={{ borderColor: '#a0846c' }}><i className="fas fa-search" style={{ color: '#a0846c' }}></i></span>
                                             <input type="search" className="form-control" placeholder="Search" value={search} onChange={(e) => setSearch(e.target.value)} style={{ borderColor: '#a0846c' }} />
                                         </div>
-                                        <div className="d-flex gap-2" style={{width: '500px'}}>
+                                        <div className="d-flex gap-2" style={{ width: '500px' }}>
                                             <select className="form-select" value={category} onChange={(e) => setCategory(e.target.value)}>
                                                 <option value="">All Categories</option>
                                                 {categories.map(c => <option key={c} value={c}>{c}</option>)}
                                             </select>
-                                            <button className="btn" id="edit" style={{width: '240px', maxWidth: '240px'}} onClick={() => navigate('/cheatsheet/add')}>+ Add New Sheet</button>
+                                            <button className="btn" id="edit" style={{ width: '240px', maxWidth: '240px' }} onClick={() => navigate('/cheatsheet/add')}>+ Add New Sheet</button>
                                         </div>
                                     </div>
                                 </div>
@@ -180,7 +180,7 @@ function PhotographerCheatsheet() {
                                                                         <span><i className="fas fa-sun me-1"></i> Aperture<br /><strong>{formatRange(s.aperture_min, s.aperture_max, 'f/')}</strong></span>
                                                                     </div>
                                                                 </div>
-                                                                {s.tips?.length > 0 && (
+                                                                {s.tips?.length>0 && (
                                                                     <div className="px-2 mb-2">
                                                                         <p className="mb-1 fw-bold" style={{ fontSize: '13px', color: '#4c4036' }}>Top Tips</p>
                                                                         <ul className="mb-0" style={{ fontSize: '12px', paddingLeft: '2px', color: '#4c4036', listStyle: 'none' }}>
@@ -193,10 +193,10 @@ function PhotographerCheatsheet() {
                                                                         </ul>
                                                                     </div>
                                                                 )}
-                                                                {s.tags?.length > 0 && (
+                                                                {s.tags?.length>0 && (
                                                                     <div className="d-flex gap-2 flex-wrap mb-2 px-2">
                                                                         {s.tags.map((t, i) => (
-                                                                            <span key={i} style={{ display: 'inline-block', padding: '2px 12px', borderRadius: '12px', fontSize: '12px', backgroundColor: '#f3e2e6', color: '#cc445e' }} >
+                                                                            <span key={i} style={{ display: 'inline-block', padding: '2px 12px', borderRadius: '12px', fontSize: '12px', backgroundColor: '#f3e2e6', color: '#cc445e' }}>
                                                                                 {t}
                                                                             </span>
                                                                         ))}

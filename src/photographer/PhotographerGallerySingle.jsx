@@ -50,12 +50,12 @@ function PhotographerGallerySingle() {
 
     const prev = () => {
         if (photoIds.length === 0) return;
-        const i = positionInList >= 0 ? positionInList : 0;
+        const i = positionInList> 0 ? positionInList : 0;
         navigate(`/my-gallery/${photoIds[(i - 1 + photoIds.length) % photoIds.length]}`);
     };
     const next = () => {
         if (photoIds.length === 0) return;
-        const i = positionInList >= 0 ? positionInList : 0;
+        const i = positionInList> 0 ? positionInList : 0;
         navigate(`/my-gallery/${photoIds[(i + 1) % photoIds.length]}`);
     };
 
@@ -120,7 +120,7 @@ function PhotographerGallerySingle() {
                                                 <div className='profile-info'>
                                                     <small className="greeting">My Gallery</small>
                                                     <h2 className="name">{memberName}</h2>
-                                                    <small className="role">Image {positionInList >= 0 ? positionInList + 1 : 0} of {photoIds.length}</small>
+                                                    <small className="role">Image {positionInList> 0 ? positionInList + 1 : 0} of {photoIds.length}</small>
 
                                                 </div>
                                                 <div className="d-flex gap-2">
@@ -243,7 +243,7 @@ function PhotographerGallerySingle() {
                                     <img src={getImageUrl(currentPhoto)} alt="Lightbox" className="rounded" style={{ maxHeight: '70vh', maxWidth: '85%', objectFit: 'contain' }} />
                                     <button type="button" className="btn position-absolute end-0 text-white" onClick={next}><i className="fas fa-chevron-right fa-2x"></i></button>
                                 </div>
-                                {filmstrip.length > 1 && (
+                                {filmstrip.length>1 && (
                                     <div className="d-flex gap-2 justify-content-center p-3 flex-wrap">
                                         {filmstrip.map((p) => (
                                             <img key={p.id} src={p.image} alt="" onClick={() => navigate(`/my-gallery/${p.id}`)} style={{ width: '72px', height: '72px', objectFit: 'cover', borderRadius: '6px', cursor: 'pointer', border: String(p.id) === String(id) ? '3px solid #cc445e' : '3px solid transparent', opacity: String(p.id) === String(id) ? 1 : 0.6, }} />

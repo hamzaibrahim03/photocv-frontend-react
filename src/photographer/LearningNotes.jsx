@@ -248,7 +248,7 @@ function LearningNotes() {
                                                             <i className="fas fa-list-ol cursor-pointer p-1"></i>
                                                             <i className="fas fa-list-ul cursor-pointer p-1"></i>
                                                         </div>
-                                                        <textarea className="form-control border-0 p-3 shadow-none" rows="8" value={draftContent} onChange={(e) => setDraftContent(e.target.value)} placeholder="Start writing your note..." style={{ resize: 'none' }} ></textarea>
+                                                        <textarea className="form-control border-0 p-3 shadow-none" rows="8" value={draftContent} onChange={(e) => setDraftContent(e.target.value)} placeholder="Start writing your note..." style={{ resize: 'none' }}></textarea>
                                                     </div>
                                                     <div className="note-image my-4">
                                                         <img src={selected.reference_image || c1} alt="Note Attachment" className="img-fluid rounded w-100" style={{ maxHeight: '300px', objectFit: 'cover' }} />

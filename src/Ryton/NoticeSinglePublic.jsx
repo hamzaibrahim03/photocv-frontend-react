@@ -55,7 +55,7 @@ function NoticeSinglePublic() {
                             <div className="carousel-inner">
                                 <div className="carousel-item active">
                                     {
-                                        sinnoticeData?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                        sinnoticeData?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                             <div className="hero-section" style={{ backgroundImage: `url(${sinnoticeData?.clubSettings?.original?.data?.settings?.cover_images[3]?.image_medium_url})` }}>
                                                 <div className="hero-overlay">
                                                     <div className="events-card">
@@ -136,10 +136,10 @@ function NoticeSinglePublic() {
                                                 <div className="container" style={{ maxWidth: '1820px' }} id="right">
                                                     <div className="more-card d-flex flex-column" id="eve">
                                                         <h5 className="head">Club News</h5>
-                                                        {sinnoticeData?.clubNews?.length > 0 ? (
+                                                        {sinnoticeData?.clubNews?.length>0 ? (
                                                             <div className="event-list">
                                                                 {sinnoticeData?.clubNews?.slice(0, 3).map((news) => (
-                                                                    <div className="event-item" key={news.id} style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" key={news.id} style={{ marginBottom: '20px' }}>
                                                                         {news.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={news.featured_image_url} alt={news.title} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (
@@ -162,10 +162,10 @@ function NoticeSinglePublic() {
                                                     </div>
                                                     <div className="more-card d-flex flex-column" id="eve">
                                                         <h5 className="head">Events</h5>
-                                                        {sinnoticeData?.events?.length > 0 ? (
+                                                        {sinnoticeData?.events?.length>0 ? (
                                                             <div className="event-list">
                                                                 {sinnoticeData?.events?.map((ev) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {ev.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={ev.featured_image_url} alt={ev.title} onError={(e) => { e.target.style.display = "none"; }} />
@@ -198,10 +198,10 @@ function NoticeSinglePublic() {
                                                     </div>
                                                     <div className="more-card d-flex flex-column" id="eve">
                                                         <h5 className="head">Competitions</h5>
-                                                        {sinnoticeData?.competitions?.length > 0 ? (
+                                                        {sinnoticeData?.competitions?.length>0 ? (
                                                             <div className="event-list">
                                                                 {sinnoticeData?.competitions?.map((comp) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {comp.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.title} onError={(e) => { e.target.style.display = "none"; }} />

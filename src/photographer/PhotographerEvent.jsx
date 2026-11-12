@@ -222,7 +222,7 @@ function PhotographerEvent() {
                                                     <div className="d-flex flex-column gap-3 mb-4">
                                                         {recentComments.slice(0, 5).map(comment => (
                                                             <div className="event-list" key={comment.comment_id}>
-                                                                <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                     <div className="col-md-2">
                                                                         <div className="event-proimg fallback-probox d-flex justify-content-center align-items-center">
                                                                             <i className="fa-regular fa-user" style={{ fontSize: '24px', color: 'gray' }}></i>
@@ -250,7 +250,7 @@ function PhotographerEvent() {
                                                     {moreEvents.length === 0 && <span className="text-muted small">No other events.</span>}
                                                     {moreEvents.map((event) => (
                                                         <div className="event-list" key={event.id} onClick={() => navigate(`/my-events/${event.id}`)}>
-                                                            <div className="event-item" style={{marginBottom: '20px'}}>
+                                                            <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                 <div className="col-md-2">
                                                                     {event.featured_image ? (
                                                                         <img src={event.featured_image} alt="Com" style={{ width: '50px', height: '50px' }} />

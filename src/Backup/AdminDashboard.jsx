@@ -306,7 +306,7 @@ function AdminDashboard() {
                                                 </button>
                                             </div>
                                         </div>
-                                        <div className="latest-card d-flex flex-column" style={{width: '31%', height: '368px'}}>
+                                        <div className="latest-card d-flex flex-column" style={{ width: '31%', height: '368px' }}>
                                             <h5 className="head">Latest Members</h5>
                                             <div className="row">
                                                 {dashboardData?.latest_members?.slice(0, 6).map((latestMember) => (
@@ -334,7 +334,7 @@ function AdminDashboard() {
                                                 </button>
                                             </div>
                                         </div>
-                                        
+
                                     </div>
                                 </div>
                             </section>
@@ -348,12 +348,12 @@ function AdminDashboard() {
                                                     View All
                                                 </button>
                                             </div>
-                                            <div className="pics" style={{gridTemplateColumns:'repeat(3,1fr'}}>
-                                                {dashboardData?.clubGalleries?.original?.data.slice(0,6).map((item, index) => (
+                                            <div className="pics" style={{ gridTemplateColumns: 'repeat(3,1fr' }}>
+                                                {dashboardData?.clubGalleries?.original?.data.slice(0, 6).map((item, index) => (
                                                     <div key={item.id || index} className={`pics-items ${getPositionClass(index, dashboardData?.clubGalleries?.original?.data.length)}`}>
                                                         {item.photos && item.photos.length && (
                                                             <>
-                                                                <img src={item.photos[0].image} alt={item.photos[0].title} style={{height:'172px'}} />
+                                                                <img src={item.photos[0].image} alt={item.photos[0].title} style={{ height: '172px' }} />
                                                                 <div className={`pics-infos ${getPositionClass(index, dashboardData?.clubGalleries?.original?.data.length)}`} style={{ backgroundColor: hexToRgba('#7FA483', 0.7) }}>
                                                                     {item.gallery_name}
                                                                 </div>
@@ -374,11 +374,11 @@ function AdminDashboard() {
                                                     View All
                                                 </button>
                                             </div>
-                                            <div className="pics" style={{gridTemplateColumns:'repeat(3,1fr'}}>
-                                                {dashboardData?.member_galleries?.slice(0,6).map((item, index) => (
+                                            <div className="pics" style={{ gridTemplateColumns: 'repeat(3,1fr' }}>
+                                                {dashboardData?.member_galleries?.slice(0, 6).map((item, index) => (
                                                     <div key={item.id} className={`pics-items ${getPositionClass(index, dashboardData?.member_galleries.length)}`}>
                                                         {item?.galleries?.[0]?.photos?.[0]?.image_url && (
-                                                            <img src={item?.galleries?.[0]?.photos?.[0]?.image_url} alt={item?.galleries?.[0]?.gallery_name} />
+                                                            <img src={item?.galleries?.[0]?.photos?.[0]?.image_url} alt={item?.galleries?.[0]?.gallery_name} style={{ height: '172px' }} />
                                                         )}
                                                         <div className={`pics-infos ${getPositionClass(index, dashboardData?.member_galleries.length)}`} style={{ backgroundColor: hexToRgba('#7FA483', 0.7) }}>
                                                             <div>
@@ -423,7 +423,7 @@ function AdminDashboard() {
                                                 </button>
                                             </div>
                                         </div>
-                                        <div className="notice-card d-flex flex-column" style={{width: '31%'}}>
+                                        <div className="notice-card d-flex flex-column" style={{ width: '31%' }}>
                                             <h5 className="head">Bulletins</h5>
                                             {recentNotices.length > 0 ? (
                                                 <div className="event-list">
@@ -471,7 +471,7 @@ function AdminDashboard() {
                                                 </button>
                                             </div>
                                         </div>
-                                        <div className="news-card d-flex flex-column" style={{width: '31%'}}>
+                                        <div className="news-card d-flex flex-column" style={{ width: '31%' }}>
                                             <h5 className="head">Latest News</h5>
                                             {latestNews.length > 0 ? (
                                                 <div className="event-list">

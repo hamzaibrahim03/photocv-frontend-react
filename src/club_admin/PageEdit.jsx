@@ -392,11 +392,11 @@ function PageEdit() {
                                                                         <div className="row">
                                                                             <div className="col-md-6">
                                                                                 <label htmlFor="image"> Image to be chosen </label>
-                                                                                <input type="file" id="imageUpload" className="form-control" accept="image/*" multiple disabled={images.length >= 4} onChange={handleImageUpload} />
+                                                                                <input type="file" id="imageUpload" className="form-control" accept="image/*" multiple disabled={images.length> 4} onChange={handleImageUpload} />
                                                                             </div>
                                                                             <div className="col-md-6">
                                                                                 <label htmlFor="image"> Documents to be download </label>
-                                                                                <input type="file" id="docUpload" className="form-control" multiple disabled={documents.length >= 4} onChange={handleDocumentUpload} />
+                                                                                <input type="file" id="docUpload" className="form-control" multiple disabled={documents.length> 4} onChange={handleDocumentUpload} />
                                                                             </div>
                                                                         </div>
                                                                         <div className="divider3"></div>
@@ -493,7 +493,7 @@ function PageEdit() {
                                                                                 {isSaving ? 'Saving...' : isEditMode ? 'Update' : 'Save'}
                                                                             </button>
                                                                         </div>
-                                                                    </form >
+                                                                    </form>
                                                                 </div>
                                                             </div>
                                                         </div>
@@ -512,7 +512,7 @@ function PageEdit() {
                                                             <h5 className="head">Recent Comments on Page</h5>
                                                             {pageData?.original?.data?.flatMap((page) => page.comments || [])?.slice(0, 5)?.map((comment) => (
                                                                 <div className="event-list" key={comment.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className='col-md-2'>
                                                                             {comment.user?.profile_image_url ? (
                                                                                 <img className="img-fluid event-img" src={comment.user.profile_image_url} onError={(e) => {
@@ -541,7 +541,7 @@ function PageEdit() {
                                                             <h5 className="head">More Pages</h5>
                                                             {pageData?.original?.data?.slice(0, 5)?.map((page) => (
                                                                 <div className="event-list" key={page.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className='col-md-2'>
                                                                             {page.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={page.featured_image_url} onError={(e) => {

@@ -77,11 +77,11 @@ function NavigationRoute({ activeClubId, onClubChange }) {
             <i className="fa-solid fa-chevron-down" style={{ fontSize: "12px" }}></i>
             {clubMenuOpen && (
                 <div className={`${prefix}-club-dropdown`} onClick={(e) => e.stopPropagation()}>
-                    <button className={!activeClubId ? "active" : ""} onClick={() => { onClubChange?.(null); setClubMenuOpen(false); }} >
+                    <button className={!activeClubId ? "active" : ""} onClick={() => { onClubChange?.(null); setClubMenuOpen(false); }}>
                         All Club
                     </button>
                     {clubs.map((club) => (
-                        <button key={club.id} className={String(activeClubId) === String(club.id) ? "active" : ""} onClick={() => { onClubChange?.(club.id); setClubMenuOpen(false); }} >
+                        <button key={club.id} className={String(activeClubId) === String(club.id) ? "active" : ""} onClick={() => { onClubChange?.(club.id); setClubMenuOpen(false); }}>
                             {club.name}
                         </button>
                     ))}

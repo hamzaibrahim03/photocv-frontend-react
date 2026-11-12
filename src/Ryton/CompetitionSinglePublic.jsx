@@ -373,7 +373,7 @@ function CompetitionSinglePublic() {
                                                                                 {item.entry_image && item.entry_image.length > 0 && (
                                                                                     <div>
                                                                                         <img src={item.entry_image} alt={item.entry_image_title || 'Competition entry image'} />
-                                                                                        <div className="sco-resultpics-infos d-flex flex-row justify-content-between" style={{ backgroundColor: hexToRgba(sincompData?.clubSettings?.original?.data?.settings?.primary_color, 0.7) }} >
+                                                                                        <div className="sco-resultpics-infos d-flex flex-row justify-content-between" style={{ backgroundColor: hexToRgba(sincompData?.clubSettings?.original?.data?.settings?.primary_color, 0.7) }}>
                                                                                             <div className="d-flex flex-column">
                                                                                                 <h4 className="sco-title" style={{ color: sincompData?.clubSettings?.original?.data?.settings?.background_color }}>
                                                                                                     {(() => {
@@ -414,7 +414,7 @@ function CompetitionSinglePublic() {
                                                         {sincompData?.events?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {sincompData?.events.map((event) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         {event.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={event.featured_image_url} alt={event.name} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (

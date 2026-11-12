@@ -112,7 +112,7 @@ function SingleSeason() {
     }, [groupedResults, currentPage, itemsPerPage]);
 
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page> 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -135,9 +135,9 @@ function SingleSeason() {
 
                     <div className="content">
                         <section>
-                            <div className="container" style={{ maxWidth: "1820px", }} >
+                            <div className="container" style={{ maxWidth: "1820px", }}>
                                 <div className="dashboard-card" id="cl">
-                                    <div className="profile-card" >
+                                    <div className="profile-card">
                                         <div className="profile-left">
                                             <div className="profile-info">
                                                 <small className="greeting">
@@ -152,14 +152,14 @@ function SingleSeason() {
                                             </div>
                                         </div>
 
-                                        <div className="search-bar d-flex" style={{ alignItems: "center", gap: "10px", }} >
+                                        <div className="search-bar d-flex" style={{ alignItems: "center", gap: "10px", }}>
                                             <input type="search" className="search-input" id="dt-search-1" placeholder="Search member or image..." value={search} onChange={(e) => setSearch(e.target.value)} />
                                             <i className="fas fa-search"></i>
                                         </div>
                                     </div>
 
                                     <div className="card-section">
-                                        <div className="stat-card" style={{width: '100%'}}>
+                                        <div className="stat-card" style={{ width: '100%' }}>
                                             <small className="ca-details">
                                                 Images
                                             </small>
@@ -175,17 +175,17 @@ function SingleSeason() {
 
                         <section>
                             <div style={{ display: 'flex', justifyContent: 'right', margin: '30px' }}>
-                                <button type="button" style={{ width: "184px", height: '40px', border: "none", background: "#4C4036", color: "#fff", borderRadius: "8px", cursor: "pointer", fontSize: "16px", fontWeight: '400' }} onClick={() => navigate('/judge')} >
+                                <button type="button" style={{ width: "184px", height: '40px', border: "none", background: "#4C4036", color: "#fff", borderRadius: "8px", cursor: "pointer", fontSize: "16px", fontWeight: '400' }} onClick={() => navigate('/judge')}>
                                     Open for Judging
                                 </button>
                             </div>
                         </section>
 
                         <section>
-                            <div className="container" style={{ maxWidth: "1820px", }} >
+                            <div className="container" style={{ maxWidth: "1820px", }}>
                                 <div className="card" style={{ border: 'none', background: 'none' }}>
                                     {filteredResults.length === 0 && (
-                                        <div style={{ textAlign: "center", padding: "50px", }} >
+                                        <div style={{ textAlign: "center", padding: "50px", }}>
                                             <h3>
                                                 No competition entries found
                                             </h3>
@@ -194,22 +194,22 @@ function SingleSeason() {
                                             </p>
                                         </div>
                                     )}
-                                    {paginatedCards.length > 0 && (
-                                        <div className="entrycard" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "25px", }} >
+                                    {paginatedCards.length>0 && (
+                                        <div className="entrycard" style={{ display: "grid", gridTemplateColumns: "repeat(3, minmax(0, 1fr))", gap: "25px", }}>
                                             {paginatedCards.map((group) => {
                                                 const visibleEntries = group.entries.slice(0, 3);
                                                 const totalEntries = group.entries.length;
                                                 return (
-                                                    <div className="entercard" key={group.member_comp_id} style={{ overflow: "hidden", background: "#fff", width: '472px', height: '411px', borderRadius: '13.89px', border: '1px solid #99816B' }} >
-                                                        <div className="details" style={{ padding: "18px", }} >
-                                                            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "15px", justifyContent: 'space-between' }} >
+                                                    <div className="entercard" key={group.member_comp_id} style={{ overflow: "hidden", background: "#fff", width: '472px', height: '411px', borderRadius: '13.89px', border: '1px solid #99816B' }}>
+                                                        <div className="details" style={{ padding: "18px", }}>
+                                                            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "15px", justifyContent: 'space-between' }}>
                                                                 <img src={group.member_profile_image} alt={group.member_name || "Member"} style={{ width: "67px", height: "67px", borderRadius: "50%", objectFit: "cover", border: "1px solid #ddd", }} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
                                                                 <div style={{ flex: '1' }}>
-                                                                    <div style={{ display: "flex", alignItems: "center", gap: "8px", justifyContent: 'space-between', flexWrap: "wrap", }} >
-                                                                        <h4 style={{ margin: '0', fontSize: "18px", }} >
+                                                                    <div style={{ display: "flex", alignItems: "center", gap: "8px", justifyContent: 'space-between', flexWrap: "wrap", }}>
+                                                                        <h4 style={{ margin: '0', fontSize: "18px", }}>
                                                                             {group.member_name}
                                                                         </h4>
-                                                                        <span style={{ display: "inline-flex", alignItems: "center", width: '87px', height: '26px', borderRadius: '14.37px', border: '1.2px solid #000000', color: 'white', backgroundColor: '#4C4036', padding: '2.39px 11.49px', gap: '4.79px', fontWeight: '400', fontSize: '14.36px', lineHeight: '19.14px', letterSpacing: '0px' }} >
+                                                                        <span style={{ display: "inline-flex", alignItems: "center", width: '87px', height: '26px', borderRadius: '14.37px', border: '1.2px solid #000000', color: 'white', backgroundColor: '#4C4036', padding: '2.39px 11.49px', gap: '4.79px', fontWeight: '400', fontSize: '14.36px', lineHeight: '19.14px', letterSpacing: '0px' }}>
                                                                             {totalEntries}{" "}
                                                                             {totalEntries === 1 ? "Entry" : "Entries"}
                                                                         </span>
@@ -219,19 +219,19 @@ function SingleSeason() {
                                                                     </small>
                                                                 </div>
                                                             </div>
-                                                            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: '40px' }} >
+                                                            <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: '40px' }}>
                                                                 {visibleEntries.map((entry) => (
-                                                                    <div key={entry.entry_id} style={{ borderRadius: "8px", overflow: "hidden", }} >
+                                                                    <div key={entry.entry_id} style={{ borderRadius: "8px", overflow: "hidden", }}>
                                                                         <img src={entry.entry_image} alt={entry.entry_image_title || "Competition entry"} style={{ width: "131px", borderRadius: "8px", height: "131px", objectFit: "cover", display: "block", }} onError={(e) => { e.currentTarget.src = "/placeholder.jpg"; }} />
-                                                                        <p style={{ margin: "8px 0 0", fontSize: "14px", fontWeight: "500", }} >
+                                                                        <p style={{ margin: "8px 0 0", fontSize: "14px", fontWeight: "500", }}>
                                                                             {entry.entry_image_title}
                                                                         </p>
                                                                     </div>
                                                                 ))}
                                                             </div>
-                                                            {totalEntries > 3 && (
-                                                                <div style={{ textAlign: "center", marginTop: "18px", }} >
-                                                                    <button type="button" onClick={() => navigate(`/competitions/seasons/${id}/${group.member_comp_id}`)} style={{ width: "426px", height: '53px', border: "none", background: "#CC445E", color: "#fff", padding: "12px 147px", borderRadius: "8px", cursor: "pointer", fontSize: "19px", fontWeight: "400", }} >
+                                                            {totalEntries>3 && (
+                                                                <div style={{ textAlign: "center", marginTop: "18px", }}>
+                                                                    <button type="button" onClick={() => navigate(`/competitions/seasons/${id}/${group.member_comp_id}`)} style={{ width: "426px", height: '53px', border: "none", background: "#CC445E", color: "#fff", padding: "12px 147px", borderRadius: "8px", cursor: "pointer", fontSize: "19px", fontWeight: "400", }}>
                                                                         View All Entries
                                                                     </button>
                                                                 </div>

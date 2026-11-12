@@ -191,7 +191,7 @@ function SpeakerClubEvents() {
                                                     {ev.duration && <div className="event-meta-row"><span>Duration</span><strong>{ev.duration}</strong></div>}
                                                     {ev.types?.[0]?.name && <div className="event-meta-row"><span>Event Type</span><strong>{ev.types[0].name}</strong></div>}
                                                     <div className="speaker-event-actions" style={{ marginBottom: '10px' }}>
-                                                        <button type="button" className="btn" style={{ marginTop: '10px', width: "100%", background: "#99816b", color: "#fff", border: "none", borderRadius: '7px', padding: '10px', cursor: "pointer" }} onClick={() => navigate(`/speaker/events/${ev.id}`)} >
+                                                        <button type="button" className="btn" style={{ marginTop: '10px', width: "100%", background: "#99816b", color: "#fff", border: "none", borderRadius: '7px', padding: '10px', cursor: "pointer" }} onClick={() => navigate(`/speaker/events/${ev.id}`)}>
                                                             View Details
                                                         </button>
                                                     </div>

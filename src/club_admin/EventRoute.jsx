@@ -176,7 +176,7 @@ function EventRoute() {
         return filteredEvents.slice(start, start + rowsPerPage);
     }, [filteredEvents, currentPage, rowsPerPage]);
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page> 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -198,7 +198,7 @@ function EventRoute() {
             const now = new Date();
             return events.filter((event) => {
                 if (!event.event_date) return false;
-                return new Date(event.event_date) >= now;
+                return new Date(event.event_date)> now;
             });
         }
         return events;
@@ -356,7 +356,7 @@ function EventRoute() {
                                                                     </div>
                                                                     <div className="export-top-section">
                                                                         <label className="select-all-wrapper">
-                                                                            <input type="checkbox" checked={exportEvents.length > 0 && exportEvents.every(event => selectedEvents.includes(event.id))} onChange={toggleSelectAll} />
+                                                                            <input type="checkbox" checked={exportEvents.length>0 && exportEvents.every(event => selectedEvents.includes(event.id))} onChange={toggleSelectAll} />
                                                                             <span className="custom-checkbox"></span>
                                                                             <span>Select All</span>
                                                                         </label>
@@ -376,7 +376,7 @@ function EventRoute() {
                                                                         Events
                                                                     </div>
                                                                     <div className="export-event-list">
-                                                                        {exportEvents.length > 0 ? (
+                                                                        {exportEvents.length>0 ? (
                                                                             exportEvents.map((event) => (
                                                                                 <label key={event.id} className="export-event-row">
                                                                                     <input type="checkbox" checked={selectedEvents.includes(event.id)} onChange={() => toggleEvent(event.id)} />
@@ -406,7 +406,7 @@ function EventRoute() {
                                                                 </div>
                                                             </div>
                                                         )}
-                                                        {paginatedEvents?.length > 0 ? (
+                                                        {paginatedEvents?.length>0 ? (
                                                             <>
                                                                 {paginatedEvents?.map((event) => (
                                                                     <div key={event.id} className="custom-card mb-3">
@@ -476,7 +476,7 @@ function EventRoute() {
                                                             <h5 className="head">Recent Comments</h5>
                                                             {eventData?.original?.data?.flatMap((event) => event.comments || [])?.slice(0, 5)?.map((comment) => (
                                                                 <div className="event-list">
-                                                                    <div key={comment.id} className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div key={comment.id} className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {comment.user?.profile_image_url ? (
                                                                                 <img src={comment.user?.profile_image_url} alt="Com" style={{ width: '50px', height: '50px' }} />

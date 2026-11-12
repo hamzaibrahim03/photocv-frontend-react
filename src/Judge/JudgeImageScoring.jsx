@@ -234,7 +234,7 @@ function JudgeImageScoring() {
         <>
             <div className="judge-lightbox-overlay">
                 <div className="judge-lightbox-topbar">
-                    <button type="button" className="judge-lightbox-back" onClick={() => navigate(`/judge/competitions/${competitionId}/submissions`)} >
+                    <button type="button" className="judge-lightbox-back" onClick={() => navigate(`/judge/competitions/${competitionId}/submissions`)}>
                         <i className="fa-solid fa-chevron-left"></i> Back
                     </button>
                     <div style={{ display: "flex", gap: '16px' }}>
@@ -246,7 +246,7 @@ function JudgeImageScoring() {
                                 <i className="fa-solid fa-xmark" style={{ fontSize: '22px' }}></i>
                             </button>
                         ) : (
-                            <button type="button" className="judge-lightbox-back" onClick={() => setPanelOpen(true)} style={{ background: "#cc445e", padding: "8px 18px", borderRadius: '8px', fontSize: '14px' }} >
+                            <button type="button" className="judge-lightbox-back" onClick={() => setPanelOpen(true)} style={{ background: "#cc445e", padding: "8px 18px", borderRadius: '8px', fontSize: '14px' }}>
                                 <i className="fa-solid fa-star"></i> Score this image
                             </button>
                         )}
@@ -260,7 +260,7 @@ function JudgeImageScoring() {
                         </button>
                         <img key={entry.id} src={entry.image} alt={entry.title} onError={(e) => handleImageFallback(e, entry.imageSources)} />
                         <div className="judge-lightbox-title">{entry.title}</div>
-                        <button type="button" className="judge-lightbox-nav-btn next" onClick={goNext} disabled={currentIndex < 0 || currentIndex >= entries.length - 1} >
+                        <button type="button" className="judge-lightbox-nav-btn next" onClick={goNext} disabled={currentIndex < 0 || currentIndex >= entries.length - 1}>
                             ›
                         </button>
 
@@ -269,7 +269,7 @@ function JudgeImageScoring() {
                                 {entries.map((thumb) => {
                                     const isActive = String(thumb.id) === String(entry.id);
                                     return (
-                                        <button key={thumb.id} type="button" className={isActive ? "active" : ""} ref={isActive ? activeThumbRef : null} onClick={() => goToEntry(thumb.id)} >
+                                        <button key={thumb.id} type="button" className={isActive ? "active" : ""} ref={isActive ? activeThumbRef : null} onClick={() => goToEntry(thumb.id)}>
                                             <img src={thumb.thumb} alt={thumb.title} onError={(e) => handleImageFallback(e, thumb.thumbSources)} />
                                         </button>
                                     );
@@ -326,7 +326,7 @@ function JudgeImageScoring() {
                                     <i className="fa-regular fa-floppy-disk"></i>
                                     {saving ? "Saving..." : saved ? "Saved!" : "Save Score"}
                                 </button>
-                                <button type="button" className={`bookmark-toggle${entry.bookmarked ? " active" : ""}`} onClick={handleBookmarkToggle} title="Bookmark" >
+                                <button type="button" className={`bookmark-toggle${entry.bookmarked ? " active" : ""}`} onClick={handleBookmarkToggle} title="Bookmark">
                                     <i className={entry.bookmarked ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark"}></i>
                                 </button>
                             </div>

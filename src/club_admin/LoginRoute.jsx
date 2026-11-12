@@ -80,7 +80,7 @@ function LoginRoute() {
                                         <label htmlFor="lp-password">Password</label>
                                         <div className="lp-input-wrap">
                                             <input id="lp-password" type={showPassword ? "text" : "password"} value={password} onChange={(e) => setPassword(e.target.value)} placeholder="Enter your password" autoComplete="current-password" required />
-                                            <button type="button" className="lp-toggle-visibility" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((visible) => !visible)} >
+                                            <button type="button" className="lp-toggle-visibility" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((visible) => !visible)}>
                                                 <i className={`fa-solid ${showPassword ? "fa-eye-slash" : "fa-eye"}`} aria-hidden="true"></i>
                                             </button>
                                         </div>

@@ -138,7 +138,7 @@ function PhotographerGearList() {
                                             { id: 'lenses', label: <><i className="fas fa-circle-notch me-2"></i>Lens</> },
                                             { id: 'accessories', label: <><i className="fas fa-toolbox me-2"></i>Accessories</> },
                                         ].map(tab => (
-                                            <button key={tab.id} className="btn" style={activeKind === tab.id ? { backgroundColor: '#3a2e26', color: '#fff', border: '1px solid #3a2e26' } : { border: '1px solid #99816b', color: '#99816b' }} onClick={() => { setActiveKind(tab.id); setPage(1); }} >
+                                            <button key={tab.id} className="btn" style={activeKind === tab.id ? { backgroundColor: '#3a2e26', color: '#fff', border: '1px solid #3a2e26' } : { border: '1px solid #99816b', color: '#99816b' }} onClick={() => { setActiveKind(tab.id); setPage(1); }}>
                                                 {tab.label}
                                             </button>
                                         ))}

@@ -222,7 +222,7 @@ const MembersRequest = () => {
                                                                         <a href={member.facebook || '#'} target="_blank" rel="noreferrer" className="d-flex align-items-center justify-content-center rounded-circle" style={{ backgroundColor: '#99816b', color: 'white', width: '40px', height: '40px' }}>
                                                                             <i className="fab fa-facebook-f"></i>
                                                                         </a>
-                                                                        <a href={member.instagram || '#'} target="_blank" rel="noreferrer" className="d-flex align-items-center justify-content-center rounded-circle" style={{ backgroundColor: '#cc445e', color: 'white', width: '40px', height: '40px' }} >
+                                                                        <a href={member.instagram || '#'} target="_blank" rel="noreferrer" className="d-flex align-items-center justify-content-center rounded-circle" style={{ backgroundColor: '#cc445e', color: 'white', width: '40px', height: '40px' }}>
                                                                             <i className="fab fa-instagram"></i>
                                                                         </a>
                                                                         <a href={member.twitter || '#'} target="_blank" rel="noreferrer" className="d-flex align-items-center justify-content-center rounded-circle" style={{ backgroundColor: '#99816b', color: 'white', width: '40px', height: '40px' }}>

@@ -41,11 +41,11 @@ function Step5AccountSignup({ formData, updateFormData, onPrevious, onSubmit, su
     };
     return (
         <div className="sp-form">
-                <div className="sp-field">
-                    <label htmlFor="username">Username</label>
-                    <input id="username" type="text" className="sp-input" value={username} onChange={(e) => updateFormData({ username: e.target.value })} />
-                </div>
-                
+            <div className="sp-field">
+                <label htmlFor="username">Username</label>
+                <input id="username" type="text" className="sp-input" value={username} onChange={(e) => updateFormData({ username: e.target.value })} />
+            </div>
+
             <div className="sp-row">
                 <div className="sp-field">
                     <label htmlFor="password">Password</label>
@@ -97,7 +97,7 @@ function Step5AccountSignup({ formData, updateFormData, onPrevious, onSubmit, su
             </div>
             <div className="sp-actions">
                 <button className="btn" id="e-view" type="button" onClick={onPrevious}>Previous</button>
-                <button className="btn" id="edit" style={{width: '160px', maxWidth: '160px'}} type="button" disabled={submitting || !username  || !password || !confirmPassword || password !== confirmPassword} onClick={handleContinue} >
+                <button className="btn" id="edit" style={{ width: '160px', maxWidth: '160px' }} type="button" disabled={submitting || !username || !password || !confirmPassword || password !== confirmPassword} onClick={handleContinue}>
                     {submitting && <span className="sp-spinner"></span>}
                     {submitting ? 'Launching...' : 'Launch Club'}
                 </button>

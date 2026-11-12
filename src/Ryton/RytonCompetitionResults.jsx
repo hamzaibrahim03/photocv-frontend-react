@@ -22,12 +22,12 @@ function RytonCompetitionResults() {
         }
     }, [])
     useEffect(() => {
-        if (filters.length > 0 && !activeFilter) {
+        if (filters.length>0 && !activeFilter) {
             setActiveFilter(filters[0].name);
         }
     }, [filters]);
     useEffect(() => {
-        if (search.length >= 3) {
+        if (search.length> 3) {
             fetchSearchedComps(search);
         } else {
             setCompsList(
@@ -59,7 +59,7 @@ function RytonCompetitionResults() {
     const lastSearchedRef = useRef("");
     const fetchSearchedComps = useCallback(
         debounce(async (query) => {
-            if (query.length >= 3 && query !== lastSearchedRef.current) {
+            if (query.length> 3 && query !== lastSearchedRef.current) {
                 lastSearchedRef.current = query;
                 try {
                     const response = await apiClient.get("/club/public/competition-results", {
@@ -189,7 +189,7 @@ function RytonCompetitionResults() {
                             <div className="carousel-inner">
                                 <div className="carousel-item active">
                                     {
-                                        compData?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                        compData?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                             <div className="hero-section" style={{ backgroundImage: `url(${compData?.clubSettings?.original?.data?.settings?.cover_images[0]?.image_medium_url})` }}>
                                                 <div className="hero-overlay">
                                                     {
@@ -228,7 +228,7 @@ function RytonCompetitionResults() {
                                 </div>
                                 <div className="carousel-item">
                                     {
-                                        compData?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                        compData?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                             <div className="hero-section" style={{ backgroundImage: `url(${compData?.clubSettings?.original?.data?.settings?.cover_images[1]?.image_medium_url})` }}>
                                                 <div className="hero-overlay" style={{ alignItems: 'center', justifyContent: 'center', display: 'flex' }}>
                                                     <div className="card-section" style={{ width: '100%' }}>
@@ -359,7 +359,7 @@ function RytonCompetitionResults() {
                                         <div className="upcoming-sections" style={{ display: 'flex', flexDirection: 'row' }}>
                                             <div className="event-card d-flex flex-column" style={{ backgroundColor: compData?.clubSettings?.original?.data?.settings?.secondary_color, padding: '20px' }}>
                                                 <h5 className="head" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Upcoming Events</h5>
-                                                {compData?.upcomingEvents?.length > 0 ? (
+                                                {compData?.upcomingEvents?.length>0 ? (
                                                     <>
                                                         {compData.upcomingEvents.slice(0, 3).map((event) => (
                                                             <div className="event-list">
@@ -403,7 +403,7 @@ function RytonCompetitionResults() {
                                             </div>
                                             <div className="competition-card d-flex flex-column" style={{ backgroundColor: compData?.clubSettings?.original?.data?.settings?.secondary_color }}>
                                                 <h5 className="head" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Upcoming Competitions</h5>
-                                                {compData?.upcomingCompetitions?.length > 0 ? (
+                                                {compData?.upcomingCompetitions?.length>0 ? (
                                                     <>
                                                         {compData.upcomingCompetitions.slice(0, 3).map((competition) => (
                                                             <div key={competition.id} className="event-list">

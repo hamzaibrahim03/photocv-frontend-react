@@ -107,7 +107,7 @@ function PhotoLibrary() {
                                 <div className="container" style={{ maxWidth: "1820px" }}>
                                     <div className="row">
                                         <div className="col-md-8">
-                                            {filteredItems.length > 0 ? (
+                                            {filteredItems.length> 0 ? (
                                                 filteredItems.map((item, index) => (
                                                     <PhotoSavedLibraryCard key={`${item.category}-${item.id}`} item={item} index={index} onRemove={removeItem} />
                                                 ))
@@ -138,11 +138,11 @@ function PhotoLibrary() {
                                 </div>
                             </section>
                             <footer className="site-footer">
-                            <div className="footer-content">
-                                <p className="memtext" id="fcopy">Copyright &copy; 2025 – rytonlocal </p>
-                                <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank">cameraclub.website</a></p>
-                            </div>
-                        </footer>
+                                <div className="footer-content">
+                                    <p className="memtext" id="fcopy">Copyright &copy; 2025 – rytonlocal </p>
+                                    <p className="memtext">Powered by <a href="https://cameraclub.website" target="_blank">cameraclub.website</a></p>
+                                </div>
+                            </footer>
                         </div>
                     </>
                 )}

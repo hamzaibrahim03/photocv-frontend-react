@@ -37,9 +37,9 @@ function Step4ContentSignup({ formData, updateFormData, onPrevious, onNext, onSk
                 <label>Website Sections</label>
                 <div className="sp-tile-grid">
                     {sections.map((section) => (
-                        <label key={section} className={`sp-tile ${formData.website_sections === section ? 'active' : ''}`}  style={{ padding: '11px 22px'}} >
-                            <input type="checkbox" name="website_sections" checked={formData.website_sections === section} onChange={() => updateFormData({ website_sections: section })} style={{width: '20px', height: '20px'}}/>
-                            <span style={{fontSize: '20px'}}>{section}</span>
+                        <label key={section} className={`sp-tile ${formData.website_sections === section ? 'active' : ''}`} style={{ padding: '11px 22px' }}>
+                            <input type="checkbox" name="website_sections" checked={formData.website_sections === section} onChange={() => updateFormData({ website_sections: section })} style={{ width: '20px', height: '20px' }} />
+                            <span style={{ fontSize: '20px' }}>{section}</span>
                         </label>
                     ))}
                 </div>

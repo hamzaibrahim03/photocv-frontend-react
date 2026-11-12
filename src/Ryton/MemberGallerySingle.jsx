@@ -148,7 +148,7 @@ function RytonMemberGallerySingle() {
                             <div className="carousel-inner">
                                 <div className="carousel-item active">
                                     {
-                                        membergallerydata?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                        membergallerydata?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                             <div className="hero-section" style={{ backgroundImage: `url(${membergallerydata?.clubSettings?.original?.data?.settings?.cover_images[0]?.image_medium_url})` }}>
                                                 <div className="hero-overlay">
                                                     {

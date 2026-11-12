@@ -15,9 +15,9 @@ const components = [
     Step4ContentSignup,
     Step5AccountSignup
 ];
-const steps = [ 'General Settings', 'Appearance & Branding', 'Membership Settings', 'Content Management', 'Account Setup' ];
-const titles = [ "Let's Start!", "Let's Design!", "Let's manage memberships!", "Let's manage club website!", "You're almost there!" ];
-const subtitles = [ 'We just need a few basic details of the club.', 'Customize your branding and colors.', 'Set up how people can join your club.', 'Add photo albums, posts, and galleries.', 'Finish up by setting admin credentials.' ];
+const steps = ['General Settings', 'Appearance & Branding', 'Membership Settings', 'Content Management', 'Account Setup'];
+const titles = ["Let's Start!", "Let's Design!", "Let's manage memberships!", "Let's manage club website!", "You're almost there!"];
+const subtitles = ['We just need a few basic details of the club.', 'Customize your branding and colors.', 'Set up how people can join your club.', 'Add photo albums, posts, and galleries.', 'Finish up by setting admin credentials.'];
 
 const INITIAL_FORM_DATA = {
     club_name: '',
@@ -46,7 +46,7 @@ function ClubSignup() {
     const [submitError, setSubmitError] = useState('');
     const updateFormData = (fields) => { setFormData((prev) => ({ ...prev, ...fields })); };
     const selectStep = (index) => {
-        if (index >= 0 && index < steps.length && index <= currentStep) {
+        if (index>= 0 && index < steps.length && index <= currentStep) {
             setCurrentStep(index);
         }
     };
@@ -96,18 +96,18 @@ function ClubSignup() {
     return (
         <div className="sp-page">
             <div className="sp-form-side">
-                <div className="sp-card" style={{maxWidth: '1000%'}}>
-                    <img src={club} alt=""/>
+                <div className="sp-card" style={{ maxWidth: '1000%' }}>
+                    <img src={club} alt="" />
 
-                    <div className="sp-step-header" key={`header-${currentStep}`} style={{justifyContent: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                    <div className="sp-step-header" key={`header-${currentStep}`} style={{ justifyContent: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
                         <h2 className="sp-title">{titles[currentStep]}</h2>
                         <p className="sp-subtitle">{subtitles[currentStep]}</p>
                     </div>
-                    
+
                     <div className="sp-stepper">
                         {steps.map((step, index) => (
                             <div key={index} className="sp-step-wrap">
-                                <button type="button" className={`sp-step ${index === currentStep ? 'active' : ''} ${index < currentStep ? 'completed' : ''}`} onClick={() => selectStep(index)} disabled={index > currentStep} >
+                                <button type="button" className={`sp-step ${index === currentStep ? 'active' : ''} ${index < currentStep ? 'completed' : ''}`} onClick={() => selectStep(index)} disabled={index> currentStep}>
                                     <span className="sp-step-circle">
                                         {index < currentStep ? <i className="fa-solid fa-check sp-check"></i> : index + 1}
                                     </span>
@@ -120,7 +120,7 @@ function ClubSignup() {
                         ))}
                     </div>
 
-                    
+
 
                     {submitError && <div className="sp-error">{submitError}</div>}
 

@@ -176,7 +176,7 @@ function ChangePassword() {
                                                 <label htmlFor="new-password">New Password</label>
                                                 <div className="lp-input-wrap">
                                                     <input id="new-password" type={showNewPassword ? "text" : "password"} value={newPassword} onChange={(e) => setNewPassword(e.target.value)} placeholder="Enter new password" minLength={8} required />
-                                                    <button type="button" className="lp-toggle-visibility" aria-label={showNewPassword ? "Hide password" : "Show password"} onClick={() => setShowNewPassword((v) => !v)} >
+                                                    <button type="button" className="lp-toggle-visibility" aria-label={showNewPassword ? "Hide password" : "Show password"} onClick={() => setShowNewPassword((v) => !v)}>
                                                         <i className={`fa-solid ${showNewPassword ? "fa-eye-slash" : "fa-eye"}`} aria-hidden="true"></i>
                                                     </button>
                                                 </div>
@@ -185,7 +185,7 @@ function ChangePassword() {
                                                 <label htmlFor="confirm-password">Confirm Password</label>
                                                 <div className="lp-input-wrap">
                                                     <input id="confirm-password" type={showConfirmPassword ? "text" : "password"} value={confirmPassword} onChange={(e) => setConfirmPassword(e.target.value)} placeholder="Confirm new password" minLength={8} required />
-                                                    <button type="button" className="lp-toggle-visibility" aria-label={showConfirmPassword ? "Hide password" : "Show password"} onClick={() => setShowConfirmPassword((v) => !v)} >
+                                                    <button type="button" className="lp-toggle-visibility" aria-label={showConfirmPassword ? "Hide password" : "Show password"} onClick={() => setShowConfirmPassword((v) => !v)}>
                                                         <i className={`fa-solid ${showConfirmPassword ? "fa-eye-slash" : "fa-eye"}`} aria-hidden="true"></i>
                                                     </button>
                                                 </div>

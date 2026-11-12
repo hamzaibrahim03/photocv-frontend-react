@@ -144,12 +144,12 @@ function MemberSingleRequest() {
                     <HeaderRoute title="Members" />
                     <div className="content">
                         <section>
-                            <div className="container" style={{ maxWidth: '1820px' }} >
-                                <div className="dashboard-card" >
-                                    <div className="profile-card" >
+                            <div className="container" style={{ maxWidth: '1820px' }}>
+                                <div className="dashboard-card">
+                                    <div className="profile-card">
                                         <div className="profile-left">
                                             <div className="profile-info">
-                                                <h2 className="name" >
+                                                <h2 className="name">
                                                     Member Request
                                                 </h2>
                                             </div>
@@ -161,12 +161,12 @@ function MemberSingleRequest() {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className="card-section" >
-                                        <div className="stat-card" >
-                                            <small className="ca-details" >
+                                    <div className="card-section">
+                                        <div className="stat-card">
+                                            <small className="ca-details">
                                                 Total Members Requests
                                             </small>
-                                            <h3 className="number" >
+                                            <h3 className="number">
                                                 {memberRequestData?.original?.data?.length ?? 0}
                                             </h3>
                                         </div>
@@ -175,14 +175,14 @@ function MemberSingleRequest() {
                             </div>
                         </section>
                         <section>
-                            <div className="container" style={{ maxWidth: '1820px' }} >
+                            <div className="container" style={{ maxWidth: '1820px' }}>
                                 <div className="card p-4">
                                     {!member ? (
                                         <div className="text-center text-muted py-5">
                                             <h5>
                                                 Member request not found.
                                             </h5>
-                                            <button type="button" className="btn mt-3 text-white" style={{ backgroundColor: '#4c4036' }} onClick={() => navigate('/members/request')} >
+                                            <button type="button" className="btn mt-3 text-white" style={{ backgroundColor: '#4c4036' }} onClick={() => navigate('/members/request')}>
                                                 Back to Requests
                                             </button>
                                         </div>
@@ -192,25 +192,25 @@ function MemberSingleRequest() {
                                                 {member.profile_image_url ? (
                                                     <img src={member.profile_image_url} className="profile-pic rounded-circle d-block object-fit-cover mx-auto" style={{ marginTop: '30px', width: '192px', height: '192px' }} alt="Profile" onError={(e) => { e.target.src = '/placeholder.jpg'; }} />
                                                 ) : (
-                                                    <div className="fallback-box rounded-circle d-flex justify-content-center align-items-center bg-light mx-auto" style={{ marginTop: '30px', width: '192px', height: '192px', boxShadow: '0 0 10px rgba(0,0,0,0.1)' }} >
-                                                        <i className="fa-regular fa-user text-secondary" style={{ fontSize: '48px' }} ></i>
+                                                    <div className="fallback-box rounded-circle d-flex justify-content-center align-items-center bg-light mx-auto" style={{ marginTop: '30px', width: '192px', height: '192px', boxShadow: '0 0 10px rgba(0,0,0,0.1)' }}>
+                                                        <i className="fa-regular fa-user text-secondary" style={{ fontSize: '48px' }}></i>
                                                     </div>
                                                 )}
-                                                <div className="social-media-icons d-flex justify-content-center gap-2 mt-n4 position-relative" style={{ top: '-5px' }} >
-                                                    <a href={member.facebook || '#'} target="_blank" rel="noreferrer" className="d-flex align-items-center justify-content-center rounded-circle" style={{ backgroundColor: '#99816b', color: 'white', width: '34px', height: '34px' }} >
+                                                <div className="social-media-icons d-flex justify-content-center gap-2 mt-n4 position-relative" style={{ top: '-5px' }}>
+                                                    <a href={member.facebook || '#'} target="_blank" rel="noreferrer" className="d-flex align-items-center justify-content-center rounded-circle" style={{ backgroundColor: '#99816b', color: 'white', width: '34px', height: '34px' }}>
                                                         <i className="fab fa-facebook-f"></i>
                                                     </a>
-                                                    <a href={member.instagram || '#'} target="_blank" rel="noreferrer" className="d-flex align-items-center justify-content-center rounded-circle" style={{ backgroundColor: '#cc445e', color: 'white', width: '34px', height: '34px' }} >
+                                                    <a href={member.instagram || '#'} target="_blank" rel="noreferrer" className="d-flex align-items-center justify-content-center rounded-circle" style={{ backgroundColor: '#cc445e', color: 'white', width: '34px', height: '34px' }}>
                                                         <i className="fab fa-instagram"></i>
                                                     </a>
-                                                    <a href={member.twitter || '#'} target="_blank" rel="noreferrer" className="d-flex align-items-center justify-content-center rounded-circle" style={{ backgroundColor: '#99816b', color: 'white', width: '34px', height: '34px' }} >
+                                                    <a href={member.twitter || '#'} target="_blank" rel="noreferrer" className="d-flex align-items-center justify-content-center rounded-circle" style={{ backgroundColor: '#99816b', color: 'white', width: '34px', height: '34px' }}>
                                                         <i className="fab fa-twitter"></i>
                                                     </a>
                                                 </div>
-                                                <h3 style={{ fontFamily: 'Inter', fontSize: '24px', marginBottom: '10px' }} >
+                                                <h3 style={{ fontFamily: 'Inter', fontSize: '24px', marginBottom: '10px' }}>
                                                     {`${member.first_name || ''} ${member.last_name || ''}`.trim() || 'Full Name'}
                                                 </h3>
-                                                <small className="role" style={{ fontFamily: 'Inter', fontWeight: '400', fontSize: '14px' }} >
+                                                <small className="role" style={{ fontFamily: 'Inter', fontWeight: '400', fontSize: '14px' }}>
                                                     {member.title || 'Title'}
                                                 </small>
                                             </div>
@@ -247,17 +247,17 @@ function MemberSingleRequest() {
                                 </div>
                                 {member && (
                                     <div className="d-flex gap-3 mt-4">
-                                        <button type="button" className="btn" id="edit" onClick={handleAccept} disabled={isProcessing} >
+                                        <button type="button" className="btn" id="edit" onClick={handleAccept} disabled={isProcessing}>
                                             {isProcessing ? (
                                                 <>
-                                                    <span className="spinner-border spinner-border-sm me-2" role="status" ></span>
+                                                    <span className="spinner-border spinner-border-sm me-2" role="status"></span>
                                                     Processing...
                                                 </>
                                             ) : (
                                                 'Accept'
                                             )}
                                         </button>
-                                        <button type="button" className="btn" id="e-view" onClick={handleReject} disabled={isProcessing} >
+                                        <button type="button" className="btn" id="e-view" onClick={handleReject} disabled={isProcessing}>
                                             Reject
                                         </button>
                                     </div>

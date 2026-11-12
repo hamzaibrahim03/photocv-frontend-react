@@ -171,7 +171,7 @@ function SecretaryCompetitionsList() {
                                                 <div className="secretary-export-menu">
                                                     <div style={{ display: "flex", gap: '10px', marginBottom: '18px' }}>
                                                         {["all", "upcoming", "completed"].map((f) => (
-                                                            <button key={f} type="button" className="btn" style={{ textTransform: "capitalize", background: exportFilter === f ? "#4c4036" : "#fff", color: exportFilter === f ? "#fff" : "#4c4036", border: "1px solid #99816b", borderRadius: '7px', padding: "7px 16px" }} onClick={() => setExportFilter(f)} >
+                                                            <button key={f} type="button" className="btn" style={{ textTransform: "capitalize", background: exportFilter === f ? "#4c4036" : "#fff", color: exportFilter === f ? "#fff" : "#4c4036", border: "1px solid #99816b", borderRadius: '7px', padding: "7px 16px" }} onClick={() => setExportFilter(f)}>
                                                                 {f}
                                                             </button>
                                                         ))}

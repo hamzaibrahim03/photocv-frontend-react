@@ -342,7 +342,7 @@ function PhotographerCompSingle() {
                                                                     <div className="d-flex gap-3 flex-wrap mb-3">
                                                                         {stagedImages.map((s) => (
                                                                             <div key={s.previewUrl} className="position-relative" style={{ width: '160px' }}>
-                                                                                <button type="button" className="btn btn-danger rounded-circle position-absolute" style={{ top: '-8px', right: '-8px', width: '24px', height: '24px', padding: '0', lineHeight: '1' }} onClick={() => handleRemoveStaged(s.previewUrl)} >
+                                                                                <button type="button" className="btn btn-danger rounded-circle position-absolute" style={{ top: '-8px', right: '-8px', width: '24px', height: '24px', padding: '0', lineHeight: '1' }} onClick={() => handleRemoveStaged(s.previewUrl)}>
                                                                                     &times;
                                                                                 </button>
                                                                                 <img src={s.previewUrl} alt="Preview" style={{ width: '160px', height: '120px', objectFit: 'cover', borderRadius: '6px' }} />

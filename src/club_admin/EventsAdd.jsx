@@ -498,7 +498,7 @@ function EventsAdd() {
                                                             <div className="row g-2">
                                                                 {availableKeywords.map((keyword, index) => (
                                                                     <div className="col-md-3" key={`${keyword}-${index}`}>
-                                                                        <label className="w-100 border rounded p-2 d-flex align-items-center" style={{ cursor: "pointer", minHeight: "42px" }} >
+                                                                        <label className="w-100 border rounded p-2 d-flex align-items-center" style={{ cursor: "pointer", minHeight: "42px" }}>
                                                                             <input type="checkbox" className="form-check-input me-2" checked={selectedTags.includes(keyword)} onChange={() => { setSelectedTags(prev => { if (prev.includes(keyword)) { return prev.filter(tag => tag !== keyword); } return [...prev, keyword]; }); }} />
                                                                             {keyword}
                                                                         </label>
@@ -611,7 +611,7 @@ function EventsAdd() {
                                                         {images.length > 0 && (
                                                             <div className="d-flex flex-wrap gap-3 mb-4">
                                                                 {images.map((img, index) => (
-                                                                    <div key={index} className="position-relative border p-1 rounded" style={{ width: "150px" }} >
+                                                                    <div key={index} className="position-relative border p-1 rounded" style={{ width: "150px" }}>
                                                                         <button type="button" className="btn-close position-absolute top-0 end-0 m-1 bg-white" onClick={() => removeImage(index)} />
                                                                         <img src={img.preview} className="img-fluid w-100 object-fit-cover" style={{ height: "100px" }} alt="upload" />
                                                                         <textarea className="form-control form-control-sm mt-1" rows="2" placeholder="Caption..." value={img.caption} onChange={(e) => { setImages(prev => prev.map((item, i) => i === index ? { ...item, caption: e.target.value } : item)); }} />
@@ -658,7 +658,7 @@ function EventsAdd() {
                                                             {eventExtra.recent_comments?.slice(0, 5)?.map((event) =>
                                                                 event.comments?.map((comment) => (
                                                                     <div className="event-list" key={comment.id}>
-                                                                        <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                        <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                             <div className="col-md-2">
                                                                                 {comment.user?.profile_image_url ? (
                                                                                     <img src={comment.user.profile_image_url} alt="Commenter" style={{ width: '50px', height: '50px', objectFit: 'cover' }} />
@@ -687,7 +687,7 @@ function EventsAdd() {
                                                             <h5 className="head">More Events</h5>
                                                             {eventExtra.random_events?.map((event) => (
                                                                 <div className="event-list">
-                                                                    <div key={event.id} className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div key={event.id} className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {event.featured_image_url ? (
                                                                                 <img src={event.featured_image_url} alt="Com" style={{ width: '50px', height: '50px' }} />

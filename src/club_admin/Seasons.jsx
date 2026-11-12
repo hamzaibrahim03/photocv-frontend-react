@@ -93,7 +93,7 @@ function Seasons() {
     }, [paginatedCards]);
 
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page> 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -139,7 +139,7 @@ function Seasons() {
 
                                         </div>
                                         <div className="card-section">
-                                            <div className="stat-card" style={{width: '100%'}}>
+                                            <div className="stat-card" style={{ width: '100%' }}>
                                                 <small className="ca-details">Competitions</small>
                                                 <h3 className="number">{competitionCount}</h3>
                                             </div>
@@ -149,10 +149,10 @@ function Seasons() {
                             </section>
 
                             <section>
-                                <div className="container" style={{ maxWidth: "1820px" }} >
-                                    {chunkedCards.length > 0 ? (
+                                <div className="container" style={{ maxWidth: "1820px" }}>
+                                    {chunkedCards.length>0 ? (
                                         chunkedCards.map((row, rowIndex) => (
-                                            <div key={rowIndex} className="row-wrapper d-flex mb-4" >
+                                            <div key={rowIndex} className="row-wrapper d-flex mb-4">
                                                 <div className="photographers d-flex flex-wrap mt-2">
                                                     {row.map((result) => {
                                                         const member = result?.member;
@@ -166,7 +166,7 @@ function Seasons() {
                                                                     {result?.featured_image_url ? (
                                                                         <img src={result.featured_image_url} className="profile-pic rounded-circle d-block object-fit-cover mx-auto" style={{ marginTop: "20px", width: "192px", height: "192px", }} alt={memberName || "Profile"} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/placeholder.jpg"; }} />
                                                                     ) : (
-                                                                        <div className="fallback-box rounded-circle d-flex justify-content-center align-items-center bg-light mx-auto" style={{ width: "192px", height: "192px", boxShadow: "0 0 10px rgba(0,0,0,0.1)", }} >
+                                                                        <div className="fallback-box rounded-circle d-flex justify-content-center align-items-center bg-light mx-auto" style={{ width: "192px", height: "192px", boxShadow: "0 0 10px rgba(0,0,0,0.1)", }}>
                                                                             <i className="fa-regular fa-user text-secondary" style={{ fontSize: "48px", }} />
                                                                         </div>
                                                                     )}
@@ -182,10 +182,10 @@ function Seasons() {
                                                                     <div className="icon d-flex align-items-center gap-2"><span style={{ fontFamily: 'Inter', fontWeight: '400', fontStyle: 'Regular', fontSize: '14px', lineHeight: '100%', letterSpacing: '0%', textAlign: 'right', }}>{entries.length}</span><img src={Ima} alt="icon" style={{ width: '20px', height: '20px', borderRadius: '0px' }} /></div>
                                                                 </div>
                                                                 <div className="gallery-preview d-flex">
-                                                                    {entries.length > 0 ? (entries.slice(0, 2).map((entry) => {
+                                                                    {entries.length>0 ? (entries.slice(0, 2).map((entry) => {
                                                                         const medal = getMedalIcon(entry?.position);
                                                                         return (
-                                                                            <div key={entry.id} className="pic-item position-relative" >
+                                                                            <div key={entry.id} className="pic-item position-relative">
                                                                                 {entry?.entry_image_url ? (
                                                                                     <div style={{ position: "relative" }}>
                                                                                         <img src={entry.entry_image_url} alt={entry.entry_image_title || "Competition entry"} style={{ width: "170px", height: "123px", objectFit: "cover", display: "block", marginTop: '0px', marginBottom: '0px', borderRadius: '0px' }} onError={(e) => { e.currentTarget.onerror = null; e.currentTarget.src = "/placeholder.jpg"; }} />
@@ -197,7 +197,7 @@ function Seasons() {
                                                                                         )}
                                                                                     </div>
                                                                                 ) : (
-                                                                                    <div className="d-flex justify-content-center align-items-center bg-light text-muted" style={{ height: "180px" }} >
+                                                                                    <div className="d-flex justify-content-center align-items-center bg-light text-muted" style={{ height: "180px" }}>
                                                                                         No image
                                                                                     </div>
                                                                                 )}

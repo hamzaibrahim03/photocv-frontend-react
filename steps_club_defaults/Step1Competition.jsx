@@ -415,7 +415,7 @@ function Step1Competition() {
                                         <div className="row mb-3">
                                             <div className="col-md-6">
                                                 <label className="form-label text-muted">Voting Method</label>
-                                                <select name="voting_method_id" value={formData.voting_method_id} className="form-control form-select" onChange={handleChange} >
+                                                <select name="voting_method_id" value={formData.voting_method_id} className="form-control form-select" onChange={handleChange}>
                                                     <option value="" disabled>Select Voting Method</option>
                                                     {catalogs.votingMethods.map((item) => (
                                                         <option key={item.id} value={item.id}>{item.name}</option>
@@ -620,7 +620,7 @@ function Step1Competition() {
                                                         <p className="text-muted mb-0">No recent submissions.</p>
                                                     )}
                                                     {competitionExtra?.recent_submissions?.map((sub, index) => (
-                                                        <div className="event-item" style={{marginBottom: '20px'}} key={sub.id ?? index}>
+                                                        <div className="event-item" style={{ marginBottom: '20px' }} key={sub.id ?? index}>
                                                             {sub.entry_image ? (
                                                                 <img className="img-fluid event-img" src={sub.entry_image} alt="Event" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                                                             ) : (
@@ -657,7 +657,7 @@ function Step1Competition() {
                                                         <p className="text-muted mb-0">No competitions yet.</p>
                                                     )}
                                                     {competitionExtra?.random_competitions?.map((comp) => (
-                                                        <div className="event-item" style={{marginBottom: '20px'}} key={comp.id}>
+                                                        <div className="event-item" style={{ marginBottom: '20px' }} key={comp.id}>
                                                             {comp.featured_thumb_url ? (
                                                                 <img className="img-fluid event-img" src={comp.featured_thumb_url} alt="Comp" onError={(e) => { e.currentTarget.style.display = 'none'; }} />
                                                             ) : (

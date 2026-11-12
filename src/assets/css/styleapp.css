@@ -1,13 +1,3 @@
-/* ============================================================
-   app.css - merged from 14 of this app's 16 CSS files.
-   src/ClubPublic/assets/css/clubpublicstyle.css and src/index.css
-   are intentionally excluded: neither is imported anywhere in the
-   current app, so merging them here would make previously-inert
-   rules go live app-wide. Left on disk, unreferenced, unchanged.
-   ============================================================ */
-
-/* ---- from src/Admin/assets/css/adminastyle.css ---- */
-/* The switch - the box around the slider */
 .switch {
   position: relative;
   display: inline-block;
@@ -16,14 +6,12 @@
   border-radius: 20px;
 }
 
-/* Hide default HTML checkbox */
 .switch input {
   opacity: 0;
   width: 0;
   height: 0;
 }
 
-/* The slider */
 .slider {
   position: absolute;
   cursor: pointer;
@@ -64,7 +52,6 @@ input:checked + .slider:before {
   transform: translateX(26px);
 }
 
-/* Rounded sliders */
 .slider.round {
   border-radius: 34px;
 }
@@ -594,7 +581,6 @@ input:checked + .slider:before {
   cursor: pointer;
 }
 
-/* ---- from src/Judge/assets/css/judgestyle.css ---- */
 .judge-sidebar {
   position: fixed;
   top: 0;
@@ -1523,7 +1509,6 @@ input:checked + .slider:before {
   margin-top: 0;
 }
 
-/* ---- from src/Secretary/assets/css/secretarystyle.css ---- */
 .secretary-sidebar {
   position: fixed;
   top: 0;
@@ -2343,7 +2328,6 @@ input:checked + .slider:before {
   padding: 30px 0;
 }
 
-/* ---- from src/Speaker/assets/css/speakerstyle.css ---- */
 .speaker-sidebar {
   position: fixed;
   top: 0;
@@ -2728,7 +2712,6 @@ input:checked + .slider:before {
   color: #cc445e;
 }
 
-/* ---- from src/Super/assets/css/superstyle.css ---- */
 .super-shell {
   display: flex;
   min-height: 100vh;
@@ -3411,7 +3394,6 @@ input:checked + .slider:before {
   padding: 30px 0;
 }
 
-/* ---- from src/App.css ---- */
 .logo {
   height: 6em;
   padding: 1.5em;
@@ -3620,7 +3602,6 @@ h3 {
   pointer-events: auto;
 }
 
-/* ---- from src/Ryton/assets/css/rytonstyle.css ---- */
 :where(.ryton-public) .container {
   width: 100%;
   padding: 0 15px;
@@ -8934,7 +8915,6 @@ p {
   }
 }
 
-/* ---- from src/Ryton/assets/css/Calendar.css ---- */
 .calendar {
   border-radius: 10px;
   font-family: sans-serif;
@@ -9078,7 +9058,6 @@ h2 {
   }
 }
 
-/* ---- from src/Ryton/assets/css/navbar.css ---- */
 @media only screen and (max-width: 767px) {
   .comments-cards {
     width: 100%;
@@ -9469,7 +9448,6 @@ h2 {
   }
 }
 
-/* ---- from src/Ryton/assets/css/Loader.css ---- */
 .loader-overlay {
   position: fixed;
   inset: 0;
@@ -9519,7 +9497,6 @@ p {
   letter-spacing: 0.5px;
 }
 
-/* ---- from src/club_admin/assets/css/adminstyle.css ---- */
 body {
   justify-content: center;
   align-items: center;
@@ -11876,7 +11853,6 @@ a.icon {
   }
 }
 
-/* ---- from src/club_admin/assets/css/navbarstyle.css ---- */
 .nav-link {
   font-family: Inter;
   font-weight: 600;
@@ -11976,7 +11952,6 @@ a.icon {
   width: 100%;
 }
 
-/* ---- from src/club_admin/assets/css/loginstyle.css ---- */
 @keyframes lpFadeInUp {
   from {
     opacity: 0;
@@ -12660,7 +12635,6 @@ a.icon {
   }
 }
 
-/* ---- from src/club_admin/assets/css/signupstyle.css ---- */
 @keyframes spFadeInUp {
   from {
     opacity: 0;
@@ -13435,7 +13409,6 @@ a.icon {
   }
 }
 
-/* ---- shared Pagination component (src/components/Pagination.jsx) ---- */
 .app-pagination {
   display: flex;
   align-items: center;

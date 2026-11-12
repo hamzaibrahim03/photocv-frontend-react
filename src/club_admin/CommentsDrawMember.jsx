@@ -76,7 +76,7 @@ function CommentsDrawMember({ photo, onClose }) {
     }, [onClose]);
     return (
         <section>
-            <div className="drawer-overlay" onClick={(event) => { if (event.target === event.currentTarget) { onClose?.(); } }} style={{ backgroundColor: 'black', height: '80vh', position: 'fixed', top: '150px', right: '50px', bottom: '0', width: '680px', pointerEvents: 'auto', zIndex: '50', overflowY: 'auto' }} >
+            <div className="drawer-overlay" onClick={(event) => { if (event.target === event.currentTarget) { onClose?.(); } }} style={{ backgroundColor: 'black', height: '80vh', position: 'fixed', top: '150px', right: '50px', bottom: '0', width: '680px', pointerEvents: 'auto', zIndex: '50', overflowY: 'auto' }}>
                 <div className="drawer">
                     <div className="top">
                         <button type="button" className="drawer-close" onClick={onClose} aria-label="Close">
@@ -96,7 +96,7 @@ function CommentsDrawMember({ photo, onClose }) {
                     </div>
 
                     <div className="block">
-                        <div className="block-head" onClick={() => setExifOpen((previous) => !previous)} >
+                        <div className="block-head" onClick={() => setExifOpen((previous) => !previous)}>
                             <span>
                                 EXIF Details
                             </span>
@@ -153,7 +153,7 @@ function CommentsDrawMember({ photo, onClose }) {
                     </div>
 
                     <div className="block comments-block">
-                        <div className="block-head" onClick={() => setCommentsOpen((previous) => !previous)} >
+                        <div className="block-head" onClick={() => setCommentsOpen((previous) => !previous)}>
                             <span>
                                 Comments
                             </span>
@@ -163,11 +163,11 @@ function CommentsDrawMember({ photo, onClose }) {
                         </div>
                         {commentsOpen && (
                             <>
-                                <div className="comments" ref={commentsRef} >
+                                <div className="comments" ref={commentsRef}>
                                     {comments.length > 0 ? (
                                         comments.map(
                                             (comment, index) => (
-                                                <div className="comment" key={comment?.id ?? index} >
+                                                <div className="comment" key={comment?.id ?? index}>
                                                     <div className="comment-head">
                                                         <strong>
                                                             {comment?.posted_by || "User"}

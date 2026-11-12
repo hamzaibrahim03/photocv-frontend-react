@@ -330,7 +330,7 @@ function NewsRoute() {
                                                             <h5 className="head">Recent Comments on News</h5>
                                                             {newsData?.original?.data?.flatMap((news) => news.comments || [])?.slice(0, 5)?.map((comment) => (
                                                                 <div className="event-list" key={comment.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className='col-md-2'>
                                                                             {comment.user?.profile_image_url ? (
                                                                                 <img className="img-fluid event-img" src={comment.user.profile_image_url} onError="this.src='null'" />
@@ -344,7 +344,7 @@ function NewsRoute() {
                                                                             <p className="text-secondary">{comment?.comment}</p>
                                                                         </div>
                                                                         <div className='col-md-5'>
-                                                                            <div className="event-time" id="edate" style={{width: '80%'}}>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date galtext">{formatDate(comment?.created_at)}</small><br />
                                                                                 <small className="event-time-details galtext">{formatTime(comment?.created_at)}</small>
                                                                             </div>
@@ -357,7 +357,7 @@ function NewsRoute() {
                                                             <h5 className="head">More News</h5>
                                                             {newsData?.original?.data?.slice(0, 5)?.map((news) => (
                                                                 <div className="event-list" key={news.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className='col-md-2'>
                                                                             {news.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={news.featured_image_url} onError="this.src='null'" />
@@ -371,7 +371,7 @@ function NewsRoute() {
                                                                             <p className="text-secondary">{news?.title}</p>
                                                                         </div>
                                                                         <div className='col-md-5'>
-                                                                            <div className="event-time" id="edate" style={{width: '80%'}}>
+                                                                            <div className="event-time" id="edate" style={{ width: '80%' }}>
                                                                                 <small className="event-date galtext">{formatDate(news?.created_at)}</small><br />
                                                                                 <small className="event-time-details galtext">{formatTime(news?.created_at)}</small>
                                                                             </div>

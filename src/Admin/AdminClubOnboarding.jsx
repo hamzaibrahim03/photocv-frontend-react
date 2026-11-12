@@ -268,7 +268,7 @@ function AdminClubOnboarding() {
                                     ))}
                                     <div className="ad-section-label">Typography &amp; Fonts</div>
                                     {FONT_OPTIONS.map((f) => (
-                                        <button key={f.key} type="button" className={`ad-option-btn ad-option-grid single`} style={{ display: "block", width: "100%", marginBottom: '10px', border: form.font === f.key ? "1px solid #cc445e" : "1px solid #e5ded7", padding: '16px' }} onClick={() => update("font", f.key)} >
+                                        <button key={f.key} type="button" className={`ad-option-btn ad-option-grid single`} style={{ display: "block", width: "100%", marginBottom: '10px', border: form.font === f.key ? "1px solid #cc445e" : "1px solid #e5ded7", padding: '16px' }} onClick={() => update("font", f.key)}>
                                             {f.sub ? (
                                                 <div style={{ textAlign: "left" }}>
                                                     <div style={{ fontSize: '18px', fontWeight: '700', color: "#4c4036" }}>{f.label}</div>
@@ -330,7 +330,7 @@ function AdminClubOnboarding() {
                                     <div className="ad-section-label">Website Sections</div>
                                     <div className="ad-option-grid">
                                         {["open", "events", "galleries", "competitions"].map((key) => (
-                                            <button key={key} type="button" className={`ad-option-btn${form.websiteSections.includes(key) ? " active" : ""}`} style={{ textTransform: "capitalize" }} onClick={() => toggleSection(key)} >
+                                            <button key={key} type="button" className={`ad-option-btn${form.websiteSections.includes(key) ? " active" : ""}`} style={{ textTransform: "capitalize" }} onClick={() => toggleSection(key)}>
                                                 {key}
                                             </button>
                                         ))}

@@ -23,12 +23,12 @@ function NewsPublic() {
         }
     }, [])
     useEffect(() => {
-        if (filters.length > 0 && !activeFilter) {
+        if (filters.length>0 && !activeFilter) {
             setActiveFilter(filters[0].name);
         }
     }, [filters]);
     useEffect(() => {
-        if (search.length >= 3) {
+        if (search.length> 3) {
             fetchSearchedNews(search);
         } else {
             setNewsList(
@@ -55,7 +55,7 @@ function NewsPublic() {
     let lastSearched = "";
     const fetchSearchedNews = useCallback(
         debounce(async (query) => {
-            if (query.length >= 3 && query !== lastSearched) {
+            if (query.length> 3 && query !== lastSearched) {
                 lastSearched = query;
                 try {
                     const response = await apiClient.get("/club/public/news", {
@@ -146,7 +146,7 @@ function NewsPublic() {
         );
     }, [filteredNews, rowsPerPage]);
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page> 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -222,7 +222,7 @@ function NewsPublic() {
                                                         ))}
                                                     </div>
                                                     <div className="mt-4">
-                                                        {paginatedNews.length > 0 ? (
+                                                        {paginatedNews.length>0 ? (
                                                             <>
                                                                 {paginatedNews.map((news) => (
                                                                     <div className="events-cards p-3">
@@ -260,10 +260,10 @@ function NewsPublic() {
                                                 <div className="container" style={{ maxWidth: '1820px' }} id="right">
                                                     <div className="more-card d-flex flex-column" id="eve">
                                                         <h5 className="head">Club Notices</h5>
-                                                        {newsData?.clubNotices?.original?.data?.length > 0 ? (
+                                                        {newsData?.clubNotices?.original?.data?.length>0 ? (
                                                             <div className="event-list">
                                                                 {newsData?.clubNotices?.original?.data.map((note) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         {note.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={note.featured_image_url} alt={note.title} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (
@@ -286,10 +286,10 @@ function NewsPublic() {
                                                     </div>
                                                     <div className="more-card d-flex flex-column" id="eve">
                                                         <h5 className="head">Events</h5>
-                                                        {newsData?.events?.length > 0 ? (
+                                                        {newsData?.events?.length>0 ? (
                                                             <div className="event-list">
                                                                 {newsData?.events.map((event) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {event.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={event.featured_image_url} alt={event.name} onError={(e) => { e.target.style.display = "none"; }} />
@@ -322,10 +322,10 @@ function NewsPublic() {
                                                     </div>
                                                     <div className="more-card d-flex flex-column" id="eve">
                                                         <h5 className="head">Competitions</h5>
-                                                        {newsData?.competitions?.length > 0 ? (
+                                                        {newsData?.competitions?.length>0 ? (
                                                             <div className="event-list">
                                                                 {newsData?.competitions.map((comp) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {comp.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.name} onError={(e) => { e.target.style.display = "none"; }} />

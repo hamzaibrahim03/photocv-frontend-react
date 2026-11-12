@@ -206,10 +206,10 @@ function JudgeCompetitionEdit() {
                                     </div>
 
                                     <div className="button-group d-flex gap-2" style={{ marginTop: '30px' }}>
-                                        <button type="button" className="btn" id="e-view" onClick={() => navigate(-1)} >
+                                        <button type="button" className="btn" id="e-view" onClick={() => navigate(-1)}>
                                             Back
                                         </button>
-                                        <button type="submit" className="btn" id="edit" disabled={isSaving} >
+                                        <button type="submit" className="btn" id="edit" disabled={isSaving}>
                                             {isSaving ? "Saving..." : "Save"}
                                         </button>
                                     </div>

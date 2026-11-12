@@ -16,7 +16,7 @@ function TagInput({ label, placeholder, values, onChange }) {
         <div className="sp-field">
             <label>{label}</label>
             <input type="text" className="sp-input" placeholder={placeholder} value={draft} onChange={(e) => setDraft(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ',') { e.preventDefault(); addTag(); } }} onBlur={addTag} />
-            {values.length > 0 && (
+            {values.length>0 && (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginTop: '10px' }}>
                     {values.map((tag) => (
                         <span key={tag} style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', background: '#f7f3ee', color: '#cc445e', borderRadius: '20px', padding: '5px 12px', fontSize: '13px' }}>

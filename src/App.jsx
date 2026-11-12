@@ -14,7 +14,6 @@ const LoginPhotoHero = lazy(() => import ("./Backup/LoginPhotoHero"));
 const PhotographerPublicPortfolio = lazy(() => import ("./Backup/PhotographerPublicPortfolio"));
 const PhotographerProfileSetupMobile = lazy(() => import ("./Backup/PhotographerProfileSetupMobile"));
 const ClubSettingsStyle = lazy(() => import ("./Backup/ClubSettingsStyle"));
-// Photographer_App (mobile)
 const PAHomeDashboard = lazy(() => import("./Photographer_App/home/HomeDashboard"));
 const PAProfileHome = lazy(() => import("./Photographer_App/home/ProfileHome"));
 const PABookingsCalendar = lazy(() => import("./Photographer_App/bookings/BookingsCalendar"));

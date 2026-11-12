@@ -128,7 +128,7 @@ function PhotographerSaleSingle() {
                                                         <h6 style={{ color: '#cc445e' }}>Condition</h6>
                                                         <p className="mb-0 text-capitalize">{sale.condition || '—'}</p>
                                                     </div>
-                                                    {sale.sold_count > 0 && (
+                                                    {sale.sold_count>0 && (
                                                         <div className="col-md-4">
                                                             <h6 style={{ color: '#cc445e' }}>Sold</h6>
                                                             <p className="mb-0">{sale.sold_count}</p>

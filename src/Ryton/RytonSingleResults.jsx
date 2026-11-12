@@ -56,12 +56,12 @@ function RytonSingleResults() {
         }
     }, [])
     useEffect(() => {
-        if (filters.length > 0 && !activeFilter) {
+        if (filters.length>0 && !activeFilter) {
             setActiveFilter(filters[0].name);
         }
     }, [filters]);
     useEffect(() => {
-        if (search.length >= 3) {
+        if (search.length> 3) {
             fetchSearchedComps(search);
         } else {
             setCompsList(
@@ -93,7 +93,7 @@ function RytonSingleResults() {
     const lastSearchedRef = useRef("");
     const fetchSearchedComps = useCallback(
         debounce(async (query) => {
-            if (query.length >= 3 && query !== lastSearchedRef.current) {
+            if (query.length> 3 && query !== lastSearchedRef.current) {
                 lastSearchedRef.current = query;
                 try {
                     const response = await apiClient.get(`/club/public/competition-results/${id}`, {
@@ -234,7 +234,7 @@ function RytonSingleResults() {
         return entries.slice(start, start + rowsPerPage);
     }, [entries, currentPage]);
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page> 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -264,7 +264,7 @@ function RytonSingleResults() {
         if (index === 0) classes.push("top-left");
         if (row === 0 && col === columns - 1) {
             classes.push("top-right");
-            if (total >= 6 && total <= 9) {
+            if (total> 6 && total <= 9) {
                 classes.push("special-radius");
             }
         }
@@ -296,7 +296,7 @@ function RytonSingleResults() {
                             <div className="carousel-inner">
                                 <div className="carousel-item active">
                                     {
-                                        compData?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                        compData?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                             <div className="hero-section" style={{ backgroundImage: `url(${compData?.clubSettings?.original?.data?.settings?.cover_images[0]?.image_medium_url})` }}>
                                                 <div className="hero-overlay">
                                                     {
@@ -335,7 +335,7 @@ function RytonSingleResults() {
                                 </div>
                                 <div className="carousel-item">
                                     {
-                                        compData?.clubSettings?.original?.data?.settings?.cover_images?.length > 0 && (
+                                        compData?.clubSettings?.original?.data?.settings?.cover_images?.length>0 && (
                                             <div className="hero-section" style={{ backgroundImage: `url(${compData?.clubSettings?.original?.data?.settings?.cover_images[1]?.image_medium_url})` }}>
                                                 <div className="hero-overlay" style={{ alignItems: 'center', justifyContent: 'center', display: 'flex' }}>
                                                     <div className="card-section" style={{ width: '100%' }}>

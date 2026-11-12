@@ -23,14 +23,14 @@ const CLUB_FEATURES = [
 
 function FeatureCard({ icon, title, text, bg }) {
     return (
-        <div style={{ background: "#FFFFFFCC", borderRadius: '18px', padding: "24px", boxShadow: "0px 1.27px 3.82px 0px #0000001A", minHeight: '252px', width: "100%", minWidth: '0', boxSizing: "border-box", textAlign: 'center', }} >
-            <div style={{ width: '71px', height: '71px', flexShrink: '0', borderRadius: "50%", background: bg, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: '16px', Left: '20px' }} >
+        <div style={{ background: "#FFFFFFCC", borderRadius: '18px', padding: "24px", boxShadow: "0px 1.27px 3.82px 0px #0000001A", minHeight: '252px', width: "100%", minWidth: '0', boxSizing: "border-box", textAlign: 'center', }}>
+            <div style={{ width: '71px', height: '71px', flexShrink: '0', borderRadius: "50%", background: bg, display: "flex", alignItems: "center", justifyContent: "center", marginBottom: '16px', Left: '20px' }}>
                 <i className={`fa-solid ${icon}`} style={{ color: "#cc445e", fontSize: '20px' }} />
             </div>
-            <div style={{ fontWeight: '600', fontSize: '20px', color: "#333", marginBottom: '8px', overflowWrap: "break-word", }} >
+            <div style={{ fontWeight: '600', fontSize: '20px', color: "#333", marginBottom: '8px', overflowWrap: "break-word", }}>
                 {title}
             </div>
-            <div style={{ fontSize: '16px', color: "#888", lineHeight: '1.5', fontWeight: '400', overflowWrap: "break-word", }} >
+            <div style={{ fontSize: '16px', color: "#888", lineHeight: '1.5', fontWeight: '400', overflowWrap: "break-word", }}>
                 {text}
             </div>
         </div>
@@ -84,7 +84,7 @@ function ProfileCard({ member }) {
 function ClubCard({ club, navigate }) {
     return (
         <div className="bg-white shadow-sm rounded " style={{ cursor: 'pointer', width: '261px', height: '262px', borderRadius: '8px', border: '0.78px solid #99816B' }} onClick={() => navigate('/login')}>
-            <div >
+            <div>
                 <img src={club.cover || '/placeholder.jpg'} alt={club.name} style={{ width: '100%', height: '145px', objectFit: 'cover', borderTopLeftRadius: '10px', borderTopRightRadius: '10px' }} onError={(e) => { e.currentTarget.src = '/placeholder.jpg'; }} />
             </div>
             <div style={{ padding: '12px' }}>
@@ -220,7 +220,7 @@ function Home() {
             </section>
 
             <section style={{ background: 'linear-gradient(135deg, #4c4036, #cc445e)', padding: '100px 390px', textAlign: 'center', height: '527px' }}>
-                <h2 style={{ color: '#fff', fontWeight: '500', margin: '0 auto', fontSize: '58px', width: '100%', maxWidth: '713px', textAlign: 'center', }} > Ready to Join the Creative Community? </h2>
+                <h2 style={{ color: '#fff', fontWeight: '500', margin: '0 auto', fontSize: '58px', width: '100%', maxWidth: '713px', textAlign: 'center', }}> Ready to Join the Creative Community? </h2>
                 <p style={{ color: '#fff', fontWeight: '400', margin: '0 auto', fontSize: '24px', width: '1092px', maxWidth: '1092px', textAlign: 'center', margin: '12px auto 24px' }}>Whether you're a photographer looking to showcase your work or a club wanting to build a community, we've got you covered</p>
                 <div style={{ display: 'flex', gap: '14px', justifyContent: 'center', flexWrap: 'wrap' }}>
                     <button type="button" onClick={goPhotographer} style={{ background: '#fff', color: '#333', border: 'none', borderRadius: '40px', padding: '12px 26px', fontSize: '18px', fontWeight: '500', height: '54px', width: '244px' }}>Join as Photographer</button>

@@ -176,7 +176,7 @@ function PhotographerCalendarAdd() {
         const upcoming = bookings
             .filter((b) => b.eventDate)
             .sort((a, b) => new Date(a.eventDate) - new Date(b.eventDate));
-        const nextBooking = upcoming.find((b) => new Date(b.eventDate) >= today);
+        const nextBooking = upcoming.find((b) => new Date(b.eventDate)> today);
         return nextBooking ? Math.max(0, Math.ceil((new Date(nextBooking.eventDate) - today) / 86400000)) : 0;
     }, [bookings]);
 
@@ -440,11 +440,11 @@ function PhotographerCalendarAdd() {
                                                 {form.reminderEvent && (
                                                     <div className="col-md-12">
                                                         {form.reminderSlots.map((slot, idx) => (
-                                                            <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '16px', border: '1px solid #e4d9cc', borderRadius: '8px', padding: '14px 18px', marginBottom: '12px', opacity: slot.enabled ? 1 : 0.55, }} >
+                                                            <div key={idx} style={{ display: 'flex', alignItems: 'center', gap: '16px', border: '1px solid #e4d9cc', borderRadius: '8px', padding: '14px 18px', marginBottom: '12px', opacity: slot.enabled ? 1 : 0.55, }}>
                                                                 <input type="checkbox" checked={slot.enabled} onChange={(e) => updateReminderSlot(idx, { enabled: e.target.checked })} style={{ width: '18px', height: '18px', accentColor: '#99816b', cursor: 'pointer' }} />
                                                                 <span style={{ minWidth: '90px', fontWeight: '500', color: '#3a2e26' }}>Reminder {idx + 1}</span>
                                                                 <input type="number" min="0" value={slot.value} disabled={!slot.enabled} onChange={(e) => updateReminderSlot(idx, { value: e.target.value })} style={{ width: '70px', border: '1px solid #ddd', borderRadius: '6px', padding: '8px 10px', textAlign: 'center', }} />
-                                                                <select value={slot.unit} disabled={!slot.enabled} onChange={(e) => updateReminderSlot(idx, { unit: e.target.value })} style={{ border: '1px solid #ddd', borderRadius: '6px', padding: '8px 10px', minWidth: '110px', color: '#3a2e26', }} >
+                                                                <select value={slot.unit} disabled={!slot.enabled} onChange={(e) => updateReminderSlot(idx, { unit: e.target.value })} style={{ border: '1px solid #ddd', borderRadius: '6px', padding: '8px 10px', minWidth: '110px', color: '#3a2e26', }}>
                                                                     {REMINDER_UNITS.map((u) => (
                                                                         <option key={u} value={u}>{u}</option>
                                                                     ))}
@@ -524,8 +524,8 @@ function PhotographerCalendarAdd() {
                                                     <div className="col-md-6">
                                                         <label className="form-label">File Attachment</label>
                                                         <input type="file" className="form-control" multiple accept=".jpg,.jpeg,.png,.pdf" onChange={(e) => setAttachmentFiles(Array.from(e.target.files || []))} />
-                                                        {attachmentFiles.length > 0 && <small className="text-muted d-block mt-1">{attachmentFiles.length} new file(s) selected</small>}
-                                                        {existingAttachments.length > 0 && (
+                                                        {attachmentFiles.length>0 && <small className="text-muted d-block mt-1">{attachmentFiles.length} new file(s) selected</small>}
+                                                        {existingAttachments.length>0 && (
                                                             <div className="mt-2 d-flex flex-wrap gap-2">
                                                                 {existingAttachments.map((a) => (
                                                                     <a key={a.id} href={a.url} target="_blank" rel="noreferrer" className="d-inline-block px-2 py-1 rounded" style={{ backgroundColor: '#eee', color: '#333', textDecoration: 'none', fontSize: '0.85em', fontWeight: '500' }}>
@@ -632,7 +632,7 @@ function PhotographerCalendarAdd() {
                                     </div>
                                     <div className="modal-body" style={{ maxHeight: '60vh', overflowY: 'auto' }}>
                                         <input type="search" className="form-control mb-3" placeholder="Search notes..." value={attachNotesSearch} onChange={(e) => setAttachNotesSearch(e.target.value)} />
-                                        <button type="button" className="btn w-100 mb-3 text-white" style={{ backgroundColor: '#99816B' }} onClick={() => window.open('/cheatsheet/add', '_blank')} >
+                                        <button type="button" className="btn w-100 mb-3 text-white" style={{ backgroundColor: '#99816B' }} onClick={() => window.open('/cheatsheet/add', '_blank')}>
                                             <i className="fas fa-plus me-2"></i>Create New Note
                                         </button>
                                         {attachNotesLoading && <p className="text-muted text-center">Loading notes...</p>}
@@ -642,7 +642,7 @@ function PhotographerCalendarAdd() {
                                         {!attachNotesLoading && attachNotes
                                             .filter(n => (n.title || '').toLowerCase().includes(attachNotesSearch.toLowerCase()))
                                             .map(note => (
-                                                <div key={note.id} className="border rounded p-3 mb-2" style={{ cursor: 'pointer' }} onClick={() => attachNoteToInternal(note)} >
+                                                <div key={note.id} className="border rounded p-3 mb-2" style={{ cursor: 'pointer' }} onClick={() => attachNoteToInternal(note)}>
                                                     <div className="fw-bold">{note.title}</div>
                                                     <div className="text-muted small text-truncate">{note.description || note.notes}</div>
                                                     <div className="text-muted small mt-1">{note.updated_at ? new Date(note.updated_at).toLocaleDateString() : ''}</div>

@@ -190,7 +190,7 @@ function NoticeRoute() {
         return filteredNotices.slice(start, start + rowsPerPage);
     }, [filteredNotices, currentPage, rowsPerPage]);
     const goToPage = (page) => {
-        if (page >= 1 && page <= totalPages) {
+        if (page>= 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -325,7 +325,7 @@ function NoticeRoute() {
                                                             <h5 className="head">Recent Comments on Notice</h5>
                                                             {noticeData?.original?.data?.flatMap((notice) => notice.comments || [])?.slice(0, 5)?.map((comment) => (
                                                                 <div className="event-list" key={comment.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {comment.user?.profile_image_url ? (
                                                                                 <img className="img-fluid event-img" src={comment.user.profile_image_url} onError="this.src='null'" />
@@ -352,7 +352,7 @@ function NoticeRoute() {
                                                             <h5 className="head">More Notices</h5>
                                                             {noticeData?.original?.data?.slice(0, 5)?.map((notice) => (
                                                                 <div className="event-list" key={notice.id}>
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {notice.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={notice.featured_image_url} onError="this.src='null'" />

@@ -265,7 +265,7 @@ function NoticePublic() {
                                                         {noticeData?.clubNews?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {noticeData?.clubNews?.slice(0, 3).map((news) => (
-                                                                    <div className="event-item" key={news.id} style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" key={news.id} style={{ marginBottom: '20px' }}>
                                                                         {news.featured_image_url ? (
                                                                             <img className="img-fluid event-img" src={news.featured_image_url} alt={news.title} onError={(e) => { e.target.style.display = "none"; }} />
                                                                         ) : (
@@ -291,7 +291,7 @@ function NoticePublic() {
                                                         {noticeData?.events?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {noticeData?.events?.map((ev) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {ev.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={ev.featured_image_url} alt={ev.title} onError={(e) => { e.target.style.display = "none"; }} />
@@ -327,7 +327,7 @@ function NoticePublic() {
                                                         {noticeData?.competitions?.length > 0 ? (
                                                             <div className="event-list">
                                                                 {noticeData?.competitions?.map((comp) => (
-                                                                    <div className="event-item" style={{marginBottom: '20px'}}>
+                                                                    <div className="event-item" style={{ marginBottom: '20px' }}>
                                                                         <div className="col-md-2">
                                                                             {comp.featured_image_url ? (
                                                                                 <img className="img-fluid event-img" src={comp.featured_image_url} alt={comp.title} onError={(e) => { e.target.style.display = "none"; }} />

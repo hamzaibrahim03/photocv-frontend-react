@@ -192,10 +192,10 @@ function JudgeCompetitionSubmissions() {
                                         <strong>Quick Filter</strong>
                                         <small className="d-block">(Click icons to filter)</small>
                                         <div className="d-flex gap-2 justify-content-end mt-2">
-                                            <button type="button" className={`judge-quick-filter-btn${awardedOnly ? " active" : ""}`} title="Awarded only" onClick={() => setAwardedOnly((v) => !v)} >
+                                            <button type="button" className={`judge-quick-filter-btn${awardedOnly ? " active" : ""}`} title="Awarded only" onClick={() => setAwardedOnly((v) => !v)}>
                                                 <i className={awardedOnly ? "fa-solid fa-star" : "fa-regular fa-star"}></i>
                                             </button>
-                                            <button type="button" className={`judge-quick-filter-btn${bookmarkedOnly ? " active" : ""}`} title="Bookmarked only" onClick={() => setBookmarkedOnly((v) => !v)} >
+                                            <button type="button" className={`judge-quick-filter-btn${bookmarkedOnly ? " active" : ""}`} title="Bookmarked only" onClick={() => setBookmarkedOnly((v) => !v)}>
                                                 <i className={bookmarkedOnly ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark"}></i>
                                             </button>
                                         </div>
@@ -233,7 +233,7 @@ function JudgeCompetitionSubmissions() {
                                             <div className="thumb-wrap" onClick={() => navigate(`/judge/competitions/${competitionId}/submissions/${entry.id}`)}>
                                                 <img src={entry.thumb} alt={entry.title} onError={(e) => handleImageFallback(e, entry.thumbSources)} />
                                                 {entry.award_position && <span className="judge-position-badge">🏅 {entry.award_position}</span>}
-                                                <button type="button" className={`judge-bookmark-btn${entry.bookmarked ? " active" : ""}`} onClick={(e) => { e.stopPropagation(); handleBookmark(entry.id); }} >
+                                                <button type="button" className={`judge-bookmark-btn${entry.bookmarked ? " active" : ""}`} onClick={(e) => { e.stopPropagation(); handleBookmark(entry.id); }}>
                                                     <i className={entry.bookmarked ? "fa-solid fa-bookmark" : "fa-regular fa-bookmark"}></i>
                                                 </button>
                                             </div>
@@ -251,7 +251,7 @@ function JudgeCompetitionSubmissions() {
                                                 <div className="judge-score-progress">
                                                     <span style={{ width: `${entry.score ?? 0}%` }}></span>
                                                 </div>
-                                                <button type="button" className="score-cta" onClick={() => navigate(`/judge/competitions/${competitionId}/submissions/${entry.id}`)} >
+                                                <button type="button" className="score-cta" onClick={() => navigate(`/judge/competitions/${competitionId}/submissions/${entry.id}`)}>
                                                     {entry.score !== null ? "Edit Score" : "Score"}
                                                 </button>
                                             </div>
@@ -263,7 +263,7 @@ function JudgeCompetitionSubmissions() {
                             <Pagination currentPage={currentPage} totalPages={totalPages} onPageChange={setCurrentPage} totalItems={filtered.length} pageSize={rowsPerPage} />
                         </div>
 
-                        <div style={{ display: "flex", justifyContent: "flex-start", marginTop: '24px' }}> <button type="button" className="btn" style={{ background: "#99816b", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 28px" }} onClick={() => navigate(`/judge/competitions/${competitionId}`)} >
+                        <div style={{ display: "flex", justifyContent: "flex-start", marginTop: '24px' }}> <button type="button" className="btn" style={{ background: "#99816b", color: "#fff", border: "none", borderRadius: '8px', padding: "11px 28px" }} onClick={() => navigate(`/judge/competitions/${competitionId}`)}>
                             Back
                         </button>
                         </div>

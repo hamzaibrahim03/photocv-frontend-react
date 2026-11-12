@@ -226,14 +226,14 @@ function PhotographerCalendar() {
                                                 return (
                                                     <div key={idx}>
                                                         {d && (
-                                                            <div className="border rounded p-2" style={{ minHeight: "80px", backgroundColor: hasBookings ? "#ffffff" : "transparent", cursor: hasBookings ? "default" : "pointer", textAlign: "left", }} onClick={hasBookings ? undefined : goToAddForDay} >
-                                                                <div className="small" style={{ textAlign: "right", color: "#777" }} >
+                                                            <div className="border rounded p-2" style={{ minHeight: "80px", backgroundColor: hasBookings ? "#ffffff" : "transparent", cursor: hasBookings ? "default" : "pointer", textAlign: "left", }} onClick={hasBookings ? undefined : goToAddForDay}>
+                                                                <div className="small" style={{ textAlign: "right", color: "#777" }}>
                                                                     {d}
                                                                 </div>
                                                                 {(bookingsByDay[d] || []).map((b) => {
                                                                     const meta = statusMeta(b.statusValue);
                                                                     return (
-                                                                        <div key={b.id} onClick={(e) => { e.stopPropagation(); navigate(`/calendar/${b.id}`); }} title={`${b.title} - ${meta.label}`} style={{ backgroundColor: "#fbcaca", color: "#705050", borderRadius: "5px", padding: "4px 5px", marginTop: "5px", fontSize: "9px", lineHeight: "1.3", textAlign: "left", cursor: "pointer", overflow: "hidden", overflowWrap: "break-word", }} >
+                                                                        <div key={b.id} onClick={(e) => { e.stopPropagation(); navigate(`/calendar/${b.id}`); }} title={`${b.title} - ${meta.label}`} style={{ backgroundColor: "#fbcaca", color: "#705050", borderRadius: "5px", padding: "4px 5px", marginTop: "5px", fontSize: "9px", lineHeight: "1.3", textAlign: "left", cursor: "pointer", overflow: "hidden", overflowWrap: "break-word", }}>
                                                                             <div style={{ fontWeight: "500" }}>
                                                                                 {b.startTime ? formatTime(b.startTime) : "No time"}
                                                                             </div>
