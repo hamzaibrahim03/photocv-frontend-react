@@ -403,7 +403,7 @@ function RytonSingleResults() {
                                     <div className="result-grid">
                                         {paginatedEntries.map((item, index) => (
                                             <div key={item.id || index} className="gallery-card" onClick={() => openSlide(item)}>
-                                                <img src={item.entry_image} className="gallery-img" style={{ width: '449px', height: '384px' }} />
+                                                <img src={item.entry_image} className="gallery-img" style={{ width: '100%', maxWidth: '449px', height: '384px' }} />
                                                 <div className="overlay">
                                                     <div className="text">
                                                         <p className="title">{item.entry_image_title}</p>

@@ -1,4 +1,3 @@
-import React from 'react';
 function Step1GeneralSignup({ formData, updateFormData, onNext }) {
     const domainType = formData.domain_type;
     const setDomainType = (value) => updateFormData({ domain_type: value });

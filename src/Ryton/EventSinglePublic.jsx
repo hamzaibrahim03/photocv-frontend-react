@@ -77,7 +77,7 @@ function EventSinglePublic() {
                                                     <p className="date">
                                                         Upcoming Event | {formatDate(sineventData?.event?.original?.data?.event_date)}
                                                     </p>
-                                                    <h5 style={{ color: sineventData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: '20px', width: '1000px' }}>
+                                                    <h5 style={{ color: sineventData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: '20px', maxWidth: '100%' }}>
                                                         {sineventData?.event?.original?.data?.name}
                                                     </h5>
                                                     <p className="text-secondaryy">
@@ -124,8 +124,8 @@ function EventSinglePublic() {
                                             <section>
                                                 <div className="container" style={{ maxWidth: '1820px' }} id="events-left">
                                                     <div className="card" style={{ border: 'none' }}>
-                                                        <img src={sineventData?.event?.original?.data?.featured_image_url} alt={sineventData?.event?.original?.data?.name} style={{ maxWidth: '850px', marginBottom: '50px', width: '850px', height: '350px', borderRadius: '8px' }} />
-                                                        <div className="d-flex justify-content-between" style={{ width: '850px' }}>
+                                                        <img src={sineventData?.event?.original?.data?.featured_image_url} alt={sineventData?.event?.original?.data?.name} style={{ maxWidth: '850px', marginBottom: '50px', width: '100%', height: '350px', borderRadius: '8px' }} />
+                                                        <div className="d-flex justify-content-between" style={{ width: '100%', maxWidth: '850px' }}>
                                                             <h5 className="head" style={{ fontFamily: 'Inter', fontWeight: '500', fontStyle: "Medium", fontSize: "28px", lineHeight: "100%", letterSpacing: "0%", color: sineventData?.clubSettings?.original?.data?.settings?.text_color }}>{sineventData?.event?.original?.data?.name}</h5>
                                                             {sineventData?.event?.original?.data?.types?.map((t, i) => (
                                                                 <div key={t.id || i} className="d-flex align-items-center justify-content-center gap-3" style={{ width: '180px' }}>

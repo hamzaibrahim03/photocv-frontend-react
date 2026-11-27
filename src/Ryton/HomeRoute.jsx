@@ -205,7 +205,7 @@ function HomeRoute() {
                                                                 <p className="date">
                                                                     Upcoming Event | {formatDate(event.event_date)}
                                                                 </p>
-                                                                <h5 style={{ color: homeData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: '20px', width: '1000px' }}>
+                                                                <h5 style={{ color: homeData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: '20px', maxWidth: '100%' }}>
                                                                     {event.name}
                                                                 </h5>
                                                             </div>
@@ -257,7 +257,7 @@ function HomeRoute() {
                                                         <p className="date" style={{ textAlign: "left", marginTop: "140px", marginBottom: "30px", }}>
                                                             Upcoming News | {formatDate(homeData.clubNews[0].publish_date)}
                                                         </p>
-                                                        <h5 style={{ color: homeData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: "20px", width: "825px", }}>
+                                                        <h5 style={{ color: homeData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: "20px", maxWidth: "100%", }}>
                                                             {homeData.clubNews[0].title}
                                                         </h5>
                                                     </div>
@@ -365,10 +365,10 @@ function HomeRoute() {
                             </section>
                             <section id="eventcontainer">
                                 <div className="container" style={{ maxWidth: '1820px' }}>
-                                    <div style={{ backgroundColor: homeData?.clubSettings?.original?.data?.settings?.background_color, width: '1820px' }}>
+                                    <div style={{ backgroundColor: homeData?.clubSettings?.original?.data?.settings?.background_color, width: '100%' }}>
                                         <h5 id="clubheading" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color }}>Events & Competitions</h5>
                                         <h6 id="clubsub" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color, paddingTop: '6px' }}>Latest and upcoming events and competitions on the club calendar</h6>
-                                        <div className="upcoming-sections" style={{ display: 'flex', flexDirection: 'row' }}>
+                                        <div className="upcoming-sections">
                                             <div className="event-card d-flex flex-column" style={{ backgroundColor: homeData?.clubSettings?.original?.data?.settings?.secondary_color }}>
                                                 <h5 className="head" style={{ color: homeData?.clubSettings?.original?.data?.settings?.text_color, paddingBottom: '10px' }}>Upcoming Events</h5>
                                                 {homeData?.upcomingEvents?.length>0 ? (

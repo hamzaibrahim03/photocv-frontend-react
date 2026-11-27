@@ -39,10 +39,10 @@ function ClubRoute() {
     };
     const hour = new Date().getHours();
     const greetingMessage = () => {
-        if (hour= 5 && hour < 12) return "Good morning!";
+        if (hour >= 5 && hour < 12) return "Good morning!";
         if (hour === 12) return "Good noon!";
         if (hour > 12 && hour < 17) return "Good afternoon!";
-        if (hour= 17 && hour < 21) return "Good evening!";
+        if (hour >= 17 && hour < 21) return "Good evening!";
         return "Good night!";
     };
     const settingsSteps = ['General Settings', 'Appearance & Branding', 'Membership Settings', 'Content Management', 'Privacy Settings'];

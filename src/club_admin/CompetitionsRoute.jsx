@@ -202,7 +202,7 @@ function CompetitionsRoute() {
         return filteredCompetitions.slice(start, start + rowsPerPage);
     }, [filteredCompetitions, currentPage, rowsPerPage]);
     const goToPage = (page) => {
-        if (page = 1 && page <= totalPages) {
+        if (page >= 1 && page <= totalPages) {
             setCurrentPage(page);
         }
     };
@@ -224,7 +224,7 @@ function CompetitionsRoute() {
             const now = new Date();
             return competitions.filter((competition) => {
                 if (!competition.start_date) return false;
-                return new Date(competition.start_date) = now;
+                return new Date(competition.start_date) > now;
             });
         }
         return competitions;

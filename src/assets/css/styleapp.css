@@ -38,15 +38,15 @@
   border-radius: 50%;
 }
 
-input:checked + .slider {
+input:checked+.slider {
   background-color: #cc445e;
 }
 
-input:focus + .slider {
+input:focus+.slider {
   box-shadow: 0 0 1px #cc445e;
 }
 
-input:checked + .slider:before {
+input:checked+.slider:before {
   -webkit-transform: translateX(26px);
   -ms-transform: translateX(26px);
   transform: translateX(26px);
@@ -59,6 +59,7 @@ input:checked + .slider:before {
 .slider.round:before {
   border-radius: 50%;
 }
+
 .ad-page {
   min-height: 100vh;
   background: #fff;
@@ -800,12 +801,6 @@ input:checked + .slider:before {
   gap: 20px;
 }
 
-@media (max-width: 1400px) {
-  .judge-comp-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 .judge-comp-card {
   background: #fff;
   border-radius: 12px;
@@ -891,12 +886,6 @@ input:checked + .slider:before {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
-}
-
-@media (max-width: 1400px) {
-  .judge-completed-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .judge-completed-card {
@@ -1010,18 +999,6 @@ input:checked + .slider:before {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 22px;
-}
-
-@media (max-width: 1500px) {
-  .judge-submission-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-@media (max-width: 1100px) {
-  .judge-submission-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .judge-submission-card {
@@ -1447,36 +1424,6 @@ input:checked + .slider:before {
   border-color: #cc445e;
 }
 
-@media (max-width: 760px) {
-  .judge-lightbox-topbar {
-    padding: 16px 18px;
-  }
-
-  .judge-lightbox-main {
-    padding: 0 16px 16px;
-  }
-
-  .judge-lightbox-nav-btn {
-    width: 36px;
-    height: 36px;
-    font-size: 18px;
-  }
-
-  .judge-lightbox-thumbs {
-    padding: 14px 16px 20px;
-  }
-
-  .judge-score-panel {
-    position: fixed;
-    inset: 0;
-    top: 70px;
-    width: 100%;
-    min-width: 0;
-    z-index: 11px 00;
-    padding: 18px 16px;
-  }
-}
-
 .judge-detail-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1721,12 +1668,6 @@ input:checked + .slider:before {
   gap: 20px;
 }
 
-@media (max-width: 1300px) {
-  .secretary-comp-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .secretary-comp-card {
   display: flex;
   gap: 18px;
@@ -1848,12 +1789,6 @@ input:checked + .slider:before {
   gap: 22px;
 }
 
-@media (max-width: 1400px) {
-  .secretary-entry-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 .secretary-entry-card {
   border: 1px solid #99816b;
   border-radius: 14px;
@@ -1916,12 +1851,6 @@ input:checked + .slider:before {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 10px;
-}
-
-@media (max-width: 1300px) {
-  .secretary-gallery-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .secretary-gallery-tile {
@@ -2540,12 +2469,6 @@ input:checked + .slider:before {
   gap: 20px;
 }
 
-@media (max-width: 1400px) {
-  .speaker-event-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 .speaker-event-card {
   background: #fff;
   border-radius: 12px;
@@ -2681,12 +2604,6 @@ input:checked + .slider:before {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 10px;
-}
-
-@media (max-width: 1200px) {
-  .speaker-checkbox-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .speaker-checkbox-option {
@@ -2892,12 +2809,6 @@ input:checked + .slider:before {
   margin-bottom: 22px;
 }
 
-@media (max-width: 800px) {
-  .super-form-row {
-    grid-template-columns: 1fr;
-  }
-}
-
 .super-form-group label {
   display: block;
   color: #4c4036;
@@ -3094,12 +3005,6 @@ input:checked + .slider:before {
   gap: 20px;
 }
 
-@media (max-width: 1300px) {
-  .super-club-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 .super-club-card {
   background: #fff;
   border-radius: 14px;
@@ -3184,12 +3089,6 @@ input:checked + .slider:before {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
-}
-
-@media (max-width: 1300px) {
-  .super-profile-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 }
 
 .super-profile-card {
@@ -3512,12 +3411,6 @@ input:checked + .slider:before {
   color: #2563eb;
 }
 
-@media (max-width: 600px) {
-  .premium-radio-group {
-    flex-direction: column;
-  }
-}
-
 h3 {
   margin-right: 0;
 }
@@ -3835,7 +3728,7 @@ h3 {
   align-items: center;
   padding: 0.5rem 1rem;
   max-width: 1800px;
-  width: 1800px;
+  width: 100%;
 }
 
 #galcontainer {
@@ -4268,7 +4161,8 @@ h3 {
 }
 
 .comments-cards {
-  width: 868px;
+  width: 100%;
+  max-width: 868px;
   height: 330px;
   border-radius: 10px;
   margin: 20px 0 10px 17px;
@@ -4721,7 +4615,8 @@ h3 {
 
 .Latest {
   background: white;
-  width: 420px;
+  width: 100%;
+  max-width: 420px;
   height: 370px;
   padding: 20px;
   border-radius: 10px;
@@ -4783,7 +4678,8 @@ h3 {
   border: 1px solid #e5e7eb;
   border-radius: 8px;
   padding: 6px 30px;
-  width: 470px;
+  width: 100%;
+  max-width: 470px;
   height: 60px;
   transition: border-color 0.2s ease;
   gap: 20px;
@@ -4895,7 +4791,8 @@ h3 {
   box-shadow: 0px 10px 20px 0px rgba(153, 129, 107, 0.15);
   margin-bottom: 35px;
   border-radius: 10px;
-  width: 985px;
+  width: 100%;
+  max-width: 985px;
   height: 310px;
   flex-direction: row;
   gap: 50px;
@@ -5026,7 +4923,8 @@ h3 {
 
 .calendars-card {
   background: white;
-  width: 470px;
+  width: 100%;
+  max-width: 470px;
   height: auto;
   border-radius: 10px;
   margin-bottom: 24px;
@@ -5037,7 +4935,8 @@ h3 {
 .ryton-season-card {
   height: 470px;
   background: white;
-  width: 470px;
+  width: 100%;
+  max-width: 470px;
   padding: 30px;
   border-radius: 10px;
   margin-bottom: 24px;
@@ -5071,7 +4970,8 @@ h3 {
 }
 
 .session-card {
-  width: 410px;
+  width: 100%;
+  max-width: 410px;
   height: 160px;
   background: rgba(236, 237, 230, 0.3);
   border: 1px solid rgba(51, 51, 51, 0.2);
@@ -5236,7 +5136,7 @@ h3 {
 .event-resultpics {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  width: 1093px;
+  width: 100%;
   margin-bottom: 235px;
   margin-left: -10px
 }
@@ -5463,7 +5363,8 @@ h3 {
 }
 
 .gallery-big img {
-  width: 1093px;
+  width: 100%;
+  max-width: 1093px;
   height: 980px;
   object-fit: cover;
   cursor: pointer;
@@ -5471,7 +5372,8 @@ h3 {
 }
 
 .gallery-half img {
-  width: 816px;
+  width: 100%;
+  max-width: 816px;
   height: 475px;
   object-fit: cover;
   cursor: pointer;
@@ -5479,7 +5381,8 @@ h3 {
 }
 
 .gallery-small img {
-  width: 540px;
+  width: 100%;
+  max-width: 540px;
   height: 475px;
   object-fit: cover;
   cursor: pointer;
@@ -5496,7 +5399,8 @@ h3 {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 1093px;
+  width: 100%;
+  max-width: 1093px;
   padding: 16px 32px;
   display: flex;
   justify-content: space-between;
@@ -5509,7 +5413,8 @@ h3 {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 816px;
+  width: 100%;
+  max-width: 816px;
   padding: 16px 32px;
   display: flex;
   justify-content: space-between;
@@ -5522,7 +5427,8 @@ h3 {
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 540px;
+  width: 100%;
+  max-width: 540px;
   padding: 16px 32px;
   display: flex;
   justify-content: space-between;
@@ -5571,7 +5477,8 @@ h3 {
 .gallery-big {
   position: relative;
   overflow: hidden;
-  width: 1093px;
+  width: 100%;
+  max-width: 1093px;
 }
 
 .gallery-small {
@@ -5580,7 +5487,8 @@ h3 {
 }
 
 .gallery-half {
-  width: 816px;
+  width: 100%;
+  max-width: 816px;
   position: relative;
   overflow: hidden;
 }
@@ -5619,6 +5527,7 @@ h3 {
 }
 
 .main-image {
+  max-width: 100%;
   max-width: 858px;
   width: 858px;
   height: 956px;
@@ -5735,7 +5644,8 @@ h3 {
 }
 
 .viewer.drawer-open .main-image {
- max-width: 858px;
+  max-width: 100%;
+  max-width: 858px;
   width: 858px;
   height: 956px;
   max-height: 956px;
@@ -5810,7 +5720,7 @@ h3 {
   position: absolute;
   top: 0;
   left: 100%;
- max-width: 610px;
+  max-width: 610px;
   width: 610px;
   height: 956px;
   max-height: 956px;
@@ -6116,7 +6026,8 @@ h3 {
   border-radius: 12px;
   box-shadow: 0 8px 25px rgba(0, 0, 0, .12);
   overflow: hidden;
-  width: 393px;
+  width: 100%;
+  max-width: 393px;
   margin-bottom: 10px;
   height: 504px;
   cursor: pointer;
@@ -6239,7 +6150,8 @@ p {
   padding: 10px 20px 10px 15px;
   margin-bottom: 10px;
   position: relative;
-  width: 346px;
+  width: 100%;
+  max-width: 346px;
   height: 55px;
   border: 0.46px solid #333;
 }
@@ -6371,2548 +6283,6 @@ p {
   font-size: 16px;
   line-height: 20px;
   letter-spacing: 0%
-}
-
-@media only screen and (max-width: 1399px) {
-  .custom-nav {
-    margin-left: 35px;
-  }
-
-  .club-banners {
-    max-width: 100%;
-    width: 100%;
-  }
-
-  .custom-nav .nav-item {
-    margin-right: 0;
-  }
-
-  .admin-dropdown {
-    width: 180px;
-  }
-
-  .hero-content #clubheading {
-    margin-top: -20px;
-  }
-
-  #likeimg {
-    max-width: 140px;
-    width: 100%;
-    height: 90px;
-    object-fit: cover;
-    object-position: top;
-    border-radius: 7px;
-  }
-
-  #latest-interaction {
-    padding: 75px 0px 55px;
-    width: 100%;
-  }
-
-  #login {
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 100%;
-    font-family: var(--club-body-font, Inter);
-  }
-
-  .right-header {
-    font-size: 1rem;
-    font-family: var(--club-body-font, Inter);
-    display: flex;
-    justify-content: flex-end;
-    position: relative;
-  }
-
-  #edate {
-    width: 120px;
-  }
-
-  #memname {
-    font-size: 14px;
-  }
-
-  .hero-overlay {
-    margin-bottom: 30px;
-  }
-
-  .hero-overlay h1 {
-    font-size: 56px !important;
-    margin-top: 49px !important;
-    margin-bottom: 15px;
-  }
-
-  .hero-overlay .icon-circles {
-    margin-bottom: 49px;
-  }
-
-  .hero-grid {
-    grid-template-columns: 34% 61%;
-    gap: 60px;
-  }
-
-  .hero-image img {
-    width: 100%;
-    height: auto;
-  }
-
-  .pics-items img {
-    width: 100%;
-    height: 150px;
-    object-fit: cover;
-    object-position: top;
-  }
-
-  #clubheading {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Regular;
-    font-size: 34px;
-    line-height: 36px;
-    letter-spacing: 0%;
-  }
-
-  #clubsub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 16px;
-    line-height: 30px;
-    letter-spacing: 0%;
-  }
-
-  .club-banners {
-    padding: 20px;
-  }
-
-  .club-banners .head {
-    font-size: 22px;
-  }
-
-  .club-banners .prehead {
-    font-size: 13px;
-  }
-
-  .clubpics-item img {
-    width: 100%;
-    height: 240px;
-  }
-
-  .join {
-    border-radius: 15px;
-    padding: 25px 50px;
-    height: auto;
-    width: 13px 55px;
-  }
-
-  #join-club {
-    width: 165px;
-    padding: 5px 12px;
-    font-size: 18px;
-  }
-
-  .resultpics-items img {
-    width: 100%;
-    height: 170px;
-  }
-
-  .upcard {
-    height: auto;
-    padding: 25px;
-  }
-
-  .upcards {
-    height: auto;
-  }
-
-  :where(.ryton-public) .event-item img {
-    max-width: 48px;
-    height: 48px;
-  }
-
-  :where(.ryton-public) .button-group {
-    margin-top: 20px;
-  }
-
-  .Latest {
-    width: 20%;
-    height: auto;
-  }
-
-  .comments-card,
-  .comments-cards {
-    height: 400px;
-  }
-
-  .comments-cards img {
-    max-width: 70px;
-    height: 70px;
-  }
-
-  .club-banners {
-    height: 75px;
-  }
-
-  #ehead {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 32px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    padding-bottom: 8px;
-  }
-
-  #esub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 20px;
-    line-height: 100%;
-    letter-spacing: 0%;
-  }
-
-  #view-results {
-    width: 200px;
-    height: 60px;
-    padding: 6px 12px;
-    border-radius: 7px;
-    background-color: var(--club-primary, #99816b);
-    font-weight: 500;
-    font-size: 18px;
-    line-height: 100%;
-    font-family: var(--club-body-font, Inter);
-    color: white;
-    margin-bottom: 20px;
-  }
-
-  #footer-heading {
-    font-size: 34px;
-    text-align: center;
-    margin-bottom: 18px;
-  }
-
-  #footer-description {
-    font-size: 22px;
-    text-align: center;
-    line-height: 30px;
-  }
-
-  .footer-img {
-    width: 100%;
-    height: auto;
-  }
-
-  #comimg {
-    max-width: 50px !important;
-    height: 50px !important;
-    object-fit: cover;
-  }
-
-  #comtext {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 14px;
-    line-height: 20px;
-    letter-spacing: 0%;
-  }
-
-  #comdate {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 12px;
-    line-height: 20px;
-    letter-spacing: 0%;
-  }
-
-  .social-col {
-    padding-left: 30px;
-    margin-left: 0px;
-  }
-
-  .contact-col {
-    padding-right: 30px;
-    margin-right: 0px;
-  }
-
-  #joincontainer #clubheading {
-    font-size: 34px;
-    margin-bottom: 0;
-  }
-
-  #learn-more {
-    width: 240px;
-    height: 50px;
-    padding: 7px 14px;
-    border-radius: 7px;
-    background-color: var(--club-primary, #99816b);
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 100%;
-    font-family: var(--club-body-font, Inter);
-    color: white;
-    margin-top: 30px;
-  }
-
-  .cardddd {
-    width: 35% !important;
-    margin: 0;
-  }
-
-  .comments-card,
-  .comments-cards {
-    width: 100% !important;
-  }
-
-  .cardddd:last-child {
-    margin: 0 auto;
-  }
-
-  .lcardddd {
-    width: 45% !important;
-    margin: 0;
-    height: 300px;
-    padding: 20px 40px;
-  }
-
-  .lcardddd:last-child {
-    margin: 0 auto;
-  }
-
-  .ncardddd {
-    width: 45% !important;
-    margin: 0;
-    height: 340px;
-  }
-
-  .ncardddd:last-child {
-    margin: 0 auto;
-  }
-
-  .resultpics-infos {
-    font-size: 1rem;
-  }
-
-  .comments-cards {
-    width: 95% !important;
-  }
-
-  #facebook {
-    width: 250px;
-  }
-}
-
-@media only screen and (max-width: 1199px) {
-  .hero-content #clubheading {
-    margin-top: 0px;
-  }
-
-  .join {
-    width: 11px 55px;
-  }
-
-  .admin-dropdown {
-    width: 100%;
-  }
-
-  .custom-nav {
-    margin-left: 5px;
-  }
-
-  .navbar-nav .nav-link {
-    font-weight: 400;
-    font-size: 14px;
-    padding: 8px 13px;
-    font-family: var(--club-body-font, Inter);
-    font-style: Regular;
-    line-height: 100%;
-    letter-spacing: 0%;
-  }
-
-  #login {
-    width: 75px;
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 100%;
-    font-family: var(--club-body-font, Inter);
-  }
-
-  .right-header {
-    font-size: 1rem;
-    font-family: var(--club-body-font, Inter);
-    display: flex;
-    justify-content: flex-end;
-    position: relative;
-  }
-
-  .nav-item {
-    padding: 15px 7px;
-    gap: 100px
-  }
-
-  .hero-grid {
-    grid-template-columns: 45% 50%;
-    gap: 50px;
-  }
-
-  #ename,
-  #pname {
-    width: 200px;
-  }
-
-  #espeaker {
-    width: 200px;
-  }
-
-  #edate {
-    width: 120px;
-  }
-
-  #joincontainer #clubheading {
-    width: 580px
-  }
-
-  .clubpics-info {
-    height: 45px;
-    font-size: 18px;
-  }
-
-  .resultpics-infos {
-    height: 30px;
-    font-size: 18px;
-  }
-
-  .pics-infos {
-    height: 30px;
-    font-size: 11px;
-  }
-
-  .social-col {
-    padding-left: 5px
-  }
-
-  .contact-col {
-    padding-right: 5px;
-  }
-
-  #ename {
-    font-size: 14px
-  }
-
-  #clubheading {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Regular;
-    font-size: 32px;
-    line-height: 36px;
-    letter-spacing: 0%;
-  }
-
-  #clubsub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 16px;
-    line-height: 30px;
-    letter-spacing: 0%;
-  }
-
-  .club-banners {
-    text-align: left;
-  }
-
-  .join-btn {
-    width: 100%;
-    max-width: 300px;
-  }
-
-  .club-banners .head {
-    font-size: 22px;
-  }
-
-  .club-banners .prehead {
-    font-size: 13px;
-  }
-
-  .clubpics-item img {
-    width: 100%;
-    height: 225px;
-  }
-
-  .pics {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .pics-items img {
-    width: 100%;
-    height: 150px;
-  }
-
-  .resultpics {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .resultpics-items img {
-    width: 100%;
-    height: 150px;
-  }
-
-  #view-all {
-    font-size: 14px;
-  }
-
-  :where(.ryton-public) .upcoming-section {
-    gap: 20px;
-  }
-
-  .upcard {
-    height: auto;
-    padding: 20px;
-    width: 48%;
-  }
-
-  .upcard {
-    height: auto;
-    width: 48%;
-  }
-
-  :where(.ryton-public) .event-item img {
-    max-width: 45px;
-    height: 45px;
-  }
-
-  .Latest {
-    width: 100%;
-    margin: 20px auto;
-    height: auto;
-  }
-
-  #ehead {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 28px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    padding-bottom: 8px;
-    text-align: left;
-  }
-
-  #esub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 18px;
-    line-height: 100%;
-    letter-spacing: 0%;
-  }
-
-  #view-results {
-    width: 180px;
-    height: 60px;
-    padding: 6px 12px;
-    border-radius: 7px;
-    background-color: var(--club-primary, #99816b);
-    font-weight: 500;
-    font-size: 18px;
-    line-height: 100%;
-    font-family: var(--club-body-font, Inter);
-    color: white;
-    margin-bottom: 5px;
-  }
-
-  #learn-more {
-    width: 160px;
-    height: 50px;
-    padding: 6px 12px;
-    border-radius: 7px;
-    background-color: var(--club-primary, #99816b);
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 100%;
-    font-family: var(--club-body-font, Inter);
-    color: white;
-    margin-top: 20px;
-  }
-
-  #club-gallery {
-    width: 230px;
-    height: 60px;
-    padding: 6px 12px;
-    border-radius: 7px;
-    background-color: var(--club-primary, #99816b);
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 100%;
-    font-family: var(--club-body-font, Inter);
-    color: white;
-    margin-bottom: 20px;
-  }
-
-  #member-gallery {
-    width: 270px;
-    height: 60px;
-    padding: 6px 12px;
-    border-radius: 7px;
-    background-color: var(--club-primary, #99816b);
-    font-weight: 500;
-    font-size: 16px;
-    line-height: 100%;
-    font-family: var(--club-body-font, Inter);
-    color: white;
-    margin-bottom: 5px;
-  }
-
-  #join-club {
-    width: 180px;
-    padding: 6px 12px;
-    font-size: 18px;
-  }
-
-  #club {
-    border-radius: 15px;
-    height: 160px;
-    padding: 25px 50px;
-    margin-top: 40px;
-  }
-
-  .comments-card,
-  .comments-cards {
-    height: 360px;
-  }
-
-  .comments-cards img {
-    max-width: 65px;
-    height: 65px;
-  }
-
-  .cardddd {
-    width: 30% !important;
-    margin: 0;
-  }
-
-  .cardddd:last-child {
-    margin: 0 auto;
-  }
-
-  .lcardddd {
-    width: 47% !important;
-    margin: 0;
-    height: 390px;
-  }
-
-  .lcardddd:last-child {
-    margin: 0 auto;
-  }
-
-  .ncardddd:last-child {
-    margin: 0 auto;
-  }
-
-  .ncardddd {
-    width: 47% !important;
-    margin: 0;
-    height: 390px;
-  }
-
-  .comments-card img {
-    max-width: 35px;
-    height: 35px;
-  }
-
-  .club-banners {
-    height: 70px;
-  }
-
-  .hero-overlay h1 {
-    font-size: 48px !important;
-    margin-top: 48px !important;
-  }
-
-  .hero-overlay .icon-circles {
-    margin-bottom: 45px;
-  }
-
-  .custom-card img {
-    width: 150px;
-  }
-
-  .club-section {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 20px;
-  }
-
-  .club-button {
-    width: 100%;
-    max-width: 300px;
-  }
-
-  #footer-heading {
-    font-size: 32px;
-    text-align: center;
-    margin-bottom: 15px;
-  }
-
-  #footer-description {
-    font-size: 22px;
-    text-align: center;
-    line-height: 30px;
-  }
-
-  .footer-img {
-    max-width: 310px;
-    max-height: 200px;
-  }
-
-  #comimg {
-    max-width: 40px !important;
-    height: 40px !important;
-    object-fit: cover;
-  }
-
-  #comtext {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 12px;
-    line-height: 16px;
-    letter-spacing: 0%;
-  }
-
-  #comdate {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 10px;
-    line-height: 16px;
-    letter-spacing: 0%;
-  }
-
-  .footer-text {
-    width: 75%;
-  }
-}
-
-@media only screen and (max-width: 991px) {
-
-  .right-header .profile-mobile,
-  .right-header .divider,
-  .notification-desktop,
-  .down {
-    display: none !important;
-  }
-
-  .notification-mobile {
-    display: inline-flex !important;
-    margin-right: 10px;
-  }
-
-  #login {
-    padding: 0px 15px 20px 45px;
-    display: flex;
-    font-size: 18px;
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-  }
-
-  .navbar .right-header {
-    margin-left: 0;
-  }
-
-  .custom-nav {
-    position: relative;
-    background-color: white;
-    width: 100%;
-    margin-left: 10px;
-  }
-
-  .custom-collapse {
-    position: absolute;
-    top: 100%;
-    left: 0;
-    width: 100%;
-    background: white;
-    z-index: 5000;
-    margin-top: 10px;
-  }
-
-  .hero-overlay {
-    margin-right: 5%;
-  }
-
-  .navbar-nav .nav-link {
-    padding: 12px;
-    display: block;
-  }
-
-  .navbar-brand img {
-    max-height: 40px;
-    align-items: center;
-  }
-
-  .navbar .right-header {
-    width: 100px;
-  }
-
-  .nav-item {
-    padding: 5px 22px;
-  }
-
-  #login {
-    width: 100%;
-    margin-top: 10px;
-  }
-
-  .join {
-    padding: 15px 20px;
-  }
-
-  #joincontainer #clubheading {
-    width: 400px;
-    font-size: 26px;
-    font-weight: 500;
-  }
-
-  #joincontainer #clubsub {
-    width: 460px;
-  }
-
-  .latest-interaction {
-    padding-top: 25px;
-    padding-left: 20px;
-    padding-bottom: 25px
-  }
-
-  .hero-overlay h1 {
-    font-size: 44px !important;
-    margin-top: 45px !important;
-  }
-
-  .hero-overlay .icon-circles {
-    margin-bottom: 45px;
-  }
-
-  .cardddd {
-    width: 50% !important;
-    margin: 0;
-  }
-
-  .join {
-    width: 940px;
-  }
-
-  .cardddd:last-child,
-  .lcardddd:last-child,
-  .ncardddd:last-child {
-    margin: 0;
-  }
-
-  .lcardddd {
-    width: 100% !important;
-    margin: 0;
-    height: auto;
-  }
-
-  .ncardddd {
-    width: 100% !important;
-    margin: 0;
-  }
-
-  .custom-card {
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
-  }
-
-  #latest-interaction {
-    padding: 75px 15px 55px 0px;
-  }
-
-  .custom-card img {
-    width: 100%;
-    max-width: 300px;
-    margin-bottom: 15px;
-  }
-
-  .events-card {
-    width: auto;
-    text-align: left;
-  }
-
-  .cabout {
-    font-size: 26px;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 20px;
-    text-align: left;
-  }
-
-  .hero-image,
-  .hero-content {
-    justify-self: center;
-  }
-
-  .hero-image img {
-    width: 100%;
-    height: auto;
-  }
-
-  #clubheading {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Regular;
-    font-size: 32px;
-    line-height: 36px;
-    letter-spacing: 0%;
-  }
-
-  #clubsub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 16px;
-    line-height: 30px;
-    letter-spacing: 0%;
-  }
-
-  :where(.ryton-public) .card {
-    height: auto;
-    width: 95%;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .club-banners {
-    justify-content: space-between;
-  }
-
-  .join-btn {
-    height: 50px;
-    font-size: 16px;
-  }
-
-  .club-banners .head {
-    font-size: 20px;
-  }
-
-  .club-banners .prehead {
-    font-size: 12px;
-  }
-
-  #view-all {
-    width: 100%;
-    max-width: 100%;
-    font-size: 14px;
-  }
-
-  .clubpics,
-  .resultpics {
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-
-  .clubpics-item img {
-    max-width: 100%;
-    width: 100% !important;
-    max-height: auto;
-  }
-
-  .resultpics-items img {
-    max-width: 100%;
-    width: 100% !important;
-    height: 190px;
-  }
-
-  .pics {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .upcard,
-  .upcards {
-    width: 100%;
-    margin-left: 0 !important;
-  }
-
-  :where(.ryton-public) .event-item img {
-    max-width: 45px;
-    height: 45px;
-  }
-
-  :where(.ryton-public) .button-group {
-    justify-content: left;
-    margin-top: 20px;
-  }
-
-  #facebook {
-    width: 170px
-  }
-
-  #view-all {
-    width: 100%;
-    font-size: 14px;
-  }
-
-  .Latest {
-    width: 100%;
-    margin: 20px auto;
-    padding: 20px;
-    height: auto;
-  }
-
-  #view-all {
-    width: 100%;
-    font-size: 14px;
-  }
-
-  .comments-card,
-  .comments-cards {
-    width: 100%;
-    height: auto;
-    max-height: none;
-    margin-left: 0;
-    padding: 20px !important;
-  }
-
-  .comments-cards img,
-  .comments-card img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  #join-club {
-    width: 160px;
-    padding: 5px 10px;
-    font-size: 16px;
-    font-weight: 400;
-    height: 50px;
-  }
-
-  #club {
-    border-radius: 15px;
-    height: 140px;
-    padding: 15px 40px;
-    margin-top: 30px
-  }
-
-  .latest-interaction .row>div {
-    margin-bottom: 20px;
-  }
-
-  .club-banner {
-    flex-direction: column;
-    align-items: flex-start !important;
-    height: auto;
-    padding: 15px !important;
-  }
-
-  .pics-items img {
-    max-width: 100%;
-    width: 100% !important;
-    height: 179px;
-  }
-
-  :where(.ryton-public) .card {
-    width: 100% !important;
-  }
-
-  .club-heading {
-    font-size: 18px;
-  }
-
-  .club-subheading {
-    font-size: 16px;
-  }
-
-  .club-button {
-    height: 50px;
-    font-size: 16px;
-  }
-
-  #ehead {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 24px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    padding-bottom: 8px;
-    text-align: left;
-  }
-
-  #esub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 15px;
-    line-height: 100%;
-    letter-spacing: 0%;
-  }
-
-  #ename,
-  #pname {
-    width: 100%;
-  }
-
-  #espeaker {
-    width: 100%;
-  }
-
-  #edate {
-    width: 150px;
-  }
-
-  .footer-img {
-    max-width: 240px;
-    max-height: 200px;
-    width: 100%;
-  }
-
-  #footer-heading {
-    font-size: 30px;
-    text-align: center;
-    margin-bottom: 10px;
-  }
-
-  #footer-description {
-    font-size: 20px;
-    text-align: center;
-    line-height: 28px;
-  }
-
-  #comimg {
-    max-width: 30px !important;
-    height: 30px !important;
-    object-fit: cover;
-  }
-
-  #comtext {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 14px;
-    line-height: 18px;
-    letter-spacing: 0%;
-  }
-
-  #comdate {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 12px;
-    line-height: 12px;
-    letter-spacing: 0%;
-  }
-
-  #cl {
-    flex-direction: column !important;
-    align-items: start !important;
-  }
-
-  .contact-item .icon-circles {
-    margin-bottom: 10px;
-  }
-
-  .contact-col .head {
-    font-size: 20px;
-  }
-
-  .social-col .head {
-    font-size: 20px;
-  }
-
-  #member-gallery,
-  #club-gallery,
-  #view-results,
-  #learn-more {
-    font-weight: 400;
-    font-size: 16px;
-    width: 50%;
-    height: 50px;
-  }
-}
-
-@media only screen and (max-width: 767px) {
-  .comments-cards {
-    width: 100%;
-    margin: 0 auto;
-  }
-
-  .hero-section {
-    height: 70vh;
-    padding: 20px;
-    text-align: center;
-  }
-
-  .hero-section .d-flex {
-    justify-content: center;
-    text-align: center;
-  }
-
-  .hero-content #clubsub {
-    margin-top: 10px;
-  }
-
-  .join {
-    height: auto;
-  }
-
-  #join-club {
-    width: 100%;
-    padding: 5px 10px;
-    font-size: 18px;
-    font-weight: 500;
-    height: 50px;
-  }
-
-  #cls {
-    align-items: center !important;
-  }
-
-  .footer-text {
-    width: 100%;
-  }
-
-  #facebook {
-    width: 100%;
-    text-align: center;
-  }
-
-  #cla {
-    flex-direction: column-reverse !important;
-    align-items: center !important;
-  }
-
-  .event-list {
-    padding-top: 15px;
-  }
-
-  #cle {
-    flex-direction: column !important;
-    align-items: center !important;
-  }
-
-  #herocontainer {
-    padding: 70px 10px 34px 16px;
-  }
-
-  #clubcontainer {
-    padding: 10px 10px 10px 16px;
-  }
-
-  #eventcontainer {
-    padding: 38px 10px 10px 16px;
-  }
-
-  #membercontainer {
-    padding: 10px 0px 40px;
-  }
-
-  #latest-interaction {
-    padding: 65px 10px 45px;
-  }
-
-  #newscontainer {
-    padding: 65px 0px 30px;
-  }
-
-  #joincontainer {
-    padding: 15px 0px 10px;
-  }
-
-  #galcontainer {
-    padding: 25px 0px 20px;
-  }
-
-  .cardddd {
-    width: 100% !important;
-    margin: 0;
-  }
-
-  .lcardddd {
-    width: 100% !important;
-    margin: 0;
-  }
-
-  .ncardddd {
-    width: 100% !important;
-    margin: 0;
-  }
-
-  .hero-overlay h1 {
-    font-size: 36px !important;
-    margin-top: 40px !important;
-  }
-
-  #joincontainer #clubheading {
-    width: 500px;
-    font-size: 24px;
-    font-weight: 500;
-    text-align: center;
-  }
-
-  #joincontainer #clubsub {
-    width: 500px;
-    font-size: 20px;
-    text-align: center;
-  }
-
-  .hero-overlay .icon-circles {
-    margin-bottom: 40px;
-  }
-
-  .hero-overlay .row {
-    justify-content: center;
-  }
-
-  .hero-overlay p {
-    font-size: 18px;
-    margin-bottom: 15px;
-  }
-
-  .icon-circles {
-    margin-left: 5%;
-    width: 40px;
-    height: 40px;
-  }
-
-  #footer-heading {
-    font-size: 28px;
-    margin-bottom: 10px;
-  }
-
-  .custom-card {
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-  }
-
-  .custom-card img {
-    margin-right: 0;
-    margin-bottom: 15px;
-    max-width: 100%;
-    height: auto;
-  }
-
-  #footer-description {
-    font-size: 18px;
-    max-width: 100%;
-    line-height: 26px;
-  }
-
-  #club {
-    border-radius: 15px;
-    height: 120px;
-    padding: 10px 20px;
-    margin-top: 30px
-  }
-
-  #clubheading {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Regular;
-    font-size: 30px;
-    line-height: 36px;
-    letter-spacing: 0%;
-  }
-
-  #clubsub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 18px;
-    line-height: 26px;
-    letter-spacing: 0%;
-  }
-
-  .club-section {
-    padding: 20px 15px;
-    gap: 15px;
-  }
-
-  .club-button {
-    width: 100%;
-    height: 48px;
-  }
-
-  .club-banner {
-    font-size: 16px;
-  }
-
-  .pics {
-    flex-direction: column;
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .pics-items img {
-    max-width: 100%;
-    height: 179px;
-    width: 100% !important;
-  }
-
-  #ehead {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 22px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    padding-bottom: 8px;
-    text-align: left;
-  }
-
-  #esub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 14px;
-    line-height: 100%;
-    letter-spacing: 0%;
-  }
-
-  .hero-grid {
-    gap: 20px;
-  }
-
-  #clubheading {
-    text-align: left;
-  }
-
-  #clubsub {
-    text-align: left;
-  }
-
-  .hero-image img {
-    width: 100%;
-  }
-
-  .club-banners {
-    flex-direction: column;
-    height: auto;
-    padding: 1rem;
-    text-align: center;
-  }
-
-  .club-banners>div:first-child {
-    margin-left: 0;
-  }
-
-  .club-banners .head,
-  .club-banners .prehead {
-    text-align: center !important;
-  }
-
-  .club-banners .d-flex.gap-2 {
-    margin-top: 0.5rem;
-    margin-right: 0;
-    justify-content: center;
-  }
-
-  .resultpics {
-    flex-direction: column;
-    align-items: center;
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .resultpics-items img {
-    width: 100%;
-    height: 190px;
-  }
-
-  .clubpics {
-    flex-direction: column;
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-
-  .clubpics-item img {
-    width: 100%;
-  }
-
-  :where(.ryton-public) .event-item img {
-    max-width: 40px;
-    height: 40px;
-  }
-
-  .event-details {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-  }
-
-  .event-title,
-  .event-date,
-  .event-time-details {
-    text-align: left;
-    font-size: 0.85rem;
-  }
-
-  :where(.ryton-public) .button-group {
-    justify-content: flex-start;
-  }
-
-  .Latest {
-    padding: 15px;
-    margin: 0 auto;
-  }
-
-  .social-col,
-  .contact-col,
-  .ficon-circles,
-  .icon-circles {
-    text-align: center;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .card-header {
-    padding: 0;
-  }
-
-  .comments-card {
-    height: 330px;
-  }
-
-  .comments-card,
-  .comments-cards {
-    padding: 25px 15px !important;
-  }
-
-  .footer-image {
-    max-width: 300px;
-  }
-
-  .footer-section {
-    text-align: center;
-  }
-
-  #comimg {
-    max-width: 60px !important;
-    height: 60px !important;
-    object-fit: cover;
-  }
-
-  #comtext {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 16px;
-    line-height: 16px;
-    letter-spacing: 0%;
-  }
-
-  #comdate {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 11px;
-    line-height: 16px;
-    letter-spacing: 0%;
-  }
-
-  #ename,
-  #pname {
-    width: 100%;
-  }
-
-  #espeaker {
-    width: 100%;
-  }
-
-  #edate {
-    width: 100%;
-  }
-
-  .event-details {
-    display: flex;
-    justify-content: space-between;
-    flex: 1;
-    font-size: 0.875rem;
-    width: 100%;
-  }
-
-  #overlay-button {
-    width: 210px;
-  }
-
-  :where(.ryton-public) .event-item {
-    gap: 15px;
-  }
-
-  .event-list {
-    margin-bottom: 15px;
-  }
-}
-
-@media only screen and (max-width: 575px) {
-  .hero-section {
-    min-height: 60vh;
-  }
-
-  .hero-overlay {
-    padding: 10px;
-    margin-left: 0;
-  }
-
-  .divider {
-    border: 1px solid #ddd;
-  }
-
-  #herocontainer {
-    padding: 60px 0px 24px;
-  }
-
-  #clubcontainer {
-    padding: 0px 0px;
-  }
-
-  #eventcontainer {
-    padding: 28px 0px 0px;
-  }
-
-  #membercontainer {
-    padding: 0px 0px 30px;
-  }
-
-  #latest-interaction {
-    padding: 55px 0px 35px;
-  }
-
-  #newscontainer {
-    padding: 55px 0px 20px;
-  }
-
-  #joincontainer {
-    padding: 5px 0px 0px;
-  }
-
-  #galcontainer {
-    padding: 15px 0px 10px;
-  }
-
-  #member-gallery,
-  #club-gallery,
-  #view-results,
-  #learn-more {
-    font-weight: 400;
-    font-size: 16px;
-    width: 100%;
-    height: 50px;
-  }
-
-  .hero-overlay h1 {
-    font-size: 24px !important;
-    margin-top: 25px !important;
-  }
-
-  .hero-overlay .icon-circles {
-    margin-bottom: 30px;
-    margin-top: 10px;
-  }
-
-  .hero-overlay p {
-    font-size: 16px;
-    margin-top: 10px;
-  }
-
-  .custom-card img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  #clubheading {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Regular;
-    font-size: 26px;
-    line-height: 30px;
-    letter-spacing: 0%;
-  }
-
-  #clubsub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 16px;
-    line-height: 24px;
-    letter-spacing: 0%;
-  }
-
-  .hero-image img {
-    width: 100%;
-    height: auto;
-  }
-
-  .custom-card {
-    padding: 15px;
-    max-width: 300px;
-    flex-direction: column;
-    display: flex-column
-  }
-
-  :where(.ryton-public) .card {
-    width: 90%;
-    margin-left: auto;
-    margin-right: auto;
-  }
-
-  .club-banners {
-    padding: 15px 10px;
-  }
-
-  #overlay-button {
-    height: 45px;
-    font-size: 15px;
-    width: 150px;
-  }
-
-  .join-btn {
-    height: 45px;
-    font-size: 15px;
-  }
-
-  #bhead {
-    margin-bottom: 5px;
-    margin-top: 15px;
-    font-size: 24px;
-  }
-
-  #bpre {
-    font-size: 13px;
-    margin-bottom: 20px;
-  }
-
-  .clubpics {
-    flex-direction: column;
-    grid-template-columns: repeat(1, 1fr) !important;
-  }
-
-  .clubpics-item img {
-    max-width: 100%;
-    height: auto;
-  }
-
-  .resultpics {
-    flex-direction: column;
-    grid-template-columns: repeat(1, 1fr) !important;
-  }
-
-  .resultpics-items img {
-    width: 100%;
-    height: 190px;
-  }
-
-  .upcard {
-    padding: 15px;
-  }
-
-  :where(.ryton-public) .event-item img {
-    max-width: 38px;
-    height: 38px;
-  }
-
-  .join {
-    height: auto;
-  }
-
-  #joincontainer #clubheading {
-    width: 275px;
-  }
-
-  #joincontainer #clubsub {
-    width: 275px;
-  }
-
-  :where(.ryton-public) .event-item {
-    gap: 10px;
-  }
-
-  .club-banners .icon-circles {
-    width: 40px;
-    height: 34px;
-    margin-bottom: 10px
-  }
-
-  .event-details {
-    font-size: 0.8rem;
-  }
-
-  .event-list {
-    margin-bottom: 10px;
-  }
-
-  .pics {
-    grid-template-columns: repeat(1, 1fr);
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .pics-items img {
-    max-width: 100%;
-    height: 179px;
-  }
-
-  .Latest {
-    padding: 15px;
-    width: 100%;
-    height: auto;
-    margin: 10px 0;
-  }
-
-  #view-all {
-    font-size: 13px;
-  }
-
-  .club-banner {
-    flex-direction: column;
-    gap: 5px;
-    padding: 10px !important;
-  }
-
-  .cardddd {
-    padding: 20px !important;
-    width: 100%;
-    height: auto;
-  }
-
-  .lcardddd {
-    padding: 20px !important;
-    width: 100%;
-    height: auto;
-  }
-
-  .ncardddd {
-    padding: 20px !important;
-    width: 100%;
-  }
-
-  #calendar {
-    padding: 0px !important;
-  }
-
-  #view-all {
-    width: 100% !important;
-  }
-
-  #ehead {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 20px;
-    line-height: 100%;
-    letter-spacing: 0%;
-    padding-bottom: 8px;
-    text-align: left;
-  }
-
-  #esub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Medium;
-    font-size: 12px;
-    line-height: 100%;
-    letter-spacing: 0%;
-  }
-
-  .club-section {
-    background-color: #ebe6e1;
-    border-radius: 15px;
-    height: 180px;
-    padding: 25px 30px;
-    font-size: 20px;
-    margin-top: 50px;
-    gap: 20px;
-  }
-
-  .club-heading {
-    margin-bottom: 20px;
-  }
-
-  .club-button {
-    max-width: 200px;
-    height: 60px;
-    font-size: 18px;
-  }
-
-  .club-section {
-    flex-direction: column;
-    text-align: center;
-    align-items: center;
-    padding: 15px;
-    font-size: 16px;
-  }
-
-  .club-heading {
-    font-size: 17px;
-  }
-
-  .club-subheading {
-    font-size: 15px;
-  }
-
-  .club-button {
-    width: 100%;
-    height: 45px;
-    font-size: 15px;
-  }
-
-  #memname {
-    width: 30px;
-  }
-
-  #footer-heading {
-    font-size: 24px;
-    margin-bottom: 10px;
-  }
-
-  #footer-description {
-    font-size: 16px;
-    max-width: 11px 50px;
-    line-height: 22px;
-  }
-
-  .footer-img {
-    max-width: 240px;
-    max-height: 200px;
-  }
-
-  .social-col,
-  .contact-col,
-  .ficon-circles,
-  .icon-circles {
-    text-align: center;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-  }
-
-  .footer-section {
-    padding: 20px 15px;
-  }
-
-  .footer-image {
-    width: 100%;
-    max-width: 440px;
-    height: auto;
-    border-radius: 20px;
-  }
-
-  .icon-circles {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .footer-image {
-    max-width: 100%;
-  }
-
-  .contact-item,
-  .social-link {
-    align-items: left;
-    justify-content: left;
-  }
-
-  .footer-section {
-    padding: 10px;
-  }
-
-  .clubpics-info {
-    height: 30px;
-  }
-
-  .pics-infos {
-    height: 28px;
-  }
-
-  .resultpics-infos {
-    height: 28px;
-  }
-
-  #comimg {
-    max-width: 50px !important;
-    height: 50px !important;
-    object-fit: cover;
-  }
-
-  #comtext {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 13px;
-    line-height: 16px;
-    letter-spacing: 0%;
-  }
-
-  .navbar-brand img {
-    width: 100%;
-  }
-
-  .navbar .right-header {
-    width: 100%;
-  }
-}
-
-@media only screen and (max-width: 359px) {
-  .hero-overlay h1 {
-    font-size: 24px !important;
-    margin-top: 15px !important;
-  }
-
-  .hero-overlay .icon-circles {
-    margin-bottom: 15px;
-  }
-
-  .hero-overlay p,
-  .custom-card p {
-    font-size: 13px;
-  }
-
-  .custom-card {
-    padding: 10px;
-  }
-
-  #clubheading {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 500;
-    font-style: Regular;
-    font-size: 24px;
-    line-height: 28px;
-    letter-spacing: 0%;
-  }
-
-  #clubsub {
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-    font-style: Regular;
-    font-size: 16px;
-    line-height: 26px;
-    letter-spacing: 0%;
-  }
-
-  :where(.ryton-public) .card {
-    width: 95%;
-    padding: 8px;
-  }
-
-  .custom-card img {
-    width: 100%;
-    height: auto;
-  }
-
-  .icon-circles {
-    width: 24px;
-    height: 24px;
-    font-size: 11px;
-  }
-
-  .club-banners {
-    padding: 10px 8px;
-  }
-
-  .join-btn {
-    height: 40px;
-    font-size: 14px;
-  }
-
-  #bhead {
-    font-size: 20px;
-  }
-
-  #bpre {
-    font-size: 12px;
-  }
-
-  :where(.ryton-public) .event-item img {
-    max-width: 32px;
-    height: 32px;
-  }
-
-  .event-details {
-    font-size: 0.75rem;
-  }
-
-  .Latest {
-    padding: 10px;
-    margin: 8px 0;
-  }
-
-  #view-all {
-    font-size: 12px;
-  }
-
-  #ehead {
-    font-size: 18px;
-  }
-
-  #esub {
-    font-size: 11px;
-  }
-
-  .club-section {
-    padding: 10px;
-    font-size: 14px;
-    margin-top: 40px;
-  }
-
-  .club-heading {
-    font-size: 16px;
-  }
-
-  .club-subheading {
-    font-size: 13px;
-  }
-
-  .club-button {
-    height: 40px;
-    font-size: 14px;
-  }
-
-  #footer-heading {
-    font-size: 20px;
-  }
-
-  #footer-description {
-    font-size: 14px;
-    line-height: 20px;
-  }
-
-  .footer-img {
-    max-width: 200px;
-    max-height: 160px;
-  }
-
-  .footer-section {
-    padding: 8px;
-  }
-
-  .footer-image {
-    border-radius: 15px;
-  }
-}
-
-@media only screen and (max-width: 1399px) {
-  :where(.ryton-public) .container {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .join,
-  .club-banners,
-  .events-cards,
-  .calendars-card,
-  .ryton-season-card,
-  .more-card,
-  .competition-result-card,
-  .session-card {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .gallery-wrapper,
-  .gallery-grid,
-  .gallery-row,
-  .gallery-row-bottom,
-  .gallery-big,
-  .gallery-half,
-  .gallery-small {
-    width: 100%;
-    max-width: 100%;
-    box-sizing: border-box;
-  }
-
-  .gallery-row {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  }
-
-  .gallery-big img,
-  .gallery-half img,
-  .gallery-small img,
-  .gallery-big .overlay,
-  .gallery-half .overlay,
-  .gallery-small .overlay {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .gallery-big img {
-    height: auto;
-    aspect-ratio: 1093 / 980;
-  }
-
-  .gallery-half img,
-  .gallery-small img {
-    height: auto;
-    aspect-ratio: 16 / 9;
-  }
-
-  .competition-wrapper {
-    padding-left: 24px;
-    padding-right: 24px;
-  }
-
-  .competition-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
-  .drawer-overlay {
-    width: min(680px, 100vw);
-  }
-
-  .drawer {
-    width: min(610px, calc(100vw - 24px));
-    margin-right: 12px;
-  }
-}
-
-@media only screen and (max-width: 991px) {
-  .hero-section {
-    min-height: 420px;
-    height: auto;
-    padding: 32px 16px;
-  }
-
-  .hero-overlay {
-    width: 100%;
-    max-width: 825px;
-    height: auto;
-    margin: 0 auto;
-    box-sizing: border-box;
-  }
-
-  .hero-grid {
-    grid-template-columns: 1fr;
-    gap: 32px;
-  }
-
-  .hero-content,
-  .hero-image {
-    width: 100%;
-  }
-
-  .upcoming-sections,
-  :where(.ryton-public) .upcoming-section,
-  .news-section {
-    width: 100%;
-    gap: 24px;
-  }
-
-  :where(.ryton-public) .event-card,
-  .calendar-card,
-  .competition-card,
-  .member-card,
-  .latest-card,
-  .news-card {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    box-sizing: border-box;
-  }
-
-  .clubpics,
-  .resultpics,
-  .gallery-pics {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: 100%;
-  }
-
-  .clubpics-item img,
-  .resultpics-items img,
-  .gallery-pics-item img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
-
-  .events-cards {
-    height: auto;
-    min-height: 0;
-    gap: 24px;
-    padding: 20px;
-  }
-
-  .events-cards img {
-    width: 38%;
-    max-width: 300px;
-    height: auto;
-    aspect-ratio: 6 / 5;
-    margin: 0;
-  }
-
-  .competition-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 24px;
-  }
-
-  .competition-result-card {
-    height: auto;
-  }
-
-  .competition-section {
-    padding: 24px;
-  }
-
-  .event-resultpics,
-  .sco-resultpics {
-    width: 100%;
-    max-width: 100%;
-    margin-left: 0;
-    margin-bottom: 80px;
-  }
-
-  .event-resultpics-items img,
-  .sco-resultpics-items img {
-    width: 100%;
-    max-width: 100%;
-    height: auto;
-    aspect-ratio: 1 / 1;
-  }
-
-  .divider4,
-  .divider5,
-  .card .text-secondary {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .viewer.drawer-open .image-section {
-    transform: none;
-  }
-
-  .viewer.drawer-open .nav-arrow.left {
-    left: 16px;
-  }
-
-  .viewer.drawer-open .nav-arrow.right {
-    right: 16px;
-  }
-
-  .thumbnails {
-    max-width: 100%;
-  }
-
-  .thumb {
-    width: 180px;
-    height: 13px 5px;
-  }
-}
-
-@media only screen and (max-width: 767px) {
-  .hero-overlay {
-    padding: 24px;
-  }
-
-  .hero-overlay h1 {
-    font-size: clamp(28px, 8vw, 44px) !important;
-    line-height: 1.15;
-  }
-
-  :where(.ryton-public) .card-section,
-  :where(.ryton-public) .button-group,
-  .events-cards,
-  .gallery-row,
-  .gallery-row-bottom {
-    flex-direction: column;
-  }
-
-  :where(.ryton-public) .card-section,
-  .events-cards {
-    align-items: stretch;
-  }
-
-  :where(.ryton-public) .stat-card,
-  .up-event-card {
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .clubpics,
-  .resultpics,
-  .gallery-pics,
-  .competition-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .gallery-row,
-  .gallery-row-bottom {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .events-cards img {
-    width: 100%;
-    max-width: none;
-    aspect-ratio: 16 / 9;
-  }
-
-  .events-cards #ename {
-    margin-top: 0;
-  }
-
-  .competition-wrapper,
-  .competition-section,
-  #overall,
-  #heads,
-  #gallery-container {
-    padding-left: 16px;
-    padding-right: 16px;
-  }
-
-  .image-section {
-    min-height: 42vh;
-  }
-
-  .main-image {
-    max-width: calc(100vw - 32px);
-    max-height: 52vh;
-    border-radius: 10px;
-  }
-
-  .nav-arrow {
-    width: 42px;
-    height: 42px;
-    font-size: 30px;
-  }
-
-  .nav-arrow.left {
-    left: 12px;
-  }
-
-  .nav-arrow.right {
-    right: 12px;
-  }
-
-  .drawer-overlay {
-    width: 100%;
-  }
-
-  .drawer {
-    width: calc(100vw - 16px);
-    height: 94vh;
-    margin-right: 8px;
-  }
-
-  .image-info {
-    padding: 14px 16px;
-  }
-
-  .text .title {
-    font-size: 26px;
-  }
-
-  .meta {
-    font-size: 14px;
-  }
-}
-
-@media only screen and (max-width: 575px) {
-  :where(.ryton-public) .container {
-    padding-left: 12px;
-    padding-right: 12px;
-  }
-
-  .hero-section {
-    min-height: 360px;
-    padding: 20px 12px;
-  }
-
-  .hero-overlay {
-    padding: 18px;
-  }
-
-  .hero-overlay .icon-circles {
-    margin-bottom: 22px;
-  }
-
-  .hero-overlay h1 {
-    margin-top: 16px !important;
-  }
-
-  .join {
-    padding: 24px 16px;
-  }
-
-  .join,
-  #joincontainer #clubheading,
-  #joincontainer #clubsub {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .clubpics-item img,
-  .resultpics-items img,
-  .gallery-pics-item img {
-    aspect-ratio: 4 / 3;
-  }
-
-  .gallery-wrapper {
-    padding: 24px 12px 0;
-  }
-
-  .gallery-big .overlay,
-  .gallery-half .overlay,
-  .gallery-small .overlay {
-    height: auto;
-    min-height: 64px;
-    padding: 10px 14px;
-  }
-
-  .title {
-    font-size: 22px;
-    line-height: 1.2;
-  }
-
-  :where(.ryton-public) .name {
-    font-size: 16px;
-    margin-top: 8px;
-  }
-
-  .search-bar {
-    width: 100%;
-    padding-left: 14px;
-    padding-right: 14px;
-  }
-
-  .filter-buttons {
-    gap: 12px;
-    padding-bottom: 28px;
-  }
-
-  .filter-btn,
-  .comp-filter-btn,
-  .news-filter-btn,
-  .notice-filter-btn {
-    width: 100%;
-  }
-
-  .comments-card,
-  .comments-cards {
-    margin-right: 0;
-    padding-left: 14px !important;
-    padding-right: 14px !important;
-  }
-
-  .top-bar {
-    padding: 14px 16px;
-  }
-
-  .thumb {
-    width: 13px 2px;
-    height: 100px;
-  }
 }
 
 .calendar {
@@ -9050,47 +6420,6 @@ h2 {
 .day.has-event:hover .event-labels {
   display: flex;
   color: #DD9757;
-}
-
-@media only screen and (max-width: 575px) {
-  .day-number {
-    width: 35px;
-  }
-}
-
-@media only screen and (max-width: 767px) {
-  .comments-cards {
-    width: 100%;
-    margin: 0 auto;
-  }
-}
-
-@media only screen and (max-width: 991px) {
-
-  .right-header .profile-mobile,
-  .right-header .divider,
-  .notification-desktop,
-  #notification-divider,
-  .down {
-    display: none !important;
-  }
-
-  .notification-mobile {
-    display: inline-flex !important;
-    margin-right: 10px;
-  }
-
-  .login {
-    padding: 0px 15px 20px 45px;
-    display: flex;
-    font-size: 18px;
-    font-family: var(--club-body-font, Inter);
-    font-weight: 400;
-  }
-
-  .navbar .right-header {
-    margin-left: 0;
-  }
 }
 
 .notification-mobile {
@@ -9354,98 +6683,6 @@ h2 {
   margin-left: auto;
   display: flex;
   align-items: center;
-}
-
-@media only screen and (max-width: 1399px) {
-  .custom-nav {
-    margin-left: 35px;
-  }
-
-  .custom-nav .nav-item {
-    margin-right: 0;
-  }
-
-  .admin-dropdown {
-    width: 180px;
-  }
-
-  .right-header {
-    font-size: 1rem;
-    font-family: var(--club-body-font, Inter);
-    display: flex;
-    justify-content: flex-end;
-    position: relative;
-  }
-}
-
-@media only screen and (max-width: 1199px) {
-  .admin-dropdown {
-    width: 100%;
-  }
-
-  .custom-nav {
-    margin-left: 5px;
-  }
-
-  .navbar-nav .nav-link {
-    font-weight: 400;
-    font-size: 14px;
-    padding: 8px 13px;
-    font-family: var(--club-body-font, Inter);
-    font-style: Regular;
-    line-height: 100%;
-    letter-spacing: 0%;
-  }
-
-  .right-header {
-    font-size: 1rem;
-    font-family: var(--club-body-font, Inter);
-    display: flex;
-    justify-content: flex-end;
-    position: relative;
-  }
-
-  .nav-item {
-    padding: 15px 7px;
-    gap: 100px
-  }
-}
-
-@media only screen and (max-width: 991px) {
-  .custom-nav {
-    position: relative;
-    background-color: white;
-    width: 100%;
-    margin-left: 10px;
-  }
-
-  .navbar-nav .nav-link {
-    padding: 12px;
-    display: block;
-  }
-
-  .navbar-brand img {
-    max-height: 40px;
-    align-items: center;
-  }
-
-  .navbar .right-header {
-    width: 100px;
-  }
-
-  .nav-item {
-    padding: 5px 22px;
-  }
-}
-
-@media only screen and (max-width: 575px) {
-  .navbar-brand img {
-    width: 100%;
-  }
-
-  .navbar .right-header {
-    width: 100%;
-  }
 }
 
 .loader-overlay {
@@ -11056,18 +8293,6 @@ a.icon {
   text-shadow: 0 1px 4px rgba(0, 0, 0, .6);
 }
 
-@media (max-width: 900px) {
-  .portfolio-tiles-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 560px) {
-  .portfolio-tiles-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
 .e-icon-container {
   display: flex;
   gap: 10px;
@@ -11820,39 +9045,6 @@ a.icon {
   cursor: not-allowed;
 }
 
-@media (max-width: 576px) {
-  .export-modal {
-    padding: 20px;
-    border-radius: 12px;
-  }
-
-  .export-top-section {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .export-filters {
-    width: 100%;
-  }
-
-  .export-filter {
-    flex: 1;
-  }
-
-  .export-event-row {
-    padding: 0 12px;
-  }
-
-  .export-event-name {
-    font-size: 13px;
-  }
-
-  .export-event-date {
-    font-size: 11px;
-  }
-}
-
 .nav-link {
   font-family: Inter;
   font-weight: 600;
@@ -12445,76 +9637,6 @@ a.icon {
   color: #b5a995;
   animation: lpFadeIn 0.6s ease both;
   animation-delay: 0.3s;
-}
-
-@media (max-width: 992px) {
-  .lp-split {
-    flex-direction: column;
-  }
-
-  .lp-divider {
-    flex-direction: row;
-    padding: 24px 0;
-  }
-
-  .lp-divider-line {
-    width: auto;
-    height: 1px;
-  }
-
-  .lp-divider-label {
-    margin: 0 16px;
-  }
-
-  .lp-form-pane,
-  .lp-promo-pane {
-    padding: 16px 12px;
-  }
-}
-
-@media (max-width: 768px) {
-  .lp-banner {
-    height: 200px;
-  }
-
-  .lp-promo-title {
-    font-size: 24px;
-  }
-
-  .lp-card {
-    max-width: 420px;
-  }
-
-  .lp-title {
-    font-size: 24px;
-  }
-}
-
-@media (max-width: 480px) {
-  .lp-banner {
-    height: 140px;
-  }
-
-  .lp-content {
-    padding: 28px 16px;
-  }
-
-  .lp-input-wrap input,
-  .lp-submit {
-    height: 48px;
-  }
-
-  .lp-title {
-    font-size: 21px;
-  }
-
-  .lp-rules {
-    gap: 6px 10px;
-  }
-
-  .lp-promo-buttons {
-    flex-direction: column;
-  }
 }
 
 .cp-back-btn {
@@ -13323,77 +10445,6 @@ a.icon {
   line-height: 1.5;
 }
 
-@media (max-width: 1200px) {
-  .sp-form-side {
-    padding: 40px 36px;
-  }
-
-  .sp-tile-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 992px) {
-  .sp-page {
-    flex-direction: column;
-  }
-
-  .sp-image-side {
-    flex: 0 0 180px;
-    order: -1;
-  }
-
-  .sp-image-overlay {
-    padding: 22px;
-  }
-
-  .sp-image-caption p {
-    display: none;
-  }
-
-  .sp-form-side {
-    align-items: stretch;
-    padding: 32px 24px;
-  }
-
-  .sp-step-label {
-    max-width: 56px;
-    font-size: 10px;
-  }
-}
-
-@media (max-width: 640px) {
-  .sp-row {
-    grid-template-columns: 1fr;
-  }
-
-  .sp-title {
-    font-size: 25px;
-  }
-
-  .sp-step-label {
-    display: none;
-  }
-
-  .sp-tile-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .sp-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .sp-skip-link {
-    margin-left: 0;
-    text-align: center;
-  }
-
-  .sp-image-side {
-    flex-basis: 120px;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
 
   .sp-card,
@@ -13493,4 +10544,300 @@ a.icon {
   color: #777;
   font-size: 13px;
   white-space: nowrap;
+}
+
+@media only screen and (max-width: 1399px) {
+  html {
+    font-size: 15px;
+  }
+
+  .result-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .clubpics,
+  .ryton-pics,
+  .resultpics,
+  .pics {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .event-resultpics,
+  .gallery-pics,
+  .suggestion-gallery,
+  .competition-grid,
+  .sp-tile-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .container {
+    max-width: 100%;
+  }
+
+  .photographers {
+    width: 100%;
+  }
+
+  .hero-overlay {
+    width: 100%;
+    max-width: 825px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 56px;
+  }
+
+  .hero-content h1 {
+    font-size: 40px;
+  }
+
+  #clubheading {
+    font-size: 30px;
+  }
+
+  .custom-nav {
+    margin-left: 0;
+  }
+
+  .judge-comp-grid,
+  .judge-completed-grid,
+  .judge-submission-grid,
+  .speaker-event-grid,
+  .speaker-checkbox-grid,
+  .super-club-grid,
+  .super-profile-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media only screen and (max-width: 1199px) {
+  .interaction-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .hero-overlay {
+    height: auto;
+    min-height: 420px;
+    padding: 36px 28px;
+  }
+
+  .hero-overlay h1 {
+    font-size: 46px;
+    margin-top: 24px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .hero-content h1 {
+    font-size: 34px;
+  }
+
+  #overlay-button,
+  #learn-more {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+@media only screen and (max-width: 991px) {
+  html {
+    font-size: 14px;
+  }
+
+  .result-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .clubpics,
+  .ryton-pics,
+  .resultpics,
+  .pics,
+  .event-resultpics,
+  .gallery-pics,
+  .suggestion-gallery,
+  .competition-grid,
+  .sp-tile-grid,
+  .ad-gallery-preview,
+  .sco-resultpics,
+  .pic {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .interaction-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  #clubheading {
+    font-size: 26px;
+  }
+
+  .judge-comp-grid,
+  .judge-completed-grid,
+  .judge-submission-grid,
+  .speaker-event-grid,
+  .speaker-checkbox-grid,
+  .super-club-grid,
+  .super-profile-grid,
+  .secretary-entry-grid,
+  .secretary-gallery-grid,
+  .portfolio-tiles-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .judge-detail-grid,
+  .secretary-comp-grid,
+  .super-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .club-banners {
+    height: auto;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 0.75rem 1rem;
+  }
+
+  .photographer-card {
+    width: 46%;
+  }
+
+  .dropdown {
+    width: min(420px, calc(100vw - 32px));
+  }
+}
+
+@media only screen and (max-width: 767px) {
+  .upcoming-sections {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .event-card,
+  .comp-card,
+  .notice-card,
+  .calendar-card {
+    width: 100%;
+  }
+
+  .upcoming-section {
+    flex-direction: column;
+  }
+
+  .member-card,
+  .ryton-latest-card {
+    width: 100%;
+  }
+
+  #mcl {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .hero-overlay {
+    padding: 24px 20px;
+    min-height: 0;
+  }
+
+  .hero-overlay h1 {
+    font-size: 34px;
+    margin-top: 16px;
+    margin-bottom: 12px;
+  }
+
+  .hero-overlay .icon-circles {
+    margin-bottom: 20px;
+  }
+
+  .hero-content h1 {
+    font-size: 28px;
+  }
+
+  .hero-content p {
+    font-size: 15px;
+  }
+
+  #clubheading {
+    font-size: 22px;
+    line-height: 1.3;
+  }
+
+  .club-banners {
+    justify-content: flex-start;
+  }
+
+  .photographer-card {
+    width: 100%;
+  }
+
+  .dropdown {
+    width: calc(100vw - 24px);
+    right: -12px;
+  }
+}
+
+@media only screen and (max-width: 575px) {
+  html {
+    font-size: 13px;
+  }
+
+  .result-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .clubpics,
+  .ryton-pics,
+  .resultpics,
+  .pics,
+  .event-resultpics,
+  .gallery-pics,
+  .suggestion-gallery,
+  .competition-grid,
+  .sp-tile-grid,
+  .ad-gallery-preview,
+  .sco-resultpics,
+  .pic,
+  .share-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .interaction-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-overlay h1 {
+    font-size: 26px;
+  }
+
+  #overlay-button,
+  #learn-more {
+    max-width: 100%;
+  }
+
+  .share-menu {
+    width: calc(100vw - 24px);
+    right: -12px;
+  }
+
+  #clubheading {
+    font-size: 19px;
+  }
+
+  .judge-comp-grid,
+  .judge-completed-grid,
+  .judge-submission-grid,
+  .judge-detail-grid,
+  .speaker-event-grid,
+  .speaker-checkbox-grid,
+  .super-club-grid,
+  .super-profile-grid,
+  .super-form-row,
+  .secretary-comp-grid,
+  .secretary-entry-grid,
+  .secretary-gallery-grid,
+  .portfolio-tiles-grid {
+    grid-template-columns: 1fr;
+  }
 }

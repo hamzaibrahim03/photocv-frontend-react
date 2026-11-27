@@ -109,8 +109,8 @@ function NoticeSinglePublic() {
                                             <section>
                                                 <div className="container" style={{ maxWidth: '1820px' }}>
                                                     <div className="card" style={{ border: 'none' }}>
-                                                        <img src={sinnoticeData?.clubNotice?.original?.data?.featured_image_url} alt="Meeting" style={{ maxWidth: '850px', marginBottom: '50px', width: '850px', height: '350px', borderRadius: '8px' }} />
-                                                        <div className="d-flex justify-content-between" style={{ width: '850px' }}>
+                                                        <img src={sinnoticeData?.clubNotice?.original?.data?.featured_image_url} alt="Meeting" style={{ maxWidth: '850px', marginBottom: '50px', width: '100%', height: '350px', borderRadius: '8px' }} />
+                                                        <div className="d-flex justify-content-between" style={{ width: '100%', maxWidth: '850px' }}>
                                                             <h5 className="head" style={{ fontFamily: 'Inter', fontWeight: '500', fontStyle: "Medium", fontSize: "28px", lineHeight: "100%", letterSpacing: "0%", color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color }}>{sinnoticeData?.clubNotice?.original?.data?.title}</h5>
                                                             <div className="d-flex align-items-center gap-2 mb-1">
                                                                 <img src={sinnoticeData?.clubNotice?.original?.data?.notice_type?.icon_url} style={{ width: '20px', height: '20px' }} />
@@ -118,13 +118,13 @@ function NoticeSinglePublic() {
                                                             </div>
                                                         </div>
                                                         <p id="edate" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(sinnoticeData?.clubNotice?.original?.data?.created_at)}</p>
-                                                        <p className="text-secondary" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color, width: '1100px' }}>
+                                                        <p className="text-secondary" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color, maxWidth: '100%' }}>
                                                             {he.decode(sinnoticeData?.clubNotice?.original?.data?.description)}
                                                         </p>
-                                                        <p className="text-secondary" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color, width: '1100px' }}>
+                                                        <p className="text-secondary" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color, maxWidth: '100%' }}>
                                                             {he.decode(sinnoticeData?.clubNotice?.original?.data?.description)}
                                                         </p>
-                                                        <p className="text-secondary" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color, width: '1100px' }}>
+                                                        <p className="text-secondary" style={{ color: sinnoticeData?.clubSettings?.original?.data?.settings?.text_color, maxWidth: '100%' }}>
                                                             {he.decode(sinnoticeData?.clubNotice?.original?.data?.description)}
                                                         </p>
                                                     </div>

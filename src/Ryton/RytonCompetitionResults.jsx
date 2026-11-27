@@ -353,7 +353,7 @@ function RytonCompetitionResults() {
                             </section>
                             <section id="eventcontainer">
                                 <div className="container" style={{ maxWidth: '1820px' }}>
-                                    <div className="events" id="events" style={{ backgroundColor: compData?.clubSettings?.original?.data?.settings?.background_color, width: '1820px' }}>
+                                    <div className="events" id="events" style={{ backgroundColor: compData?.clubSettings?.original?.data?.settings?.background_color, width: '100%' }}>
                                         <h5 id="clubheading" className="heading" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color }}>Events & Competitions</h5>
                                         <h6 id="clubsub" className="subhead" style={{ color: compData?.clubSettings?.original?.data?.settings?.text_color, paddingTop: '6px' }}>Latest and upcoming events and competitions on the club calendar</h6>
                                         <div className="upcoming-sections" style={{ display: 'flex', flexDirection: 'row' }}>

@@ -247,8 +247,8 @@ function CompetitionSinglePublic() {
                                             <section>
                                                 <div className="container" style={{ maxWidth: '1820px' }} id="events-left">
                                                     <div className="card" style={{ border: 'none' }}>
-                                                        <img src={sincompData?.competition?.original?.data?.featured_image_url} alt="Meeting" style={{ maxWidth: '850px', marginBottom: '50px', width: '850px', height: '350px', borderRadius: '8px' }} />
-                                                        <div className="d-flex justify-content-between" style={{ width: '850px' }}>
+                                                        <img src={sincompData?.competition?.original?.data?.featured_image_url} alt="Meeting" style={{ maxWidth: '850px', marginBottom: '50px', width: '100%', height: '350px', borderRadius: '8px' }} />
+                                                        <div className="d-flex justify-content-between" style={{ width: '100%', maxWidth: '850px' }}>
                                                             <h5 className="head" style={{ fontFamily: 'Inter', fontWeight: '500', fontStyle: "Medium", fontSize: "28px", lineHeight: "100%", letterSpacing: "0%", color: sincompData?.clubSettings?.original?.data?.settings?.text_color }}>{sincompData?.competition?.original?.data?.name}</h5>
                                                             <div className="d-flex align-items-center justify-content-center gap-3">
                                                                 <img className="head" src={sincompData?.competition?.original?.data?.competition_type?.icon_url} style={{ width: '20px', height: '20px' }} />

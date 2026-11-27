@@ -186,7 +186,7 @@ function EventPublic() {
                                                             <p className="date">
                                                                 Upcoming Event | {formatDate(event.event_date)}
                                                             </p>
-                                                            <h5 style={{ color: eventData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: '20px', width: '1000px' }}>
+                                                            <h5 style={{ color: eventData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: '20px', maxWidth: '100%' }}>
                                                                 {event.name}
                                                             </h5>
                                                             <p className="text-secondaryy">

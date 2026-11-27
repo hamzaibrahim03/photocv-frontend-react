@@ -62,7 +62,7 @@ function NewsSinglePublic() {
                                                         <p className="date" style={{ textAlign: "left", marginTop: "140px", marginBottom: "30px", }}>
                                                             Upcoming News | {formatDate(sinnewsData.news?.original?.data?.publish_date)}
                                                         </p>
-                                                        <h5 style={{ color: sinnewsData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: "20px", width: "825px", }}>
+                                                        <h5 style={{ color: sinnewsData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: "20px", maxWidth: "100%", }}>
                                                             {sinnewsData.news?.original?.data?.title}
                                                         </h5>
                                                     </div>
@@ -110,8 +110,8 @@ function NewsSinglePublic() {
                                             <section>
                                                 <div className="container" style={{ maxWidth: '1820px' }}>
                                                     <div className="card" style={{ border: 'none' }}>
-                                                        <img src={sinnewsData?.news?.original?.data?.featured_image_url} alt="Meeting" style={{ maxWidth: '850px', marginBottom: '50px', width: '850px', height: '350px', borderRadius: '8px' }} />
-                                                        <div className="d-flex justify-content-between" style={{ width: '850px' }}>
+                                                        <img src={sinnewsData?.news?.original?.data?.featured_image_url} alt="Meeting" style={{ maxWidth: '850px', marginBottom: '50px', width: '100%', height: '350px', borderRadius: '8px' }} />
+                                                        <div className="d-flex justify-content-between" style={{ width: '100%', maxWidth: '850px' }}>
                                                             <h5 className="head" style={{ fontFamily: 'Inter', fontWeight: '500', fontStyle: "Medium", fontSize: "28px", lineHeight: "100%", letterSpacing: "0%", color: sinnewsData?.clubSettings?.original?.data?.settings?.text_color }}>{sinnewsData?.news?.original?.data.title}</h5>
                                                             <div className="d-flex align-items-center gap-2 mb-1">
                                                                 <img src={sinnewsData?.news?.original?.data?.club_news_type?.icon_url} style={{ width: '20px', height: '20px' }} />
@@ -119,11 +119,11 @@ function NewsSinglePublic() {
                                                             </div>
                                                         </div>
                                                         <p id="edate" style={{ color: sinnewsData?.clubSettings?.original?.data?.settings?.accent_color }}>{formatDate(sinnewsData?.news?.original?.data.publish_date)}</p>
-                                                        <p className="text-secondary" style={{ color: sinnewsData?.clubSettings?.original?.data?.settings?.text_color, width: '1100px' }}>{he.decode(sinnewsData?.news?.original?.data.description)}
+                                                        <p className="text-secondary" style={{ color: sinnewsData?.clubSettings?.original?.data?.settings?.text_color, maxWidth: '100%' }}>{he.decode(sinnewsData?.news?.original?.data.description)}
                                                         </p>
-                                                        <p className="text-secondary" style={{ color: sinnewsData?.clubSettings?.original?.data?.settings?.text_color, width: '1100px' }}>{he.decode(sinnewsData?.news?.original?.data.description)}
+                                                        <p className="text-secondary" style={{ color: sinnewsData?.clubSettings?.original?.data?.settings?.text_color, maxWidth: '100%' }}>{he.decode(sinnewsData?.news?.original?.data.description)}
                                                         </p>
-                                                        <p className="text-secondary" style={{ color: sinnewsData?.clubSettings?.original?.data?.settings?.text_color, width: '1100px' }}>{he.decode(sinnewsData?.news?.original?.data.description)}
+                                                        <p className="text-secondary" style={{ color: sinnewsData?.clubSettings?.original?.data?.settings?.text_color, maxWidth: '100%' }}>{he.decode(sinnewsData?.news?.original?.data.description)}
                                                         </p>
                                                     </div>
                                                 </div>

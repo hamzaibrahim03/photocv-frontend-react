@@ -174,7 +174,7 @@ function NewsPublic() {
                                                         <p className="date" style={{ textAlign: "left", marginTop: "140px", marginBottom: "30px", }}>
                                                             Upcoming News | {formatDate(newsData.clubNews?.original?.data?.original?.data[0]?.publish_date)}
                                                         </p>
-                                                        <h5 style={{ color: newsData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: "20px", width: "825px", }}>
+                                                        <h5 style={{ color: newsData?.clubSettings?.original?.data?.settings?.background_color, marginBottom: "20px", maxWidth: "100%", }}>
                                                             {newsData.clubNews?.original?.data?.original?.data[0]?.title}
                                                         </h5>
                                                     </div>
