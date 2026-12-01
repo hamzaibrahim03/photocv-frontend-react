@@ -142,15 +142,12 @@ function ClubSettingsStyle() {
     const [existingImages, setExistingImages] = useState({});
     const [galleryImages, setGalleryImages] = useState([]);
     const [newGalleryFiles, setNewGalleryFiles] = useState([]);
-
     const [selectedTheme, setSelectedTheme] = useState('Default');
     const [colors, setColors] = useState(PRESET_THEMES.Default);
     const [fontCombo, setFontCombo] = useState(FONT_PRESETS[0]);
-
     const [showGenerator, setShowGenerator] = useState(false);
     const [generatedPalettes, setGeneratedPalettes] = useState([]);
     const [generatedFontCombos, setGeneratedFontCombos] = useState([]);
-
     const [isCustomFont, setIsCustomFont] = useState(false);
     const [loadedCustomFonts, setLoadedCustomFonts] = useState(() => new Set());
     const [totalMembers, setTotalMembers] = useState(0);

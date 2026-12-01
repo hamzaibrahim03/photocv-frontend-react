@@ -155,7 +155,6 @@ function AdminClubOnboarding() {
             payload.append("club[reminders]", form.reminders);
             if (form.logoFile instanceof File) payload.append("club[logo]", form.logoFile);
             if (form.coverFile instanceof File) payload.append("club[banner]", form.coverFile);
-
             await apiClient.post("/sign-up", payload, { headers: { "Content-Type": "multipart/form-data" } });
             setLaunched(true);
         } catch (err) {

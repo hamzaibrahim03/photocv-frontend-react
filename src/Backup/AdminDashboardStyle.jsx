@@ -1,9 +1,5 @@
 import { useEffect, useState, useMemo, useRef } from "react";
 import { useNavigate } from "react-router";
-import Image from "../assets/icons/dashboard/profile_image.svg";
-import Comment from "../assets/icons/dashboard/comment.svg";
-import Point from "../assets/icons/dashboard/point.svg";
-import Calendar from "../extra/CalendarRyton.jsx"
 import Loader from "../extra/LoaderAll.jsx";
 import eyepLogo from "../assets/images/eyep.png";
 import { NavLink } from "react-router";
@@ -19,7 +15,6 @@ import Member from "../assets/icons/navigation/members.svg"
 
 function AdminDashboardStyle() {
     const [dashboardData, setDashboardData] = useState({})
-    const columns = 5;
     const [isLoading, setIsLoading] = useState(true);
     useEffect(() => {
         getDashboardData();
@@ -41,14 +36,6 @@ function AdminDashboardStyle() {
         }
     };
     console.log(dashboardData)
-    const hour = new Date().getHours();
-    const greetingMessage = () => {
-        if (hour >= 5 && hour < 12) return "Good morning!";
-        if (hour === 12) return "Good noon!";
-        if (hour > 12 && hour < 17) return "Good afternoon!";
-        if (hour >= 17 && hour < 21) return "Good evening!";
-        return "Good night!";
-    };
     const formatDate = (date) =>
         new Date(date).toLocaleDateString("en-GB", {
             month: "long",
@@ -106,31 +93,6 @@ function AdminDashboardStyle() {
             .sort((a, b) => new Date(b.created_at) - new Date(a.created_at))
             .slice(0, 6);
     });
-    const hexToRgba = (hex, alpha) => {
-        let r = 0,
-            g = 0,
-            b = 0;
-        if (hex.length === 4) {
-            r = parseInt(hex[1] + hex[1], 16);
-            g = parseInt(hex[2] + hex[2], 16);
-            b = parseInt(hex[3] + hex[3], 16);
-        } else if (hex.length === 7) {
-            r = parseInt(hex[1] + hex[2], 16);
-            g = parseInt(hex[3] + hex[4], 16);
-            b = parseInt(hex[5] + hex[6], 16);
-        }
-        return `rgba(${r},${g},${b},${alpha})`;
-    }
-    const getPositionClass = (index, total) => {
-        const row = Math.floor(index / columns);
-        const col = index % columns;
-        const lastIndex = total - 1;
-        if (index === 0) return "top-left";
-        if (row === 0 && col === columns - 1) return "top-right";
-        if (row === Math.floor(lastIndex / columns) && col === 0) return "bottom-left";
-        if (index === lastIndex) return "bottom-right";
-        return "";
-    }
 
     const navigate = useNavigate();
     const token = localStorage.getItem("token");
@@ -552,7 +514,7 @@ function AdminDashboardStyle() {
                                                 </button>
                                             </div>
                                             <div className="pics" style={{ display: 'flex', gap: '20px' }}>
-                                                {dashboardData?.member_galleries?.slice(0, 7).map((item, index) => (
+                                                {dashboardData?.member_galleries?.slice(0, 7).map((item) => (
                                                     <div key={item.id} className='pics-items'>
                                                         {item?.galleries?.[0]?.photos?.[0]?.image_url && (
                                                             <img src={item?.galleries?.[0]?.photos?.[0]?.image_url} alt={item?.galleries?.[0]?.gallery_name} style={{ height: '200px', width: '200px' }} />
@@ -566,8 +528,6 @@ function AdminDashboardStyle() {
                                                 ))}
                                             </div>
                                         </div>
-
-
 
                                     </div>
                                 </div>

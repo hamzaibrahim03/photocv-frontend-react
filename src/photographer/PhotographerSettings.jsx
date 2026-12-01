@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import NavigationRoute from '../Club_Admin/NavigationRoute';
 import HeaderRoute from '../Club_Admin/HeaderRoute';
 import Loader from '../extra/LoaderAll';
@@ -6,7 +6,6 @@ import c1 from '../assets/images/dashboard/c1.jpg';
 import apiClient from '../api/axios';
 
 const TABS = ['General Settings', 'Appearance & Branding', 'Content Management', 'Privacy Settings', 'Account Settings'];
-
 
 function RadioGroup({ label, name, value, options, onChange }) {
     return (
@@ -25,7 +24,6 @@ function RadioGroup({ label, name, value, options, onChange }) {
                                 </span>
                             </label>
                         </div>
-
 
                     );
                 })}
@@ -59,7 +57,6 @@ const COLOR_ROLES = [
     { key: 'secondary', label: 'Secondary' },
     { key: 'accent', label: 'Accent' },
 ];
-
 
 const FONT_PRESETS = [
     { key: 'montserrat', heading: 'Montserrat', body: 'Charter' },
@@ -128,7 +125,6 @@ function pickFontCombos(count = 4) {
 function Swatch({ color }) {
     return <span style={{ display: 'inline-block', width: '20px', height: '20px', borderRadius: '4px', backgroundColor: color, border: '1px solid rgba(0,0,0,0.1)' }}></span>;
 }
-
 
 const DEFAULT_SETTINGS = {
     general: {
@@ -249,14 +245,10 @@ function PhotographerSettings() {
         }
     };
 
-
-
-
     const handleChange = (e) => {
         const { name, value } = e.target;
         setFormData((prev) => ({ ...prev, [name]: value }));
     };
-
 
     useEffect(() => {
         const link = document.createElement('link');

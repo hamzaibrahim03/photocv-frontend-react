@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import NavigationRoute from '../Club_Admin/NavigationRoute';
 import HeaderRoute from '../Club_Admin/HeaderRoute';
 import Loader from '../extra/LoaderAll';
 import apiClient from '../api/axios';
-
 
 function PhotographerGalleryEdit() {
     const { id } = useParams();

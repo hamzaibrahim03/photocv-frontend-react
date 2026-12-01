@@ -1,5 +1,3 @@
-import React from 'react';
-
 const HOMEPAGE_OPTIONS = [
     { label: 'All', value: 'All' },
     { label: 'Fewer', value: 'Fewer' },

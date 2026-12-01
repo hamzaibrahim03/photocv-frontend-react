@@ -1,5 +1,3 @@
-import React from 'react';
-
 function SocialField({ id, label, enabled, link, onToggle, onLinkChange }) {
     return (
         <div className="sp-field">

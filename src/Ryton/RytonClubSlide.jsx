@@ -36,12 +36,6 @@ function RytonClubSlide() {
             setIsLoading(false);
         }
     }
-    const memData = useMemo(
-        () => clubData?.data?.clubSettings?.original?.data || {},
-        [clubData]
-    );
-    const Club = useMemo(() => memData.club || {}, [memData]);
-    const Color = useMemo(() => memData.settings || {}, [memData]);
     const images = useMemo(() => {
         if (clubData.galleryImages?.length) {
             return clubData.galleryImages;

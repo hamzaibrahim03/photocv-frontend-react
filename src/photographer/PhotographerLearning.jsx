@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import NavigationRoute from '../Club_Admin/NavigationRoute';
 import HeaderRoute from '../Club_Admin/HeaderRoute';
@@ -7,7 +7,6 @@ import apiClient from '../api/axios';
 import { extractRows } from './PhotographerGear';
 import c1 from '../assets/images/dashboard/c1.jpg';
 
-const RECENT_NOTES_LIMIT = 5;
 const TOPICS_CAP = 6;
 const CLASSES_CAP = 4;
 const PRACTICE_CAP = 5;
@@ -180,7 +179,6 @@ function PhotographerLearning() {
             setIsSubmitting(false);
         }
     };
-
 
     const openClassModal = () => { setClassForm(emptyClassForm); setShowClassModal(true); };
     const handleClassImage = (e) => {

@@ -1,5 +1,3 @@
-import React from 'react';
-
 const REGISTRATION_OPTIONS = [
     { label: 'Open', value: 'open' },
     { label: 'Invite', value: 'invite' },

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 const PRESET_THEMES = {
     Default: { text: '#333333', primary: '#7FA483', background: '#FFFFFF', secondary: '#ECEDE6', accent: '#DD9757' },
     Greenish: { text: '#2f3b2f', primary: '#6b8f71', background: '#f1f6f1', secondary: '#cfe0d1', accent: '#3f7d4b' },
@@ -16,7 +16,6 @@ const COLOR_ROLES = [
     { key: 'secondary', label: 'Secondary' },
     { key: 'accent', label: 'Accent' },
 ];
-
 
 const FONT_PRESETS = [
     { key: 'montserrat', heading: 'Montserrat', body: 'Charter' },

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import NavigationRoute from '../Club_Admin/NavigationRoute';
 import HeaderRoute from '../Club_Admin/HeaderRoute';
@@ -109,7 +109,6 @@ function PhotographerEventSingle() {
                                             </div>
                                         </div>
                                     </div>
-
 
                                     <div className="card-section d-flex gap-4" style={{ width: '32%' }}>
                                         <div className="stat-card text-white text-center rounded p-4" style={{ backgroundColor: '#cc445e', width: '219px', height: '148px' }}>

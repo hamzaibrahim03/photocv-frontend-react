@@ -1,14 +1,10 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import { useParams, useNavigate, Link } from 'react-router';
 import dayjs from 'dayjs';
 import Calendar from "../extra/CalendarRyton";
 import HeaderRoute from "./HeaderRoute";
 import NavigationRoute from "./NavigationRoute";
 import Loader from "../extra/LoaderAll";
-import Pro from '../assets/icons/event_list/pro.svg';
-import Cal from '../assets/icons/event_list/cal.svg';
-import Cam from '../assets/icons/event_list/cam.svg';
-import Mess from '../assets/icons/event_list/mess.svg';
 function EventSingle() {
     const { id } = useParams();
     const navigate = useNavigate();

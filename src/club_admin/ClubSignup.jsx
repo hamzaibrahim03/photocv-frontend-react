@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router';
 import apiClient from '../api/axios';
 import sample from '../assets/images/sample.jpg';
@@ -119,8 +119,6 @@ function ClubSignup() {
                             </div>
                         ))}
                     </div>
-
-
 
                     {submitError && <div className="sp-error">{submitError}</div>}
 

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import "./Step1.css";
 import apiClient from "../src/api/axios";
 function Step3Events() {

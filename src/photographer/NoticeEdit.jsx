@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router';
 import HeaderRoute from "../Club_Admin/HeaderRoute";
 import NavigationRoute from "../Club_Admin/NavigationRoute";
@@ -318,7 +318,6 @@ function NoticeEdit() {
 
                                                             <div className="divider3"></div>
                                                             <div className="divider3"></div>
-
 
                                                             <div className="divider3"></div>
                                                             <div className="divider3"></div>

@@ -1,6 +1,6 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 function Step5AccountSignup({ formData, updateFormData, onPrevious, onSubmit, submitting }) {
-    const { username, email, password } = formData;
+    const { username, password } = formData;
     const [confirmPassword, setConfirmPassword] = useState('');
     const [formError, setFormError] = useState('');
     const [showPassword, setShowPassword] = useState(false);

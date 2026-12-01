@@ -1,5 +1,4 @@
 import { useNavigate } from "react-router";
-import Calendar from "../extra/CalendarRyton"
 import HeaderRoute from "./HeaderRoute"
 import NavigationRoute from "./NavigationRoute"
 import { useEffect, useMemo, useState } from "react";
@@ -9,9 +8,6 @@ import Pro from "../assets/icons/event_list/pro.svg"
 import Cal from "../assets/icons/event_list/cal.svg"
 import Cam from "../assets/icons/event_list/cam.svg"
 import Mess from "../assets/icons/event_list/mess.svg"
-import Share from "../assets/icons/event_list/share.svg"
-import Books from "../assets/icons/event_list/bookmark.svg"
-
 const CATALOG_API_BASE = "http://rytonlocal-staging.cameraclub.website:8000/api/v1";
 function PagesRoute() {
     const navigate = useNavigate();

@@ -1,4 +1,3 @@
-import React from 'react';
 import { useNavigate } from 'react-router';
 import clubLogo from '../assets/images/club.png';
 import banner from '../assets/images/dashboard/c1.jpg';

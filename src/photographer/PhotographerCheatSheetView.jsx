@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useNavigate, useParams } from 'react-router';
 import NavigationRoute from '../Club_Admin/NavigationRoute';
 import HeaderRoute from '../Club_Admin/HeaderRoute';
@@ -163,7 +163,6 @@ function PhotographerCheatSheetView() {
                                                         <img src={sheet.reference_image} alt={sheet.title} className="rounded" style={{ width: "100%", maxWidth: "700px", height: "auto", maxHeight: "360px", objectFit: "cover", display: "block", }} />
                                                     )}
 
-
                                                     <h6 className="head mt-5 mb-5">Manual Settings</h6>
                                                     <div className="row mb-2">
                                                         <div className='col-md-4'>
@@ -207,8 +206,6 @@ function PhotographerCheatSheetView() {
                                                             </ul>
                                                         </>
                                                     )}
-
-
 
                                                     {sheet.accessories?.length > 0 && (
                                                         <>

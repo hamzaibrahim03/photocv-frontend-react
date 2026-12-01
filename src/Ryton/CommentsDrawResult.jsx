@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import apiClient from "../api/axios";
-function CommentsDrawResult({ photo, onClose, maxHeight }) {
+function CommentsDrawResult({ photo, onClose }) {
     const [newComment, setNewComment] = useState("");
     const [comments, setComments] = useState([]);
     const [exifOpen, setExifOpen] = useState(true);

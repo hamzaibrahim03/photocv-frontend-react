@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 
 function TagInput({ label, placeholder, values, onChange }) {
     const [draft, setDraft] = useState('');

@@ -1,9 +1,7 @@
 import Navbar from "../extra/Navbar";
 import apiClient from "../api/axios";
 import Loader from '../extra/LoaderAll';
-import Calendar from '../extra/CalendarRyton'
 import Event from "../assets/icons/navigation/events.svg"
-import Competition from "../assets/icons/navigation/competition.svg"
 import Pagination from "../extra/Pagination";
 import { useState, useEffect, useMemo, useCallback, useRef } from "react";
 import { useNavigate, useParams } from "react-router"

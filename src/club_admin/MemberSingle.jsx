@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Hea from '../assets/icons/gallery/heart.svg';
 import Com from '../assets/icons/gallery/comment.svg';
 import { useNavigate, useParams } from "react-router";

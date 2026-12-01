@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router';
 import apiClient from '../api/axios';
 import photoLogo from '../assets/images/photo.png';
@@ -19,7 +19,6 @@ const CLUB_FEATURES = [
     { icon: 'fa-people-group', title: 'Manage Members & Activities', text: 'Efficiently organize your club members and track all activities', bg: '#fdeaf0' },
     { icon: 'fa-chart-line', title: 'Grow your Club Community', text: "Attract new members and expand your club's community", bg: '#fdeaf0' },
 ];
-
 
 function FeatureCard({ icon, title, text, bg }) {
     return (

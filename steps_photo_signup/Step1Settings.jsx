@@ -1,7 +1,5 @@
-import React from 'react';
 function Step1SettingsSignup({ formData, updateFormData, onNext }) {
     const domainType = formData.domain_type;
-    const setDomainType = (value) => updateFormData({ domain_type: value });
     const canContinue = formData.domain_name.trim().length > 0;
     return (
         <form className="sp-form" onSubmit={(e) => e.preventDefault()}>
